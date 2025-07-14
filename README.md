@@ -54,25 +54,21 @@ git checkout -b feature/tfm_gdl  # rama de desarrollo de una persona
 
 #### 3. Integrar cambios de feature a desarrollo:
 ```bash
-git checkout develop_tfm
-git merge feature/tfm_gdl  # Merge sin eliminar la feature si continúas trabajando en ella
+# Hacer push de la rama feature al repositorio remoto
+git push -u origin feature/tu-rama
+
+# Crear Pull Request en GitHub:
+# 1. Ve a https://github.com/UCM-TFM/ai-recomender
+# 2. Crea una Pull Request desde tu rama feature hacia develop_tfm
+# 3. Solicita revisión del código
+# 4. Una vez aprobada, hacer merge a través de GitHub
 ```
-
-#### 4. Integrar cambios de desarrollo a producción:
-```bash
-git checkout master
-git merge develop_tfm
-```
-
-### Flujo de Trabajo Recomendado:
-
-1. **Desarrollo Individual**: Trabaja en `feature/tfm_gdl` para cambios específicos
-2. **Integración**: Merge periódico a `develop_tfm` para integrar cambios
-3. **Release**: Merge a `master` cuando el código esté listo para producción
-
 ### Notas Importantes:
 
 - Siempre hacer pull antes de empezar a trabajar: `git pull origin <rama>`
 - Hacer commits frecuentes con mensajes descriptivos
-- Probar el código antes de hacer merge a `develop_tfm`
-- La rama `feature/tfm_gdl` puede mantenerse activa para desarrollo continuo
+- **Usar Pull Requests**: No hacer merge directo, siempre crear PR para revisión de código
+- Probar el código antes de hacer push y crear PR
+- Las ramas feature pueden mantenerse activas para desarrollo continuo
+- Eliminar las ramas feature después del merge exitoso (opcional)
+
