@@ -54,6 +54,12 @@ git checkout -b feature/tfm_gdl  # rama de desarrollo de una persona
 
 #### 3. Integrar cambios de feature a desarrollo:
 ```bash
+# Agregar cambios al staging area
+git add .
+
+# Hacer commit con mensaje descriptivo
+git commit -m "descripción del cambio"
+
 # Hacer push de la rama feature al repositorio remoto
 git push -u origin feature/tu-rama
 
