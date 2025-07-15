@@ -215,10 +215,6 @@ __marimo__/
 ehthumbs.db
 Thumbs.db
 
-# Project specific - Data files (raw and processed data should not be in repository)
-03_external_data/data/
-data/
-
 # API Keys and sensitive files
 *.key
 *.pem
