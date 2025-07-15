@@ -20,61 +20,61 @@ conda activate mi_entorno
 pip install -r requirements.txt
 ```
 
-## Git Workflow - Estructura de Branches
+## Git Workflow – Branch Structure
 
-Este proyecto sigue un flujo de trabajo con múltiples ramas para el desarrollo del TFM:
+This project uses a multi-branch workflow for the development of the TFM:
 
-### Estructura de Ramas:
+### Branch Structure
 
 ```
-Master ──────────────────────────────────────→ (Producción)
+Master ──────────────────────────────────────→ (Production)
     \
-     \ Release (develop_tfm) ─────────────────→ (Desarrollo principal)
+     \ Release (develop_tfm) ─────────────────→ (Main development)
           \
-           \ Feature/tfm_gdl ─────────────────→ (Desarrollo individual)
+           \ Feature/tfm_gdl ─────────────────→ (Individual development)
 ```
 
-### Ramas Principales:
+### Main Branches:
 
-- **`master`**: Rama de producción (código estable)
-- **`develop_tfm`**: Rama de desarrollo principal (Release)
-- **`feature/tfm_gdl`**: Rama de desarrollo individual (GERALD DORNEVAL)
+- **`master`**: Production branch (stable code)
+- **`develop_tfm`**: Main development branch (Release)
+- **`feature/tfm_gdl`**: Individual development branch (GERALD DORNEVAL)
 
-### Comandos para Trabajar con Branches:
+### Commands for Working with Branches
 
-#### 1. Cambiar a la rama de desarrollo principal:
+#### 1. Switch to the main development branch:
 ```bash
 git checkout develop_tfm
 ```
 
-#### 2. Crear y cambiar a una rama de feature personal:
+#### 2. Create and switch to a personal feature branch:
 ```bash
-git checkout -b feature/tfm_gdl  # rama de desarrollo de una persona
+git checkout -b feature/tfm_gdl  # personal development branch
 ```
 
-#### 3. Integrar cambios de feature a desarrollo:
+#### 3. Integrate feature changes into development:
 ```bash
-# Agregar cambios al staging area
+# Add changes to the staging area
 git add .
 
-# Hacer commit con mensaje descriptivo
-git commit -m "descripción del cambio"
+# Commit with a descriptive message
+git commit -m "description of the change"
 
-# Hacer push de la rama feature al repositorio remoto
-git push -u origin feature/tu-rama
+# Push the feature branch to the remote repository
+git push -u origin feature/your-branch
 
-# Crear Pull Request en GitHub:
-# 1. Ve a https://github.com/UCM-TFM/ai-recomender
-# 2. Crea una Pull Request desde tu rama feature hacia develop_tfm
-# 3. Solicita revisión del código
-# 4. Una vez aprobada, hacer merge a través de GitHub
+# Create a Pull Request on GitHub:
+# 1. Go to https://github.com/UCM-TFM/ai-recomender
+# 2. Open a Pull Request from your feature branch into develop_tfm
+# 3. Request a code review
+# 4. Once approved, merge through GitHub
 ```
-### Notas Importantes:
+### Important Notes:
 
-- Siempre hacer pull antes de empezar a trabajar: `git pull origin <rama>`
-- Hacer commits frecuentes con mensajes descriptivos
-- **Usar Pull Requests**: No hacer merge directo, siempre crear PR para revisión de código
-- Probar el código antes de hacer push y crear PR
-- Las ramas feature pueden mantenerse activas para desarrollo continuo
-- Eliminar las ramas feature después del merge exitoso (opcional)
+- Always pull before you start working: git pull origin <branch>
+- Make frequent commits with clear messages
+- **Use Pull Requests:** Never merge directly — always create a PR for code review
+- Test your code before pushing and opening a PR
+- Feature branches can remain active for ongoing development
+- Delete feature branches after a successful merge (optional)
 
