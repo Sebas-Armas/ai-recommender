@@ -8,7 +8,7 @@ from pprint import pprint
 
 # --- Configuration ---
 # API Key from environment variable
-API_KEY = os.getenv("AEMET_API_KEY", "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJzZWJhc3RpYW5jYWxkZXJvbnF1aW50ZXJvQGdtYWlsLmNvbSIsImp0aSI6IjY2NzllZWRiLTRkODctNDVhYS1iMGJlLThmMDViZmViYTA1YyIsImlzcyI6IkFFTUVUIiwiaWF0IjoxNzUyNzY4MjE0LCJ1c2VySWQiOiI2Njc5ZWVkYi00ZDg3LTQ1YWEtYjBiZS04ZjA1YmZlYmEwNWMiLCJyb2xlIjoiIn0.gaACGhgfrEMFXJDj6-PjjudYlnFCHbvK87Uko2QBHcY")
+API_KEY = os.getenv("AEMET_API_KEY", "PUT_YOUR_API_KEY_HERE")
 
 # External paths for data files
 DATA_DIR = "/Users/sebastian/Desktop/Data-TFM/raw/weather/"
