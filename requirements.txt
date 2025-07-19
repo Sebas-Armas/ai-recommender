@@ -7,5 +7,15 @@ six==1.17.0
 tzdata==2025.2
 wheel==0.45.1
 requests
-selenium 
+selenium
 webdriver-manager
+datasets
+transformers
+hf_xet
+protobuf
+sentencepiece
+
+
+--extra-index-url https://download.pytorch.org/whl/cu126
+
+torch
