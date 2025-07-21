@@ -6,11 +6,8 @@ import swagger_client
 from swagger_client.rest import ApiException
 from pprint import pprint
 
-# --- Configuration ---
-# API Key from environment variable
 API_KEY = os.getenv("AEMET_API_KEY", "PUT_YOUR_API_KEY_HERE")
 
-# External paths for data files
 DATA_DIR = "/Users/sebastian/Desktop/Data-TFM/raw/weather/"
 INVENTORY_FILENAME = "weather_provinces_inventory.json"
 OUTPUT_FILENAME = "historical_weather_2015-2024.json"
