@@ -1,0 +1,102 @@
+[
+  {
+    "review_id": "r1",
+    "original_text": "The food was delicious but the service was very slow.",
+    "detected_aspects": [
+      {
+        "aspect": "food",
+        "sentiment": {
+          "label": "negative",
+          "score": 0.6528224349021912
+        }
+      },
+      {
+        "aspect": "taste",
+        "sentiment": {
+          "label": "negative",
+          "score": 0.6676247119903564
+        }
+      }
+    ]
+  },
+  {
+    "review_id": "r2",
+    "original_text": "Beautiful location and very friendly staff!",
+    "detected_aspects": [
+      {
+        "aspect": "location",
+        "sentiment": {
+          "label": "positive",
+          "score": 0.9203076362609863
+        }
+      }
+    ]
+  },
+  {
+    "review_id": "r3",
+    "original_text": "The place was clean but too noisy at night.",
+    "detected_aspects": [
+      {
+        "aspect": "noise",
+        "sentiment": {
+          "label": "negative",
+          "score": 0.7363536953926086
+        }
+      },
+      {
+        "aspect": "cleanliness",
+        "sentiment": {
+          "label": "negative",
+          "score": 0.6939159631729126
+        }
+      }
+    ]
+  },
+  {
+    "review_id": "r4",
+    "original_text": "Great value for money but the food could be better.",
+    "detected_aspects": [
+      {
+        "aspect": "food",
+        "sentiment": {
+          "label": "positive",
+          "score": 0.6567294001579285
+        }
+      },
+      {
+        "aspect": "value",
+        "sentiment": {
+          "label": "positive",
+          "score": 0.6146184802055359
+        }
+      }
+    ]
+  },
+  {
+    "review_id": "r5",
+    "original_text": "Fantastic atmosphere and amazing service.",
+    "detected_aspects": [
+      {
+        "aspect": "service",
+        "sentiment": {
+          "label": "positive",
+          "score": 0.9296908378601074
+        }
+      },
+      {
+        "aspect": "atmosphere",
+        "sentiment": {
+          "label": "positive",
+          "score": 0.9223822355270386
+        }
+      },
+      {
+        "aspect": "ambience",
+        "sentiment": {
+          "label": "positive",
+          "score": 0.9320675730705261
+        }
+      }
+    ]
+  }
+]

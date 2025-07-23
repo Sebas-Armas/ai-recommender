@@ -1,0 +1,79 @@
+{
+    "tourism": [
+        "ticket price",
+        "guides",
+        "preservation",
+        "accessibility",
+        "historical information",
+        "signage"
+    ],
+    "nature_adventure": [
+        "safety",
+        "signage",
+        "cleanliness",
+        "guides",
+        "price",
+        "difficulty",
+        "scenery"
+    ],
+    "sun_beach": [
+        "cleanliness",
+        "crowding",
+        "safety",
+        "services",
+        "price",
+        "atmosphere"
+    ],
+    "gastronomic": [
+        "taste",
+        "presentation",
+        "price",
+        "service",
+        "ambience",
+        "waiting time",
+        "View",
+        "food",
+        "location", 
+        "Staff",
+        "cleanliness", 
+        "noise", 
+        "value", 
+        "atmosphere"
+    ],
+    "religious": [
+        "accessibility",
+        "spiritual atmosphere",
+        "organization",
+        "guides",
+        "facilities"
+    ],
+    "shopping": [
+        "variety",
+        "price",
+        "customer service",
+        "quality",
+        "availability"
+    ],
+    "health_wellness": [
+        "facilities quality",
+        "service",
+        "cleanliness",
+        "value for money",
+        "ambience"
+    ],
+    "sports": [
+        "infrastructure",
+        "organization",
+        "price",
+        "accessibility",
+        "atmosphere"
+    ],
+    "events": [
+        "sound quality",
+        "organization",
+        "price",
+        "atmosphere",
+        "access",
+        "security"
+    ]
+}
