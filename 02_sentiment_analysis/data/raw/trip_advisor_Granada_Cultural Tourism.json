@@ -5,10 +5,14 @@
         {
             "name": "1. Parque De Las Ciencias",
             "url": "https://www.tripadvisor.com/Attraction_Review-g187441-d520937-Reviews-Parque_De_Las_Ciencias-Granada_Province_of_Granada_Andalucia.html",
-            "address": "",
-            "latitude": null,
-            "longitude": null,
+            "about": "An interactive science center and museum with more than 70,000 square meters dedicated to enjoy cultural leisure, smart fun and educational entertainment. Located at 15 minutes on foot from the historical center of the city, with more than 700,000 visitors a year, it has become established as the most visited museum in Andalusia. Nature, astronomy, mechanical games, optical effects or a journey inside the human body are some of the permanent contents of the museum for all ages. 27,000 m2 of green areas, 5,000 m2 of temporary exhibitions, rest area, free picnic and café-restaurant for having a good day. It also host the 'BioDomo', a space dedicated to the biodiversity of the planet that houses more than 200 species between animals and plants.",
+            "address": "Avenida Ciencia s/n, 18006 Granada Spain",
+            "site_url": "http://www.parqueciencias.com/",
+            "rating": "4.4",
             "reviews": [
+                {
+                    "text": "Great museum, interactive, very nice diverse… but if you do not speak Spanish, don’t go to the bird show, everything will be told in Spanish…. You even have no clue if taking pictures is allowed or not."
+                },
                 {
                     "text": "A huge place where you can spend the whole morning and part of the afternoon seeing and enjoying it, with different areas and shows to entertain and educate both adults and children."
                 },
@@ -35,9 +39,10 @@
         {
             "name": "2. Museum of Alhambra",
             "url": "https://www.tripadvisor.com/Attraction_Review-g187441-d1913164-Reviews-Museum_of_Alhambra-Granada_Province_of_Granada_Andalucia.html",
-            "address": "",
-            "latitude": null,
-            "longitude": null,
+            "about": "Monday Closed",
+            "address": "Palacio de Carlos V, 18009 Granada Spain",
+            "site_url": "http://www.juntadeandalucia.es/cultura/museos/MALH/?lng=en",
+            "rating": "4.5",
             "reviews": [
                 {
                     "text": "This small museum exhibit in the Carlos Palace is easy to miss and I think a lot of visitors to the Alhambra would walk straight past. However it is an interesting and small museum, and it's great that it is free too. Definitely worth 30 minutes to wander through, for greater context about the history and art of the Alhambra; the information we learned here enriched the rest of the visit on the day."
@@ -63,42 +68,16 @@
             ]
         },
         {
-            "name": "3. Archive Saint John of God Museum",
-            "url": "https://www.tripadvisor.com/Attraction_Review-g187441-d240255-Reviews-Archive_Saint_John_of_God_Museum-Granada_Province_of_Granada_Andalucia.html",
-            "address": "",
-            "latitude": null,
-            "longitude": null,
-            "reviews": [
-                {
-                    "text": "A surprisingly extensive and well-maintained museum in a beautiful old house, dedicated to San Juan de Dios, who dedicated himself entirely to the service of the poor after a life of searching and adventure. Moving even if you enter with no knowledge of the man."
-                },
-                {
-                    "text": "Just a couple of large rooms (capitular room, refectory, ...). You have to go through them to get to the churchbuilding anyway."
-                },
-                {
-                    "text": "The best way to explore Granada apart from perhaps a guided walking tour is to get a good Guide Book and discover some less busy and hidden places. This building is beautiful and as others have said it is a hidden gem"
-                },
-                {
-                    "text": "I stumbled upon this building while wandering the streets and found it to be very interesting and well worth stopping for .Its a quiet and tranquil place ,not manic like some other attractions in Granada"
-                },
-                {
-                    "text": "After days of bewildering albeit well intentioned audioguides from Sevilla to Granada, we were treated to a wonderful private tour of this gem of a museum, the residence of San Juan de Dios. A magnificent and touching art collection is found within, ably illuminated by our very knowledgeable English speaking guide Felipe. Through his eyes we learned about the specific iconography of the religious works within this sanctuary in a way no audioguide could match. Pair a visit here with the very beautiful Basilico de San Juan de Dios. Both a fitting tribute to a true saint."
-                },
-                {
-                    "text": "A very nice museum built from the family house that took care of St John in his last days on earth. The guide was dynamic and charismatic and she shared with us her entuasm about the place and the Saint. A must see in town in order to better understand the local history."
-                },
-                {
-                    "text": "For the price of €3 you get a private tour, in English of this museum with really helpful historical perspectives. Im pleased I saw this on TripAdvisor otherwise would never have found it. Gives a lot of information and helps with the understanding of some of the other places in the city related to St Juan de Dios."
-                }
-            ]
-        },
-        {
-            "name": "4. Museo Cuevas del Sacromonte",
+            "name": "3. Museo Cuevas del Sacromonte",
             "url": "https://www.tripadvisor.com/Attraction_Review-g187441-d7147132-Reviews-Museo_Cuevas_del_Sacromonte-Granada_Province_of_Granada_Andalucia.html",
-            "address": "",
-            "latitude": null,
-            "longitude": null,
+            "about": null,
+            "address": "Barranco de los Negros, 18010 Granada Spain",
+            "site_url": "http://www.sacromontegranada.com/",
+            "rating": "4.3",
             "reviews": [
+                {
+                    "text": "Above expectations long walk in almost 40 degrees, but once there you might buy drinks and rest for a while before visiting the caves. Interesting insight into how people lived in the caves and the daily life of the gypsies."
+                },
                 {
                     "text": "30-40 minute walk from Cathedral (there is a mini bus from city center to Sacromonte); great presentations in various caves about the people who lived there and the development of flamenco; informative videos, photographs, display boards, installations in different caves (e.g. a home, a barn, a iron foundry, potter’s room, the flood of 1963, history of oppression of Gypsies, etc.) Nice cafe/restaurant at ticket counter. Not to be missed!"
                 },
@@ -119,30 +98,6 @@
                 },
                 {
                     "text": "This museum is very interesting, we have the chance to enter the caves made by ancient Gypsies of Granada. It is a wonderful dive into the past of the place. Too special!"
-                }
-            ]
-        },
-        {
-            "name": "5. Palacio de los Olvidados",
-            "url": "https://www.tripadvisor.com/Attraction_Review-g187441-d6276230-Reviews-Palacio_de_los_Olvidados-Granada_Province_of_Granada_Andalucia.html",
-            "address": "",
-            "latitude": null,
-            "longitude": null,
-            "reviews": [
-                {
-                    "text": "It is interesting, it has nothing spectacular, but it is very entertaining and faithful to the time that it narrates. You can see all the instruments of torture the Inquisition used. It is exactly what is explained in the description of the museum. It has a very economical price and if you have a little time you can have a moment \"of terror\"."
-                },
-                {
-                    "text": "Despite offering discounted rates for children, my 8-year-old son found the content to be \"too much\" and asked to leave. The exhibits are pretty disturbing even for adults! While it's an informative visit for older teenagers, with an interest in history, parents should consider the sensitive nature of the exhibits when deciding whether to bring younger children. - There is an area upstairs, with a nice view, that served well as a waiting room during my visit."
-                },
-                {
-                    "text": "The Palace has an exhibition of the inquisition and a flamenco show every afternoon in a double session. Everything very nice and cared for. Flamenco is an art and must be promoted. 100% recommended"
-                },
-                {
-                    "text": "Historical and chilling experience about one of the darkest periods of the Church. The exhibition covers the different medieval torture tools used during the inquisition. Hidden in Granada, the space is spread over 2 floors with a pleasant view of the Alhambra. Recommended but not suitable for sensitive people."
-                },
-                {
-                    "text": "Found this museum by accident but what an amazing place! Really interesting information and instruments of torture were completely chilling ! Loads of details provided and historical context."
                 }
             ]
         }

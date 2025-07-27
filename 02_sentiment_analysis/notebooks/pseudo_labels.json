@@ -1,101 +1,232 @@
 [
   {
-    "review_id": "r1",
-    "original_text": "The food was delicious but the service was very slow.",
-    "detected_aspects": [
+    "review_id": 1,
+    "text": "A huge place where you can spend the whole morning and part of the afternoon seeing and enjoying it, with different areas and shows to entertain and educate both adults and children.",
+    "aspects": [
       {
-        "aspect": "food",
-        "sentiment": {
-          "label": "negative",
-          "score": 0.6528224349021912
-        }
-      },
-      {
-        "aspect": "taste",
-        "sentiment": {
-          "label": "negative",
-          "score": 0.6676247119903564
-        }
+        "sentence": "A huge place where you can spend the whole morning and part of the afternoon seeing and enjoying it, with different areas and shows to entertain and educate both adults and children.",
+        "aspect": "educational",
+        "score": 0.55,
+        "sentiment": "POSITIVE",
+        "sentiment_score": 1.0
       }
     ]
   },
   {
-    "review_id": "r2",
-    "original_text": "Beautiful location and very friendly staff!",
-    "detected_aspects": [
+    "review_id": 2,
+    "text": "Unheard of, admission for disabled visitors and their companions is not free as everywhere, Pompidou Malaga, any museum in the Community of Madrid, etc.",
+    "aspects": [
       {
-        "aspect": "location",
-        "sentiment": {
-          "label": "positive",
-          "score": 0.9203076362609863
-        }
+        "sentence": "Unheard of, admission for disabled visitors and their companions is not free as everywhere, Pompidou Malaga, any museum in the Community of Madrid, etc.",
+        "aspect": "access for disabled visitors",
+        "score": 0.68,
+        "sentiment": "NEGATIVE",
+        "sentiment_score": 1.0
       }
     ]
   },
   {
-    "review_id": "r3",
-    "original_text": "The place was clean but too noisy at night.",
-    "detected_aspects": [
+    "review_id": 3,
+    "text": "I was having a great time in this museum until I saw the Birds in Flight section- these birds were tied to ropes without any food or water, overstimulated to massive groups of school children who were hyper around them. After I saw an owl try to fly and couldn\u2019t because of the rope, I got very upset and heartbroken. I\u2019ve tried to find the conservation policy of the museum and only found info on the BioDome but not the Birds in Flight section. I really hope these birds are rescued. Otherwise, I do not recommend contributing to this business.",
+    "aspects": [
       {
-        "aspect": "noise",
-        "sentiment": {
-          "label": "negative",
-          "score": 0.7363536953926086
-        }
+        "sentence": "I was having a great time in this museum until I saw the Birds in Flight section- these birds were tied to ropes without any food or water, overstimulated to massive groups of school children who were hyper around them.",
+        "aspect": "exhibitions",
+        "score": 0.26,
+        "sentiment": "NEGATIVE",
+        "sentiment_score": 1.0
       },
       {
-        "aspect": "cleanliness",
-        "sentiment": {
-          "label": "negative",
-          "score": 0.6939159631729126
-        }
+        "sentence": "After I saw an owl try to fly and couldn\u2019t because of the rope, I got very upset and heartbroken.",
+        "aspect": "physical accessibility",
+        "score": 0.13,
+        "sentiment": "NEGATIVE",
+        "sentiment_score": 0.99
+      },
+      {
+        "sentence": "I\u2019ve tried to find the conservation policy of the museum and only found info on the BioDome  but",
+        "aspect": "preservation",
+        "score": 0.27,
+        "sentiment": "NEGATIVE",
+        "sentiment_score": 1.0
+      },
+      {
+        "sentence": "not the Birds in Flight section.",
+        "aspect": "physical accessibility",
+        "score": 0.12,
+        "sentiment": "NEGATIVE",
+        "sentiment_score": 1.0
+      },
+      {
+        "sentence": "I really hope these birds are rescued.",
+        "aspect": "preservation",
+        "score": 0.28,
+        "sentiment": "POSITIVE",
+        "sentiment_score": 1.0
+      },
+      {
+        "sentence": "Otherwise, I do not recommend contributing to this business.",
+        "aspect": "preservation",
+        "score": 0.15,
+        "sentiment": "NEGATIVE",
+        "sentiment_score": 0.99
       }
     ]
   },
   {
-    "review_id": "r4",
-    "original_text": "Great value for money but the food could be better.",
-    "detected_aspects": [
+    "review_id": 4,
+    "text": "It is a very interesting activity to do as a family, they have quite a lot of exhibitions, the biodome is very entertaining and the planetarium with several sessions as well, children and adults can experience and spend a pleasant day, in the bird show you learn a lot and there are different workshops at different times",
+    "aspects": [
       {
-        "aspect": "food",
-        "sentiment": {
-          "label": "positive",
-          "score": 0.6567294001579285
-        }
-      },
-      {
-        "aspect": "value",
-        "sentiment": {
-          "label": "positive",
-          "score": 0.6146184802055359
-        }
+        "sentence": "It is a very interesting activity to do as a family, they have quite a lot of exhibitions, the biodome is very entertaining and the planetarium with several sessions as well, children and adults can experience and spend a pleasant day, in the bird show you learn a lot and there are different workshops at different times",
+        "aspect": "educational",
+        "score": 0.64,
+        "sentiment": "POSITIVE",
+        "sentiment_score": 1.0
       }
     ]
   },
   {
-    "review_id": "r5",
-    "original_text": "Fantastic atmosphere and amazing service.",
-    "detected_aspects": [
+    "review_id": 5,
+    "text": "Very good science park for a city of its size. Multiple exhibits and buildings, much bigger than it looks. Biodome is a hidden gem of Granada. Can easily spend 5-6 hours there. On-site cafeteria was mediocre. Overall the park is definitely worth a visit for the price.",
+    "aspects": [
       {
-        "aspect": "service",
-        "sentiment": {
-          "label": "positive",
-          "score": 0.9296908378601074
-        }
+        "sentence": "Very good science park for a city of its size.",
+        "aspect": "educational",
+        "score": 0.64,
+        "sentiment": "POSITIVE",
+        "sentiment_score": 1.0
       },
       {
-        "aspect": "atmosphere",
-        "sentiment": {
-          "label": "positive",
-          "score": 0.9223822355270386
-        }
+        "sentence": "Multiple exhibits and buildings, much bigger than it looks.",
+        "aspect": "exhibitions",
+        "score": 0.57,
+        "sentiment": "POSITIVE",
+        "sentiment_score": 1.0
       },
       {
-        "aspect": "ambience",
-        "sentiment": {
-          "label": "positive",
-          "score": 0.9320675730705261
-        }
+        "sentence": "Biodome is a hidden gem of Granada.",
+        "aspect": "preservation",
+        "score": 0.23,
+        "sentiment": "POSITIVE",
+        "sentiment_score": 1.0
+      },
+      {
+        "sentence": "Can easily spend 5-6 hours there.",
+        "aspect": "physical accessibility",
+        "score": 0.26,
+        "sentiment": "NEGATIVE",
+        "sentiment_score": 0.95
+      },
+      {
+        "sentence": "On-site cafeteria was mediocre.",
+        "aspect": "physical accessibility",
+        "score": 0.37,
+        "sentiment": "NEGATIVE",
+        "sentiment_score": 1.0
+      },
+      {
+        "sentence": "Overall the park is definitely worth a visit for the price.",
+        "aspect": "the price of admission",
+        "score": 0.4,
+        "sentiment": "POSITIVE",
+        "sentiment_score": 1.0
+      }
+    ]
+  },
+  {
+    "review_id": 6,
+    "text": "We had a pleasant time in this museum which is huge and very informative for both young and old. There is so much to see that you have to plan a day to visit everything. The museum combines very detailed explanations and activities to experiment. It is just a shame that a plan is not given to the reception so that the public can see everything there is to see. The museum is a 20-minute walk from the centre of Granada.",
+    "aspects": [
+      {
+        "sentence": "We had a pleasant time in this museum which is huge and very informative for both young and old.",
+        "aspect": "educational",
+        "score": 0.81,
+        "sentiment": "POSITIVE",
+        "sentiment_score": 1.0
+      },
+      {
+        "sentence": "There is so much to see that you have to plan a day to visit everything.",
+        "aspect": "accessibility",
+        "score": 0.16,
+        "sentiment": "POSITIVE",
+        "sentiment_score": 1.0
+      },
+      {
+        "sentence": "The museum combines very detailed explanations and activities to experiment.",
+        "aspect": "educational",
+        "score": 0.71,
+        "sentiment": "POSITIVE",
+        "sentiment_score": 1.0
+      },
+      {
+        "sentence": "It is just a shame that a plan is not given to the reception so that the public can see everything there is to see.",
+        "aspect": "accessibility",
+        "score": 0.38,
+        "sentiment": "NEGATIVE",
+        "sentiment_score": 0.99
+      },
+      {
+        "sentence": "The museum is a 20-minute walk from the centre of Granada.",
+        "aspect": "physical accessibility",
+        "score": 0.37,
+        "sentiment": "POSITIVE",
+        "sentiment_score": 0.99
+      }
+    ]
+  },
+  {
+    "review_id": 7,
+    "text": "Even as a tourist who is not from Granada, we really enjoyed this science museum which we visited as we had an extra day to kill in Granda and had seen most of the other tourist sites. It is a truly enormous complex, one of the largest science museums we have been to, and has lots of different zones covering for example, the human body, space, biology and wildlife etc (with live animals like monkeys in the rainforest-like biodome). There was also a very impressive taxidermy section with very realistic stuffed animals. There are also outdoor areas, a garden, butterfly exhibit and tower with views over the city. What is impressive about the exhibits is they cater to different ages; interesting to both younger and older children and adults, with lots to learn and lots of interactivity. The signs have the right level of detail; in both Spanish and English. The planetarium was just in Spanish so we skipped that.",
+    "aspects": [
+      {
+        "sentence": "Even as a tourist who is not from Granada, we really enjoyed this science museum which we visited as we had an extra day to kill in Granda and had seen most of the other tourist sites.",
+        "aspect": "educational",
+        "score": 0.57,
+        "sentiment": "POSITIVE",
+        "sentiment_score": 1.0
+      },
+      {
+        "sentence": "It is a truly enormous complex, one of the largest science museums we have been to, and has lots of different zones covering for example, the human body, space, biology and wildlife etc (with live animals like monkeys in the rainforest-like biodome).",
+        "aspect": "educational",
+        "score": 0.48,
+        "sentiment": "POSITIVE",
+        "sentiment_score": 1.0
+      },
+      {
+        "sentence": "There was also a very impressive taxidermy section with very realistic stuffed animals.",
+        "aspect": "preservation",
+        "score": 0.22,
+        "sentiment": "POSITIVE",
+        "sentiment_score": 1.0
+      },
+      {
+        "sentence": "There are also outdoor areas, a garden, butterfly exhibit and tower with views over the city.",
+        "aspect": "exhibitions",
+        "score": 0.21,
+        "sentiment": "POSITIVE",
+        "sentiment_score": 1.0
+      },
+      {
+        "sentence": "What is impressive about the exhibits is they cater to different ages; interesting to both younger and older children and adults, with lots to learn and lots of interactivity.",
+        "aspect": "educational",
+        "score": 0.58,
+        "sentiment": "POSITIVE",
+        "sentiment_score": 1.0
+      },
+      {
+        "sentence": "The signs have the right level of detail; in both Spanish and English.",
+        "aspect": "signage",
+        "score": 0.78,
+        "sentiment": "POSITIVE",
+        "sentiment_score": 1.0
+      },
+      {
+        "sentence": "The planetarium was just in Spanish so we skipped that.",
+        "aspect": "exhibitions",
+        "score": 0.14,
+        "sentiment": "NEGATIVE",
+        "sentiment_score": 1.0
       }
     ]
   }

@@ -14,6 +14,7 @@ transformers
 hf_xet
 protobuf
 sentencepiece
+sentence_splitter
 
 
 --extra-index-url https://download.pytorch.org/whl/cu126

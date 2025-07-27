@@ -1,0 +1,143 @@
+{
+  "cultural": {
+    "gmap_types": [
+      "tourist_attraction",
+      "point_of_interest",
+      "museum",
+      "church",
+      "synagogue",
+      "hindu_temple",
+      "art_gallery"
+    ],
+    "topics": [
+      "the price of admission",
+      "access for disabled visitors",
+      "physical accessibility",
+      "ticket price",
+      "opening hours",
+      "queue times",
+      "guides",
+      "audio guides",
+      "exhibitions",
+      "temporary exhibitions",
+      "historical information",
+      "preservation",
+      "accessibility",
+      "staff friendliness",
+      "signage",
+      "special events",
+      "educational"
+    ]
+  },
+  "nature_adventure": {
+    "gmap_types": [
+      "park",
+      "campground",
+      "natural_feature",
+      "rv_park",
+      "hiking_area"
+    ],
+    "topics": [
+      "safety",
+      "signage",
+      "cleanliness",
+      "guides",
+      "price",
+      "difficulty",
+      "scenery"
+    ]
+  },
+  "sun_beach": {
+    "gmap_types": ["beach", "lodging", "spa"],
+    "topics": [
+      "cleanliness",
+      "crowding",
+      "safety",
+      "services",
+      "price",
+      "atmosphere"
+    ]
+  },
+  "gastronomic": {
+    "gmap_types": ["restaurant", "bar", "cafe", "bakery", "food"],
+    "topics": [
+      "taste",
+      "presentation",
+      "price",
+      "service",
+      "ambience",
+      "waiting time",
+      "View",
+      "food",
+      "location",
+      "Staff",
+      "cleanliness",
+      "noise",
+      "value",
+      "atmosphere"
+    ]
+  },
+  "religious": {
+    "gmap_types": [
+      "church",
+      "mosque",
+      "synagogue",
+      "hindu_temple",
+      "place_of_worship"
+    ],
+    "topics": [
+      "accessibility",
+      "spiritual atmosphere",
+      "organization",
+      "guides",
+      "facilities"
+    ]
+  },
+  "shopping": {
+    "gmap_types": [
+      "shopping_mall",
+      "store",
+      "department_store",
+      "clothing_store",
+      "gift_shop"
+    ],
+    "topics": [
+      "variety",
+      "price",
+      "customer service",
+      "quality",
+      "availability"
+    ]
+  },
+  "health_wellness": {
+    "gmap_types": ["spa", "beauty_salon", "gym"],
+    "topics": [
+      "facilities quality",
+      "service",
+      "cleanliness",
+      "value for money",
+      "ambience"
+    ]
+  },
+  "sports": {
+    "gmap_types": ["stadium", "gym", "sports_complex"],
+    "topics": [
+      "infrastructure",
+      "organization",
+      "price",
+      "accessibility",
+      "atmosphere"
+    ]
+  },
+  "events": {
+    "gmap_types": ["night_club", "stadium", "movie_theater", "park"],
+    "topics": [
+      "sound quality",
+      "organization",
+      "price",
+      "atmosphere",
+      "access",
+      "security"
+    ]
+  }
+}
