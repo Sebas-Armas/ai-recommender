@@ -86,6 +86,7 @@ htmlcov/
 coverage.xml
 *.cover
 .hypothesis/
+test/
 
 # ===== OS SPECIFIC =====
 # Windows
