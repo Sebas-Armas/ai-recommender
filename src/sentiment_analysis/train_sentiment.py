@@ -23,7 +23,9 @@ logger = logging.getLogger(__name__)
 def main():
     """Script principal de procesamiento de sentimientos"""
     
-    print(" TUI Sentiment Analysis - Procesamiento de Reviews")
+    print("TUI Sentiment Analysis - Procesamiento de Reviews")
+    print("=" * 60)
+    print("MODO OPTIMIZADO: Maximo 5K reviews para evitar problemas de memoria")
     print("=" * 60)
     
     try:
@@ -62,16 +64,14 @@ def main():
                     
                     print(f"   {score_emoji} {dest}: {sentiment_score:.3f} ({predominant}) - {total_reviews} reviews")
             
-            print("\nDeseas reprocesar los datos? (esto puede tomar 15-30 minutos)")
-            response = input("Escribe 'si' para reprocesar, cualquier otra tecla para usar datos existentes: ")
-            
-            if response.lower() not in ['si', 's', 'yes', 'y']:
-                print(" Usando datos existentes")
-                return True
+            print("\nDatos previamente procesados encontrados.")
+            print("Usando datos existentes para continuar pruebas rapidamente...")
+            return True
         
         # Paso 3: Procesar reviews
-        print("\n Paso 3: Procesando dataset de reviews...")
-        print(" Esto puede tomar entre 15-30 minutos dependiendo del tamao...")
+        print("\nPaso 3: Procesando dataset de reviews...")
+        print("OPTIMIZADO: Maximo 5K reviews, tiempo estimado 10-15 minutos...")
+        print("Gestion inteligente de memoria para evitar pantalla azul...")
         
         processed_reviews = analyzer.process_reviews_dataset()
         
@@ -142,12 +142,14 @@ def main():
         print("=" * 60)
         print()
         print(" Resumen:")
-        print(f"    Reviews analizadas: {len(processed_reviews):,}")
-        print(f"    Destinos procesados: {len(dest_summary) if dest_summary else 0}")
-        print(f"    Modelo utilizado: {analyzer.current_model}")
-        print(f"    Entradas en cache: {len(analyzer.sentiment_cache):,}")
+        print(f"📊    Reviews analizadas: {len(processed_reviews):,}")
+        print(f"🎯    Destinos procesados: {len(dest_summary) if dest_summary else 0}")
+        print(f"🤖    Modelo utilizado: {analyzer.current_model}")
+        print(f"💾    Entradas en cache: {len(analyzer.sentiment_cache):,}")
+        print(f"⚡    Memoria optimizada: Lotes de 8, máximo 5K reviews")
         print()
-        print(" Siguiente paso: Ejecutar API con 'python src/sentiment_analysis/api.py'")
+        print("✅ ENTRENAMIENTO COMPLETADO SIN PROBLEMAS DE MEMORIA")
+        print("📋 Siguiente paso: Ejecutar API con 'python run_sentiment_api.py'")
         
         return True
         

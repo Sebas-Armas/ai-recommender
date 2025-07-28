@@ -16,11 +16,11 @@ class Settings(BaseSettings):
     VERSION: str = "1.0.0"
     DEBUG: bool = Field(False, env="DEBUG")
     
-    # Rutas del proyecto
-    BASE_DIR: Path = Path(__file__).parent.parent
+    # Rutas del proyecto  
+    BASE_DIR: Path = Path(__file__).parent.parent.parent  # Ir a directorio raíz
     DATA_RAW_DIR: Path = BASE_DIR / "data" / "raw"
     DATA_PROCESSED_DIR: Path = BASE_DIR / "data" / "processed"
-    MODELS_DIR: Path = BASE_DIR / "models"
+    MODELS_DIR: Path = BASE_DIR / "data" / "models"  # Corregir ruta de modelos
     LOGS_DIR: Path = BASE_DIR / "logs"
     
     # Database PostgreSQL

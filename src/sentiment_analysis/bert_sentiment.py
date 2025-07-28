@@ -214,7 +214,7 @@ class MultilingualSentimentAnalyzer:
                 'scores': {'positive': 0.33, 'neutral': 0.34, 'negative': 0.33}
             }
     
-    def analyze_batch(self, texts: List[str], batch_size: int = 32) -> List[Dict]:
+    def analyze_batch(self, texts: List[str], batch_size: int = 8) -> List[Dict]:
         """Analiza sentimiento de mltiples textos en lotes"""
         if not self.sentiment_pipeline:
             logger.error("Modelo no cargado")
@@ -234,7 +234,16 @@ class MultilingualSentimentAnalyzer:
             
             results.extend(batch_results)
             
-            if (i // batch_size + 1) % 10 == 0:
+            # OPTIMIZACIÓN MEMORIA: Limpiar cache cada 50 lotes
+            if (i // batch_size + 1) % 50 == 0:
+                logger.info(f"Procesados {i + len(batch_texts)}/{len(texts)} textos - Liberando memoria...")
+                import gc
+                gc.collect()
+                # Limpiar cache si crece mucho
+                if len(self.sentiment_cache) > 1000:
+                    self.sentiment_cache.clear()
+                    logger.info("Cache de sentimientos limpiado")
+            elif (i // batch_size + 1) % 10 == 0:
                 logger.info(f"Procesados {i + len(batch_texts)}/{len(texts)} textos")
         
         logger.info(f"Anlisis completado: {len(results)} resultados")
@@ -266,10 +275,15 @@ class MultilingualSentimentAnalyzer:
             valid_reviews = reviews_df[reviews_df[text_column].notna()]
             logger.info(f"Reviews vlidas: {len(valid_reviews):,}")
             
-            # Tomar muestra si el dataset es muy grande
-            if len(valid_reviews) > 10000:
-                logger.info("Dataset grande, tomando muestra de 10,000 reviews")
-                valid_reviews = valid_reviews.sample(n=10000, random_state=42)
+            # OPTIMIZACIÓN MEMORIA: Limitar máximo de reviews para evitar pantalla azul
+            max_reviews = min(5000, len(valid_reviews))  # Máximo 5K reviews
+            if len(valid_reviews) > max_reviews:
+                logger.info(f"Dataset grande, tomando muestra de {max_reviews:,} reviews para evitar problemas de memoria")
+                valid_reviews = valid_reviews.sample(n=max_reviews, random_state=42)
+                
+            # Liberar memoria explícitamente
+            import gc
+            gc.collect()
             
             # Analizar sentimientos
             texts = valid_reviews[text_column].tolist()

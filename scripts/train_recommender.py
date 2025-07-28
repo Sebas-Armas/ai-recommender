@@ -8,8 +8,8 @@ import os
 import logging
 from pathlib import Path
 
-# Aadir el directorio src al path
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
+# Añadir el directorio src al path
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
 
 from recommender.recommendation_engine import IntelligentTravelRecommender
 from config.settings import settings

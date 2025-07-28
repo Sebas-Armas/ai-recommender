@@ -6,8 +6,8 @@ Script para entrenar/procesar anlisis de sentimientos
 import sys
 import os
 
-# Aadir el directorio src al path
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
+# Añadir el directorio src al path
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
 
 from sentiment_analysis.train_sentiment import main
 
