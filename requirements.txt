@@ -1,0 +1,56 @@
+# TUI Travel Agent - Production Requirements
+# Python version: 3.10+
+# Last updated: July 22, 2025
+
+# ===== CORE FRAMEWORK =====
+fastapi==0.116.1                # API REST framework
+uvicorn==0.35.0                  # ASGI server
+pydantic==2.11.7                # Data validation  
+pydantic-settings==2.10.1       # Settings management
+
+# ===== TELEGRAM BOT =====
+python-telegram-bot==22.3       # Telegram Bot API
+httpx==0.28.1                    # Async HTTP client
+
+# ===== MACHINE LEARNING =====
+# Forecasting (Prophet)
+prophet==1.1.7                   # Time series forecasting
+cmdstanpy==1.2.5                 # Stan backend for Prophet
+numpy==2.2.6                     # Numerical computing
+pandas==2.3.1                    # Data manipulation
+holidays==0.77                   # Holiday calendars
+
+# Sentiment Analysis (BERT)
+transformers==4.53.3             # Hugging Face transformers
+torch==2.7.1                     # PyTorch deep learning
+tokenizers==0.21.2               # Fast tokenizers
+safetensors==0.5.3               # Safe tensor serialization
+huggingface-hub==0.33.4          # Hugging Face model hub
+
+# Recommender System
+scikit-learn==1.7.1              # Machine learning library
+scipy==1.15.3                    # Scientific computing
+joblib==1.5.1                    # Parallel computing
+
+# ===== DATA PROCESSING =====
+python-dateutil==2.9.0.post0     # Date parsing utilities
+pytz==2025.2                     # Timezone handling
+tzdata==2025.2                   # Timezone data
+
+# ===== ENVIRONMENT & CONFIG =====
+python-dotenv==1.1.1             # .env file support
+typing-extensions==4.14.1        # Type hints extensions
+
+# ===== UTILITIES =====
+regex==2024.11.6                 # Regular expressions
+requests==2.32.4                 # HTTP requests library
+tqdm==4.67.1                     # Progress bars
+colorama==0.4.6                  # Terminal colors (Windows)
+PyYAML==6.0.2                    # YAML parsing
+
+# ===== ADDITIONAL DEPENDENCIES =====
+sympy==1.14.0                    # Symbolic mathematics
+matplotlib==3.10.3               # Plotting library
+pillow==11.3.0                   # Image processing
+Jinja2==3.1.6                    # Template engine
+networkx==3.4.2                  # Graph algorithms

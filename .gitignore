@@ -1,0 +1,154 @@
+# TUI Travel Agent - Git Ignore Rules
+
+# ===== ENVIRONMENT & CONFIG =====
+.env
+.env.local
+.env.production
+*.env
+config/local_settings.py
+config/secrets.py
+
+# ===== PYTHON =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ===== VIRTUAL ENVIRONMENTS =====
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+E_TFM/
+.venv/
+
+# ===== MODELS & DATA =====
+# Large model files (will be downloaded automatically)
+data/models/*.pkl
+data/models/cache/
+data/models/*.bin
+data/models/*.safetensors
+data/models/pytorch_model.bin
+
+# Processed data files (can be regenerated)
+data/processed/
+data/temp/
+
+# Large raw data files (keep structure, ignore content)
+data/raw/*.csv
+data/raw/*.json
+data/raw/*.parquet
+
+# ===== LOGS & MONITORING =====
+logs/
+*.log
+*.out
+*.err
+log_*.txt
+
+# ===== IDE & EDITORS =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ===== JUPYTER NOTEBOOKS =====
+.ipynb_checkpoints/
+*.ipynb
+
+# ===== TESTING =====
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+.hypothesis/
+
+# ===== OS SPECIFIC =====
+# Windows
+*.exe
+*.msi
+*.bat
+desktop.ini
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Linux
+*~
+
+# ===== TEMPORARY FILES =====
+*.tmp
+*.temp
+temp/
+tmp/
+*.bak
+*.backup
+
+# ===== DOCUMENTATION BUILD =====
+docs/_build/
+site/
+
+# ===== DATABASE =====
+*.db
+*.sqlite
+*.sqlite3
+
+# ===== CERTIFICATES & KEYS =====
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# ===== DEPLOYMENT =====
+docker-compose.override.yml
+.docker/
+kubernetes/secrets/
+
+# ===== BACKUP FILES =====
+v1.0/
+v2.0/
+backup/
+old/
+
+# ===== MONITORING & PROFILING =====
+*.prof
+.profile
+
+# ===== ML EXPERIMENT TRACKING =====
+mlruns/
+.mlflow/
+wandb/
+tensorboard_logs/
+
+# ===== KEEP THESE STRUCTURE FILES =====
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/models/.gitkeep
+!logs/.gitkeep
