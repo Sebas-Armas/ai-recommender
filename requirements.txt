@@ -15,6 +15,7 @@ hf_xet
 protobuf
 sentencepiece
 sentence_splitter
+python-dotenv==1.1.1
 
 
 --extra-index-url https://download.pytorch.org/whl/cu126

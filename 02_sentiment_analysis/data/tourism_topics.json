@@ -1,12 +1,10 @@
 {
   "cultural": {
     "gmap_types": [
-      "tourist_attraction",
-      "point_of_interest",
       "museum",
-      "church",
-      "synagogue",
-      "hindu_temple",
+      "monument",
+      "performing_arts_theater",
+      "historical_place",
       "art_gallery"
     ],
     "topics": [
@@ -29,14 +27,18 @@
       "educational"
     ]
   },
-  "nature_adventure": {
+  "entertainment_recreation": {
     "gmap_types": [
-      "park",
-      "campground",
-      "natural_feature",
-      "rv_park",
-      "hiking_area"
-    ],
+      "amusement_park",
+      "aquarium",
+      "casino",
+      "karaoke",
+      "movie_theater",
+      "stadium"
+    ]
+  },
+  "nature_adventure": {
+    "gmap_types": ["park", "campground", "rv_park", "hiking_area", "garden"],
     "topics": [
       "safety",
       "signage",
@@ -47,8 +49,8 @@
       "scenery"
     ]
   },
-  "sun_beach": {
-    "gmap_types": ["beach", "lodging", "spa"],
+  "aquatic": {
+    "gmap_types": ["beach", "water_park", "swimming_pool"],
     "topics": [
       "cleanliness",
       "crowding",
@@ -59,7 +61,7 @@
     ]
   },
   "gastronomic": {
-    "gmap_types": ["restaurant", "bar", "cafe", "bakery", "food"],
+    "gmap_types": ["restaurant", "bar", "cafe", "bakery", "pub"],
     "topics": [
       "taste",
       "presentation",
@@ -97,7 +99,7 @@
     "gmap_types": [
       "shopping_mall",
       "store",
-      "department_store",
+      "discount_store",
       "clothing_store",
       "gift_shop"
     ],
@@ -110,7 +112,7 @@
     ]
   },
   "health_wellness": {
-    "gmap_types": ["spa", "beauty_salon", "gym"],
+    "gmap_types": ["spa", "hospital", "wellness_center", "drugstore", "pharmacy"],
     "topics": [
       "facilities quality",
       "service",
@@ -120,24 +122,19 @@
     ]
   },
   "sports": {
-    "gmap_types": ["stadium", "gym", "sports_complex"],
+    "gmap_types": [
+      "gym",
+      "sports_club",
+      "sports_complex",
+      "arena",
+      "athletic_field"
+    ],
     "topics": [
       "infrastructure",
       "organization",
       "price",
       "accessibility",
       "atmosphere"
-    ]
-  },
-  "events": {
-    "gmap_types": ["night_club", "stadium", "movie_theater", "park"],
-    "topics": [
-      "sound quality",
-      "organization",
-      "price",
-      "atmosphere",
-      "access",
-      "security"
     ]
   }
 }
