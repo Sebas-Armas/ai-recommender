@@ -175,7 +175,7 @@ def extract_place(
     }
 
 
-def print_total_locals(locals: int, cat_count: int) -> None:
+def display_total_locals(locals: int, cat_count: int) -> None:
     gmap_places = 45
     print(f"Locals: {locals}\nGmap PLaces: {gmap_places}")
     total_places_prov = locals * gmap_places
@@ -209,7 +209,7 @@ def main():
 
     # 45 Gmao Places * locals_per_type = 225
     locals_per_type = 12
-    print_total_locals(locals_per_type, len(categories))
+    display_total_locals(locals_per_type, len(categories))
 
     for province in provinces:
         print(f"\n📍 Processing province: {province['name']}")
