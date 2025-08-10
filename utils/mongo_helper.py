@@ -54,7 +54,7 @@ class MongoHelper:
             res = self.collection.insert_one(document)
             return res.inserted_id
         except PyMongoError:
-            logger.exception(f"insert_one failed for document with place_id={document.get("place_id")}")
+            logger.exception(f'insert_one failed for document with place_id={document.get("place_id")}')
             return None
 
     def insert_many(self, documents: Iterable[Dict[str, Any]], ordered: bool = False) -> Dict[str, Any]:

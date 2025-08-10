@@ -166,8 +166,9 @@ def extract_place(
                 "originalText": rev.get("originalText", {}).get("text", ""),
                 "cleanText": clean_review_text(rev.get("originalText", {}).get("text", "")),
                 "lang": rev.get("originalText", {}).get("languageCode", None),
+                "rating": rev.get("rating", None),
+                "publish_time": rev.get("publishTime", None),
                 "sentiment": None,
-                "topics": [],
                 "processed": False,
             }
             for rev in place.get("reviews", [])
