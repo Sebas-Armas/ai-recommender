@@ -6,6 +6,7 @@ clean reviews, and insert to MongoDB.
 
 import sys
 import re
+import time
 import unicodedata
 from pathlib import Path
 from typing import Dict, Any, List
@@ -27,7 +28,7 @@ def build_payload(place_type: str, province: str, max_results: int = 20) -> Dict
     :param max_results: Maximum results per type.
     :return: Payload as dictionary.
     """
-    query = f"{place_type} in {province} Spain"
+    query = f"{place_type} in {province}, Spain"
     return {
         "textQuery": query,
         "includedType": place_type,
@@ -97,25 +98,22 @@ def clean_review_text(text: str) -> str:
     if not text:
         return ""
 
-    # 1. Decode unicode escapes (\n, \t, \u2014, etc.)
-    text = text.encode('utf-8').decode('unicode_escape')
-
-    # 2. Lowercase
+    # 1. Lowercase
     text = text.lower()
 
-    # 3. Remove unwanted phrases
+    # 2. Remove unwanted phrases
     for phrase in ["translated by google", "original review", "see translation"]:
         text = text.replace(phrase, "")
 
-    # 4. Remove special symbols/emojis
+    # 3. Remove special symbols/emojis
     text = ''.join(
         c for c in text if not unicodedata.category(c).startswith('So')
     )
 
-    # 5. Remove HTML tags
+    # 4. Remove HTML tags
     text = re.sub(r'<[^>]+>', "", text)
 
-    # 6. Normalize whitespace (multiple spaces, tabs, line breaks)
+    # 5. Normalize whitespace (multiple spaces, tabs, line breaks)
     text = re.sub(r"\s+", " ", text).strip()
 
     return text
@@ -145,7 +143,6 @@ def extract_place(
     """
     return {
         "_id": place.get("id"),
-        "country_id": "es",
         "province_id": province_id,
         "category_key": category_id,
         "place_type": place_type,
@@ -176,27 +173,82 @@ def extract_place(
     }
 
 
-def display_total_locals(locals: int, cat_count: int) -> None:
+def display_total_locals(locals: int, prov_count: int) -> None:
     gmap_places = 45
-    print(f"Locals: {locals}\nGmap PLaces: {gmap_places}")
+    print(f"Locals: {locals} | Gmap PLaces: {gmap_places} | Provinces: {prov_count}")
     total_places_prov = locals * gmap_places
     print(f"Locals per Province {total_places_prov}")
-    print(f"Total locals {total_places_prov * cat_count}\n")
+    print(f"Total locals {total_places_prov * prov_count}\n")
 
+
+def merge_reviews(place_col: MongoHelper, place_id: str, new_reviews: List[Dict[str, Any]]) -> int:
+    """
+    Append new reviews to an existing place document.
+    Reviews are matched by exact 'originalText' to avoid duplicates.
+
+    :param place_id: Google Place ID (also Mongo _id).
+    :param new_reviews: List of review dicts to add.
+    :return: Number of reviews appended.
+    """
+    existing_doc = place_col.find_one({"_id": place_id}, {"reviews": 1})
+    if not existing_doc:
+        return 0
+
+    existing_texts = {
+        rev.get("originalText", "").strip()
+        for rev in existing_doc.get("reviews", [])
+    }
+
+    unique_new_reviews = [
+        {
+            "originalText": rev.get("originalText", {}).get("text", ""),
+            "cleanText": clean_review_text(rev.get("originalText", {}).get("text", "")),
+            "lang": rev.get("originalText", {}).get("languageCode", None),
+            "rating": rev.get("rating", None),
+            "publish_time": rev.get("publishTime", None),
+            "sentiment": None,
+            "processed": False,
+        }
+        for rev in new_reviews
+        if rev.get("originalText", {}).get("text", "").strip() not in existing_texts
+    ]
+
+    if not unique_new_reviews:
+        return 0
+
+    place_col.update_one(
+        {"_id": place_id},
+        {"$push": {"reviews": {"$each": unique_new_reviews}}}
+    )
+
+    return len(unique_new_reviews)
 
 def main():
     """
     Main execution entry point.
     """
-    # Resolve paths
-    provinces_col = MongoHelper(collection_name="locations")
+
+    provinces_col = MongoHelper(collection_name="provinces")
     provinces = provinces_col.find(
-        filter={"type": "province"},
-        projection={
-            "name": 1,
-        }
+        projection={"province_name": 1},
+        sort={"province_name": 1}
     )
-    provinces = [provinces[8], provinces[-19]]
+
+    # Divide Extraccion in batches of 5, total 52
+    # 0-4 Done
+    # 5-10 Done
+    # 10-15 Done
+    # 15-20 Done
+    # 20-25 Done
+    # 25-30 Done
+    # 30-35 Done
+    # 35-40 Done
+    # 40-45 Done
+
+    first_batch = provinces[45:52]
+    provinces = first_batch
+
+    print([pro['province_name'] for pro in provinces])
 
     categories_col = MongoHelper(collection_name="tourism_categories")
     categories = categories_col.find(
@@ -209,36 +261,45 @@ def main():
     places_col = MongoHelper(collection_name="places")
 
     # 45 Gmao Places * locals_per_type = 225
-    locals_per_type = 12
-    display_total_locals(locals_per_type, len(categories))
+    locals_per_type = 20
+    display_total_locals(locals_per_type, len(provinces))
 
     for province in provinces:
-        print(f"\n📍 Processing province: {province['name']}")
+        time.sleep(1)
+        print(f"\n📍 Processing province: {province['province_name']}")
 
         for category in categories:
+            time.sleep(1)
             print(f"→ Category: {category['display_name']}")
 
             place_types = category["gmap_types"]
 
             for place_type in place_types:
+                time.sleep(1)
                 print(f"   • Type: {place_type}")
-                payload = build_payload(place_type, province, max_results=locals_per_type)
+                payload = build_payload(place_type, province["province_name"], max_results=locals_per_type)
                 raw_places = call_places_api(payload)
-                kept = 0
+                kept, edited = 0, 0
                 for place in raw_places:
+                    time.sleep(1)
                     if is_type_match(place, place_type):
-                        place_doc = extract_place(
-                            place,
-                            place_type,
-                            category['_id'],
-                            province['_id']
-                        )
-                        places_col.insert_one(place_doc)
-                        kept += 1
+                        if places_col.exists_by_id(place.get("id")):
+                            reviews_added = merge_reviews(places_col, place.get("id"), place.get("reviews", []))
+                            if(reviews_added):
+                                print(f"Id: {place.get('id')} found, {reviews_added} reviews added")
+                            edited += 1
+                        else:
+                            place_doc = extract_place(
+                                place,
+                                place_type,
+                                category['_id'],
+                                province['_id']
+                            )
+                            places_col.insert_one(place_doc)
+                            kept += 1
 
-                print(f"      ✓ Kept: {kept} | ✗ Discarded: {len(raw_places) - kept}")
-                break
-            break
+                print(f"      Total Places found: {len(raw_places)}")
+                print(f"      ✓ Kept: {kept} | - Edited: {edited} | ✗ Discarded: {len(raw_places) - kept - edited}")
 
     print("✅ All done and saved to MongoDB.")
 

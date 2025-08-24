@@ -18,7 +18,7 @@ class MongoHelper:
     Simple MongoDB helper encapsulating common operations.
 
     Usage:
-        helper = MongoClient(uri, db_name, collection_name)
+        helper = MongoClient(collection_name)
         helper.insert_one({...})
         helper.find({"province": "Madrid"})
     """
@@ -111,7 +111,7 @@ class MongoHelper:
         :param limit: Max number of results (0 = no limit).
         :return: List of field values.
         """
-        projection = {field_name: 1, "_id": 0}
+        projection = {field_name: 1}
         results = self.find(filter=filter, projection=projection, sort=sort, limit=limit)
         return [doc[field_name] for doc in results if field_name in doc]
 
@@ -191,6 +191,24 @@ class MongoHelper:
         filter_query = {"reviews.processed": False}
         projection = {"reviews": 1, "place_id": 1, "name": 1, "category": 1, "province": 1}
         return self.find(filter_query, projection=projection, limit=limit)
+
+    def exists_by_id(self, place_id: str) -> bool:
+        """
+        Check if a place exists in the collection by its _id.
+
+        :param place_id: Google Place ID (also Mongo _id).
+        :return: True if document exists, False otherwise.
+        """
+        return self.collection.count_documents({"_id": place_id}, limit=1) > 0
+
+    def find_id_by_province(self, province: str) -> str:
+        """Return the IDs of documents matching a province."""
+        result = self.find_one({"province_name": province}, {"_id": 1})
+        return result["_id"]
+
+    def find_places_by_province_id(self, province_id: str) -> List[Dict[str, Any]]:
+        """Return all places for a given province."""
+        return self.find({"province_id": province_id})
 
     def delete(self, filter: Dict[str, Any]) -> int:
         """
