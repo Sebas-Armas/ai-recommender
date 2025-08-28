@@ -30,6 +30,7 @@ class MongoHelper:
         :param collection_name: Collection name.
         :param client_kwargs: Additional kwargs forwarded to MongoClient.
         """
+        print(MONGO_URI, MONGO_DB)
         self._client = MongoClient(MONGO_URI, **client_kwargs)
         self._db = self._client[MONGO_DB]
         self.collection: Collection = self._db[collection_name]
@@ -223,3 +224,6 @@ class MongoHelper:
         except PyMongoError:
             logger.exception("delete failed for filter=%s", filter)
             return 0
+    
+    def close(self):
+        self._client.close()
