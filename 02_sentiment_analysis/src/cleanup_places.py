@@ -2,11 +2,29 @@ import sys
 from pathlib import Path
 from typing import List, Dict, Any
 from bson import ObjectId
+import unicodedata
 
 base_dir = Path(__file__).resolve().parent.parent.parent
 sys.path.append(str(base_dir))
 from utils.mongo_helper import MongoHelper
 
+def strip_accents(text: str) -> str:
+    """
+    Remove accents and special characters from text
+    e.g. 'corazón' -> 'corazon'
+    """
+    # Temporary placeholders
+    text = text.replace("ñ", "__enie__").replace("Ñ", "__ENIE__")
+
+    # Remove accents normally
+    text = ''.join(
+        c for c in unicodedata.normalize('NFD', text)
+        if unicodedata.category(c) != 'Mn'
+    )
+
+    # Restore ñ and Ñ
+    text = text.replace("__enie__", "ñ").replace("__ENIE__", "Ñ")
+    return text
 
 def clean_reviews(reviews: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """
@@ -29,6 +47,7 @@ def clean_reviews(reviews: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         if lang not in available_langs:
             continue
 
+        r["cleanText"] = strip_accents(clean_text)
         filtered.append(r)
 
     return filtered
