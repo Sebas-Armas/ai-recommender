@@ -74,6 +74,10 @@ log_*.txt
 .DS_Store
 Thumbs.db
 
+# ===== CLAUDE CODE =====
+.claude/
+*.claude
+
 # ===== JUPYTER NOTEBOOKS =====
 .ipynb_checkpoints/
 # Keep main demo notebook
