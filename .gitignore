@@ -117,6 +117,10 @@ tmp/
 *.bak
 *.backup
 
+# ===== PRESENTATION & TEMPORARY WORK =====
+# Temp folder for presentation materials and temporary development work
+Temp/
+
 # ===== DOCUMENTATION BUILD =====
 docs/_build/
 site/

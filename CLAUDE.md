@@ -1,9 +1,55 @@
 # 🚀 TUI AGENT V5.0 - PRODUCTION SYSTEM
 
-**📅 ÚLTIMA ACTUALIZACIÓN:** 06 de Septiembre, 2025  
+**📅 ÚLTIMA ACTUALIZACIÓN:** 07 de Septiembre, 2025  
 **🏆 ESTADO:** ✅ SISTEMA COMPLETAMENTE OPERATIVO + MEJORAS IMPLEMENTADAS  
 **📊 STATUS:** 🎯 PRODUCTION READY - MongoDB + ML + Enhanced Search + Combined Scenario  
 **⏭️ PRÓXIMO:** Sistema completamente optimizado y funcional
+
+---
+
+## 🗂️ DIRECTRICES CARPETA TEMP
+
+### **📂 USO OBLIGATORIO CARPETA `Temp/`:**
+**⚠️ REGLA FUNDAMENTAL:** Cualquier trabajo temporal, análisis, demos, pruebas, documentos de presentación o código experimental **DEBE** crearse en la carpeta `Temp/`.
+
+#### **✅ CASOS DE USO OBLIGATORIOS:**
+- 📊 **Materiales de presentación** (PowerPoints, análisis, reportes)
+- 🧪 **Código de prueba** y experimentación
+- 📋 **Documentos de análisis** temporales
+- 🎯 **Demos específicos** para reuniones/presentaciones
+- 🔍 **Scripts de testing** no permanentes
+- 📈 **Análisis de performance** temporal
+- 🚀 **Prototipos** y código experimental
+
+#### **🚫 PROHIBIDO EN PROYECTO PRINCIPAL:**
+- ❌ NO crear archivos temporales en `src/`
+- ❌ NO contaminar el proyecto con código experimental
+- ❌ NO subir materiales de presentación al repositorio
+- ❌ NO crear documentos `.md` temporales en raíz
+
+#### **🛡️ CONFIGURACIÓN GITIGNORE:**
+```gitignore
+# ===== PRESENTATION & TEMPORARY WORK =====
+# Temp folder for presentation materials and temporary development work
+Temp/
+```
+
+#### **📝 EJEMPLOS DE ESTRUCTURA:**
+```
+Temp/
+├── presentaciones/
+│   ├── demo_equipo_09_2025.py
+│   ├── analisis_performance.md
+│   └── resultados_testing.json
+├── experimentos/
+│   ├── nuevo_algoritmo_test.py
+│   └── optimization_trials.py
+└── documentos/
+    ├── reporte_estado_sistema.md
+    └── metricas_temporales.csv
+```
+
+**🎯 OBJETIVO:** Mantener el proyecto principal limpio y profesional, separando claramente el código de producción de materiales temporales y experimentales.
 
 ---
 
