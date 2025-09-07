@@ -10,6 +10,7 @@ from pymongo import MongoClient
 from urllib.parse import quote_plus
 from dataclasses import dataclass
 import time
+from collections import defaultdict
 
 # Setup logging
 logging.basicConfig(level=logging.INFO)
@@ -38,36 +39,58 @@ class TUIScenarioQueryEngine:
         self.client = None
         self.db = None
         
-        # Definición de los 6 escenarios del equipo
+        # Enhanced scenarios with extended keywords and patterns
         self.scenarios = {
             1: {
                 'name': 'Viajar con pocos turistas',
-                'description': 'Usuario quiere lugares con baja ocupación',
-                'keywords': ['pocos turistas', 'no turistas', 'tranquilo', 'poco ocupado', 'no crowds'],
+                'description': 'Usuario quiere lugares con baja ocupación o experiencias auténticas',
+                'core_keywords': ['pocos turistas', 'no turistas', 'tranquilo', 'poco ocupado', 'sin gente'],
+                'extended_keywords': ['auténtico', 'autentico', 'local', 'típico', 'tradicional', 'genuino',
+                                     'sin masas', 'no masificado', 'escondido', 'secreto', 'poco conocido',
+                                     'rincón', 'rincon', 'alejado', 'remoto', 'virgen', 'paz', 'silencioso',
+                                     'relajante', 'sereno', 'apacible'],
+                'negative_keywords': ['concurrido', 'masificado', 'turístico', 'turistico'],
+                'intent_patterns': [r'lugar.*auténtico', r'sitio.*local', r'experiencia.*genuina',
+                                   r'destino.*tranquilo', r'sitio.*sin.*turistas', r'lugar.*típico'],
                 'priority': ['forecasting.demand_level', 'scores.tourist_density_score', 'weather.climate_category', 'events.events_count']
             },
             2: {
                 'name': 'Viajar con clima específico', 
                 'description': 'Usuario especifica tipo de clima deseado',
-                'keywords': ['clima', 'temperatura', 'caliente', 'frio', 'templado', 'calor', 'weather', 'hot', 'cold'],
+                'core_keywords': ['clima', 'temperatura', 'caliente', 'frio', 'templado', 'calor', 'weather', 'hot', 'cold'],
+                'extended_keywords': ['tiempo', 'meteorología', 'sol', 'lluvia', 'nieve', 'viento',
+                                     'seco', 'húmedo', 'despejado', 'nublado'],
                 'priority': ['weather.climate_category', 'forecasting.demand_level', 'places.overall_rating', 'events.events_count']
             },
             3: {
                 'name': 'Viajar por tipo de lugares',
-                'description': 'Usuario busca categoría específica de lugares',
-                'keywords': ['restaurante', 'museo', 'iglesia', 'playa', 'parque', 'cultura', 'gastronomia', 'naturaleza'],
+                'description': 'Usuario busca categoría específica de lugares o experiencias',
+                'core_keywords': ['restaurante', 'museo', 'iglesia', 'playa', 'parque', 'cultura', 'gastronomia', 'naturaleza'],
+                'extended_keywords': ['comida', 'comer', 'cenar', 'tapas', 'bar', 'cafetería',
+                                     'arte', 'historia', 'monumento', 'castillo', 'palacio',
+                                     'montaña', 'bosque', 'río', 'lago', 'compras', 'shopping', 'mercado', 'tiendas',
+                                     'vida nocturna', 'discoteca', 'pub', 'copas',
+                                     'barato', 'económico', 'low cost', 'presupuesto', 'precio',
+                                     'caro', 'premium', 'lujo', 'exclusivo', 'gourmet'],
                 'priority': ['places.overall_rating', 'events.events_count', 'weather.climate_category', 'forecasting.demand_level']
             },
             4: {
                 'name': 'Viajar por tipo de eventos',
                 'description': 'Usuario busca eventos específicos',
-                'keywords': ['fiesta', 'festival', 'evento', 'celebracion', 'patronal', 'cultural', 'concierto'],
+                'core_keywords': ['fiesta', 'festival', 'evento', 'celebracion', 'patronal', 'cultural', 'concierto'],
+                'extended_keywords': ['espectáculo', 'show', 'actuación', 'feria', 'romería'],
                 'priority': ['events.events_count', 'places.overall_rating', 'weather.climate_category', 'forecasting.demand_level']
             },
             5: {
                 'name': 'Viajar por clima y lugares',
                 'description': 'Usuario combina clima y tipo de lugar',
-                'keywords': ['clima + lugar', 'sin lluvia', 'vida nocturna', 'precipitacion'],
+                'core_keywords': ['clima + lugar', 'sin lluvia', 'vida nocturna', 'precipitacion'],
+                'combination_patterns': [r'(caliente|calor|sol).*y.*(restaurante|comida|playa)',
+                                       r'(sin lluvia|seco).*y.*(cultura|museo|pasear)',
+                                       r'(templado|agradable).*para.*(caminar|visitar)',
+                                       r'(restaurante|gastronomia).*con.*(buen tiempo|sol)',
+                                       r'(playa|costa).*y.*(calor|caliente)',
+                                       r'mejor mes para.*', r'cuándo.*viajar', r'cuando.*ir.*a'],
                 'priority': ['weather.avg_precipitation', 'places.overall_rating', 'events.events_count', 'forecasting.demand_level']
             }
         }
@@ -106,55 +129,94 @@ class TUIScenarioQueryEngine:
             raise
 
     def detect_scenario(self, query: str) -> int:
-        """Detectar cuál de los 6 escenarios aplica a la query"""
+        """Enhanced scenario detection with intelligent NLP patterns"""
         query_lower = query.lower()
+        scenario_scores = defaultdict(float)
         
-        # Scoring por escenario
-        scenario_scores = {}
+        # Enhanced scoring system
+        EXACT_MATCH_WEIGHT = 5
+        EXTENDED_MATCH_WEIGHT = 3
+        INTENT_PATTERN_WEIGHT = 4
+        NEGATIVE_PENALTY = -2
+        COMBINATION_BONUS = 6
         
         for scenario_id, scenario_info in self.scenarios.items():
             score = 0
             
-            # Contar keywords matches
-            for keyword in scenario_info['keywords']:
-                if keyword.lower() in query_lower:
-                    score += 1
-                    
+            # Core keywords (high weight)
+            if 'core_keywords' in scenario_info:
+                for keyword in scenario_info['core_keywords']:
+                    if keyword.lower() in query_lower:
+                        score += EXACT_MATCH_WEIGHT
+            
+            # Extended keywords (medium weight)  
+            if 'extended_keywords' in scenario_info:
+                for keyword in scenario_info['extended_keywords']:
+                    if keyword.lower() in query_lower:
+                        score += EXTENDED_MATCH_WEIGHT
+            
+            # Intent patterns (regex matching)
+            if 'intent_patterns' in scenario_info:
+                for pattern in scenario_info['intent_patterns']:
+                    if re.search(pattern, query_lower):
+                        score += INTENT_PATTERN_WEIGHT
+            
+            # Negative keywords penalty
+            if 'negative_keywords' in scenario_info:
+                for neg_keyword in scenario_info['negative_keywords']:
+                    if neg_keyword.lower() in query_lower:
+                        score += NEGATIVE_PENALTY
+            
+            # Combination patterns (for scenario 5)
+            if 'combination_patterns' in scenario_info:
+                for pattern in scenario_info['combination_patterns']:
+                    if re.search(pattern, query_lower):
+                        score += COMBINATION_BONUS
+            
             scenario_scores[scenario_id] = score
         
-        # Lógica específica adicional
+        # Special logic for edge cases
         
-        # Escenario 1: Pocos turistas
-        if any(word in query_lower for word in ['pocos turistas', 'no turistas', 'tranquilo', 'sin gente']):
-            scenario_scores[1] += 3
+        # Economic/price-related queries → Scenario 3 with boost
+        if any(word in query_lower for word in ['barato', 'económico', 'low cost', 'presupuesto', 'precio']):
+            scenario_scores[3] += COMBINATION_BONUS
             
-        # Escenario 2: Clima específico
-        climate_words = ['clima', 'temperatura', 'caliente', 'frio', 'templado', 'lluvia', 'sol']
-        if any(word in query_lower for word in climate_words):
-            scenario_scores[2] += 3
+        # Premium/luxury queries → Scenario 3 with boost  
+        if any(word in query_lower for word in ['caro', 'premium', 'lujo', 'exclusivo', 'gourmet']):
+            scenario_scores[3] += COMBINATION_BONUS
             
-        # Escenario 3: Tipo de lugares
-        place_words = ['restaurante', 'museo', 'iglesia', 'playa', 'parque', 'cultura', 'gastronomia']
-        if any(word in query_lower for word in place_words):
-            scenario_scores[3] += 3
+        # Temporal queries without specific month → Boost scenario 2
+        temporal_patterns = ['mejor mes', 'cuándo.*viajar', 'cuando.*ir', 'mejor época']
+        if any(re.search(pattern, query_lower) for pattern in temporal_patterns):
+            scenario_scores[2] += EXTENDED_MATCH_WEIGHT
             
-        # Escenario 4: Eventos
-        event_words = ['fiesta', 'festival', 'evento', 'celebracion', 'patronal']
-        if any(word in query_lower for word in event_words):
-            scenario_scores[4] += 3
-            
-        # Escenario 5: Combinado clima + lugares
-        if ('clima' in query_lower or 'lluvia' in query_lower) and any(word in query_lower for word in place_words):
-            scenario_scores[5] += 4
+        # Complex combinations detection
+        climate_indicators = ['clima', 'temperatura', 'caliente', 'frio', 'templado', 'lluvia', 'sol', 'tiempo']
+        place_indicators = ['restaurante', 'museo', 'playa', 'cultura', 'gastronomia', 'comida', 'comer']
         
-        # Retornar escenario con mayor score, default a 1
+        has_climate = any(word in query_lower for word in climate_indicators)
+        has_place = any(word in query_lower for word in place_indicators)
+        
+        if has_climate and has_place:
+            scenario_scores[5] += COMBINATION_BONUS
+        
+        # Multiple criteria detection → Use combined scenario
+        high_scores = [s for s in scenario_scores.values() if s > EXACT_MATCH_WEIGHT]
+        if len(high_scores) >= 2:
+            scenario_scores[5] += EXTENDED_MATCH_WEIGHT
+        
+        # Fallback logic
         if not scenario_scores or max(scenario_scores.values()) == 0:
-            return 1
+            # If very general query, suggest clarification (logged for future improvement)
+            general_queries = ['viajar españa', 'lugar bonito', 'sitio bueno', 'destino', 'turismo']
+            if any(general in query_lower for general in general_queries):
+                logger.info(f"General query detected: {query}. Consider asking for clarification.")
+            return 3  # Default to places (most flexible)
             
         return max(scenario_scores, key=scenario_scores.get)
 
     def extract_filters(self, query: str, scenario_id: int) -> Dict:
-        """Extraer filtros específicos de la query"""
+        """Enhanced filter extraction with smart mapping"""
         query_lower = query.lower()
         filters = {}
         
@@ -176,27 +238,58 @@ class TUIScenarioQueryEngine:
                 filters['climate_category'] = climate_category
                 break
         
-        # Detectar nivel de demanda (pocos turistas)
-        if any(word in query_lower for word in ['pocos turistas', 'no turistas', 'tranquilo']):
+        # Enhanced demand level detection
+        low_tourist_indicators = ['pocos turistas', 'no turistas', 'tranquilo', 'sin gente',
+                                 'auténtico', 'local', 'típico', 'tradicional', 'escondido', 'secreto']
+        if any(word in query_lower for word in low_tourist_indicators):
             filters['demand_level'] = 'bajo'
+            
+        # Enhanced place category detection
+        enhanced_place_mapping = {
+            'gastronomia': ['restaurant', 'food', 'cafe', 'restaurante', 'comida', 'comer', 'cenar', 
+                           'tapas', 'bar', 'cafetería', 'gastronomia'],
+            'cultura': ['museum', 'tourist_attraction', 'church', 'museo', 'iglesia', 'cultura',
+                       'arte', 'historia', 'monumento', 'castillo', 'palacio'],
+            'naturaleza': ['park', 'beach', 'playa', 'parque', 'naturaleza', 'montaña', 'bosque', 'río', 'lago'],
+            'ocio': ['shopping_mall', 'entertainment', 'compras', 'shopping', 'mercado', 'tiendas',
+                    'vida nocturna', 'discoteca', 'pub', 'copas']
+        }
         
-        # Detectar categoría de lugares
-        for place_category, place_keywords in self.place_categories_mapping.items():
+        for place_category, place_keywords in enhanced_place_mapping.items():
             if any(keyword in query_lower for keyword in place_keywords):
                 filters['place_category'] = place_category
                 break
         
-        # Detectar precipitación (sin lluvia)
+        # Price level detection (NEW)
+        if any(word in query_lower for word in ['barato', 'económico', 'low cost', 'presupuesto']):
+            filters['price_level'] = 'low'
+            filters['absa_filter'] = 'precio_positivo'
+            
+        if any(word in query_lower for word in ['caro', 'premium', 'lujo', 'exclusivo', 'gourmet']):
+            filters['price_level'] = 'high' 
+            filters['min_rating'] = 4.5
+            
+        # Quality filters for authentic experiences
+        if any(word in query_lower for word in ['auténtico', 'local', 'típico', 'tradicional']):
+            filters['min_rating'] = 4.0
+            filters['tourist_density'] = 'low'
+        
+        # Precipitation detection
         if 'sin lluvia' in query_lower or 'no lluvia' in query_lower:
             filters['low_precipitation'] = True
+            
+        # Temporal suggestion flag
+        temporal_patterns = ['mejor mes', 'cuándo.*viajar', 'cuando.*ir', 'mejor época']
+        if any(re.search(pattern, query_lower) for pattern in temporal_patterns) and 'month' not in filters:
+            filters['suggest_temporal'] = True
         
         return filters
 
     def build_mongodb_query(self, scenario_id: int, filters: Dict) -> Dict:
-        """Construir query MongoDB basada en escenario y filtros"""
+        """Enhanced MongoDB query building with smart filter application"""
         mongo_query = {}
         
-        # Filtros básicos
+        # Basic filters
         if 'month' in filters:
             mongo_query['month'] = filters['month']
             
@@ -206,27 +299,64 @@ class TUIScenarioQueryEngine:
         if 'demand_level' in filters:
             mongo_query['forecasting.demand_level'] = filters['demand_level']
         
-        # Filtros específicos por escenario
+        # Enhanced filters
+        if 'min_rating' in filters:
+            mongo_query['places.overall_rating'] = {'$gte': filters['min_rating']}
         
-        if scenario_id == 1:  # Pocos turistas
-            # Priorizar lugares con baja ocupación
-            mongo_query['forecasting.occupancy_percentage'] = {'$lt': 50}
+        if 'price_level' in filters:
+            # This would need ABSA integration for actual implementation
+            # For now, map to occupancy as proxy
+            if filters['price_level'] == 'low':
+                mongo_query['forecasting.occupancy_percentage'] = {'$lt': 60}
+            elif filters['price_level'] == 'high':
+                mongo_query['places.overall_rating'] = {'$gte': 4.5}
+        
+        if 'tourist_density' in filters and filters['tourist_density'] == 'low':
+            mongo_query['scores.tourist_density_score'] = {'$gte': 0.6}
+        
+        # Scenario-specific enhancements
+        
+        if scenario_id == 1:  # Pocos turistas + authenticity
+            # Enhanced for authentic experiences
+            base_occupancy = {'$lt': 50}
+            if 'min_rating' in filters:
+                # Authentic + quality = higher rating threshold + low occupancy
+                mongo_query['forecasting.occupancy_percentage'] = {'$lt': 40}
+            else:
+                mongo_query['forecasting.occupancy_percentage'] = base_occupancy
             
         elif scenario_id == 2:  # Clima específico
-            # Ya manejado en filters básicos
-            pass
+            # Enhanced temporal intelligence
+            if 'suggest_temporal' in filters:
+                # Could add logic for seasonal optimization
+                pass
             
-        elif scenario_id == 3:  # Tipo de lugares
-            # Filtrar por rating alto de lugares
-            mongo_query['places.overall_rating'] = {'$gte': 4.0}
+        elif scenario_id == 3:  # Tipo de lugares + economic filters
+            # Enhanced place filtering with economic considerations
+            base_rating = 4.0
+            if 'price_level' in filters:
+                if filters['price_level'] == 'low':
+                    # Good value: decent rating, lower price proxy
+                    mongo_query['places.overall_rating'] = {'$gte': 3.5}
+                elif filters['price_level'] == 'high':
+                    # Premium: high rating required
+                    base_rating = 4.5
+            
+            if 'places.overall_rating' not in mongo_query:
+                mongo_query['places.overall_rating'] = {'$gte': base_rating}
             
         elif scenario_id == 4:  # Eventos
-            # Priorizar lugares con más eventos
+            # Enhanced event filtering
             mongo_query['events.events_count'] = {'$gt': 0}
             
         elif scenario_id == 5:  # Clima + lugares combinado
+            # Enhanced combined filtering
             if 'low_precipitation' in filters:
                 mongo_query['weather.avg_precipitation'] = {'$lt': 30}
+            
+            # For combined scenarios, be more flexible with ratings
+            if 'places.overall_rating' not in mongo_query:
+                mongo_query['places.overall_rating'] = {'$gte': 3.5}
         
         return mongo_query
 
