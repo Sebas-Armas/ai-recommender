@@ -1,0 +1,15 @@
+{
+  "province": "Sevilla",
+  "model_type": "ARIMA_REAL_INE_DATA",
+  "training_date": "2025-09-06T02:53:45.049770",
+  "data_source": "direct_forecasting_ine_ocupacion",
+  "performance": {
+    "aic": 2233.474356000261,
+    "bic": 2244.7605101486015,
+    "log_likelihood": -1113.7371780001306
+  },
+  "data_points": 319,
+  "status": "ready",
+  "ine_data_trained": true,
+  "teammates_compatible": true
+}

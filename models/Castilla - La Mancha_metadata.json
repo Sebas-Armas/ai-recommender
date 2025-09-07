@@ -1,0 +1,15 @@
+{
+  "province": "Castilla - La Mancha",
+  "model_type": "ARIMA_REAL_INE_DATA",
+  "training_date": "2025-09-06T02:53:42.660492",
+  "data_source": "direct_forecasting_ine_ocupacion",
+  "performance": {
+    "aic": 1841.3354876372482,
+    "bic": 1852.6216417855887,
+    "log_likelihood": -917.6677438186241
+  },
+  "data_points": 319,
+  "status": "ready",
+  "ine_data_trained": true,
+  "teammates_compatible": true
+}

@@ -1,0 +1,15 @@
+{
+  "province": "Burgos",
+  "model_type": "ARIMA_REAL_INE_DATA",
+  "training_date": "2025-09-06T02:53:42.504605",
+  "data_source": "direct_forecasting_ine_ocupacion",
+  "performance": {
+    "aic": 2192.1013008992586,
+    "bic": 2203.3874550475994,
+    "log_likelihood": -1093.0506504496293
+  },
+  "data_points": 319,
+  "status": "ready",
+  "ine_data_trained": true,
+  "teammates_compatible": true
+}

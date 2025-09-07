@@ -1,0 +1,15 @@
+{
+  "province": "Badajoz",
+  "model_type": "ARIMA_REAL_INE_DATA",
+  "training_date": "2025-09-06T02:53:42.392676",
+  "data_source": "direct_forecasting_ine_ocupacion",
+  "performance": {
+    "aic": 2016.6806815822674,
+    "bic": 2027.966835730608,
+    "log_likelihood": -1005.3403407911337
+  },
+  "data_points": 319,
+  "status": "ready",
+  "ine_data_trained": true,
+  "teammates_compatible": true
+}

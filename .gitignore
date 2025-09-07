@@ -39,6 +39,7 @@ env.bak/
 venv.bak/
 E_TFM/
 .venv/
+tui_hybrid/
 
 # ===== MODELS & DATA =====
 # Large model files (will be downloaded automatically)
@@ -75,7 +76,8 @@ Thumbs.db
 
 # ===== JUPYTER NOTEBOOKS =====
 .ipynb_checkpoints/
-*.ipynb
+# Keep main demo notebook
+!TUI_Agent_Scenarios_Complete_Demo.ipynb
 
 # ===== TESTING =====
 .pytest_cache/

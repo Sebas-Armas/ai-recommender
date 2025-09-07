@@ -1,0 +1,15 @@
+{
+  "province": "Galicia",
+  "model_type": "ARIMA_REAL_INE_DATA",
+  "training_date": "2025-09-06T02:53:43.328781",
+  "data_source": "direct_forecasting_ine_ocupacion",
+  "performance": {
+    "aic": 2315.288902545999,
+    "bic": 2326.5750566943398,
+    "log_likelihood": -1154.6444512729995
+  },
+  "data_points": 319,
+  "status": "ready",
+  "ine_data_trained": true,
+  "teammates_compatible": true
+}

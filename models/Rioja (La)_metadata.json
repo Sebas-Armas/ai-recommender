@@ -1,0 +1,15 @@
+{
+  "province": "Rioja (La)",
+  "model_type": "ARIMA_REAL_INE_DATA",
+  "training_date": "2025-09-06T02:53:44.836257",
+  "data_source": "direct_forecasting_ine_ocupacion",
+  "performance": {
+    "aic": 2212.1815778925784,
+    "bic": 2223.467732040919,
+    "log_likelihood": -1103.0907889462892
+  },
+  "data_points": 319,
+  "status": "ready",
+  "ine_data_trained": true,
+  "teammates_compatible": true
+}

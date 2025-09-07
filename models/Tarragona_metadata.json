@@ -1,0 +1,15 @@
+{
+  "province": "Tarragona",
+  "model_type": "ARIMA_REAL_INE_DATA",
+  "training_date": "2025-09-06T02:53:45.205846",
+  "data_source": "direct_forecasting_ine_ocupacion",
+  "performance": {
+    "aic": 2503.05384248578,
+    "bic": 2514.3399966341203,
+    "log_likelihood": -1248.52692124289
+  },
+  "data_points": 319,
+  "status": "ready",
+  "ine_data_trained": true,
+  "teammates_compatible": true
+}

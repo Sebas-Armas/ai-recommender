@@ -1,0 +1,15 @@
+{
+  "province": "Lleida",
+  "model_type": "ARIMA_REAL_INE_DATA",
+  "training_date": "2025-09-06T02:53:44.027284",
+  "data_source": "direct_forecasting_ine_ocupacion",
+  "performance": {
+    "aic": 2303.5455379048126,
+    "bic": 2314.8316920531533,
+    "log_likelihood": -1148.7727689524063
+  },
+  "data_points": 319,
+  "status": "ready",
+  "ine_data_trained": true,
+  "teammates_compatible": true
+}

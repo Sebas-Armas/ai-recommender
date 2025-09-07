@@ -1,0 +1,15 @@
+{
+  "province": "C\u00e1ceres",
+  "model_type": "ARIMA_REAL_INE_DATA",
+  "training_date": "2025-09-06T02:53:43.101607",
+  "data_source": "direct_forecasting_ine_ocupacion",
+  "performance": {
+    "aic": 2098.0215208156606,
+    "bic": 2109.3076749640013,
+    "log_likelihood": -1046.0107604078303
+  },
+  "data_points": 319,
+  "status": "ready",
+  "ine_data_trained": true,
+  "teammates_compatible": true
+}

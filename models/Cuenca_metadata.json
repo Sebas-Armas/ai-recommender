@@ -1,0 +1,15 @@
+{
+  "province": "Cuenca",
+  "model_type": "ARIMA_REAL_INE_DATA",
+  "training_date": "2025-09-06T02:53:43.004744",
+  "data_source": "direct_forecasting_ine_ocupacion",
+  "performance": {
+    "aic": 2008.0858469682184,
+    "bic": 2019.372001116559,
+    "log_likelihood": -1001.0429234841092
+  },
+  "data_points": 319,
+  "status": "ready",
+  "ine_data_trained": true,
+  "teammates_compatible": true
+}

@@ -1,0 +1,15 @@
+{
+  "province": "Barcelona",
+  "model_type": "ARIMA_REAL_INE_DATA",
+  "training_date": "2025-09-06T02:53:42.460911",
+  "data_source": "direct_forecasting_ine_ocupacion",
+  "performance": {
+    "aic": 2140.45707632451,
+    "bic": 2151.743230472851,
+    "log_likelihood": -1067.228538162255
+  },
+  "data_points": 319,
+  "status": "ready",
+  "ine_data_trained": true,
+  "teammates_compatible": true
+}

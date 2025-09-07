@@ -1,0 +1,15 @@
+{
+  "province": "Madrid",
+  "model_type": "ARIMA_REAL_INE_DATA",
+  "training_date": "2025-09-06T02:53:44.288016",
+  "data_source": "direct_forecasting_ine_ocupacion",
+  "performance": {
+    "aic": 1996.843235369258,
+    "bic": 2008.1293895175986,
+    "log_likelihood": -995.421617684629
+  },
+  "data_points": 319,
+  "status": "ready",
+  "ine_data_trained": true,
+  "teammates_compatible": true
+}

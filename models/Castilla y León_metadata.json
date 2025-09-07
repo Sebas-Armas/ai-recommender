@@ -1,0 +1,15 @@
+{
+  "province": "Castilla y Le\u00f3n",
+  "model_type": "ARIMA_REAL_INE_DATA",
+  "training_date": "2025-09-06T02:53:42.698207",
+  "data_source": "direct_forecasting_ine_ocupacion",
+  "performance": {
+    "aic": 2091.328336702397,
+    "bic": 2102.6144908507376,
+    "log_likelihood": -1042.6641683511984
+  },
+  "data_points": 319,
+  "status": "ready",
+  "ine_data_trained": true,
+  "teammates_compatible": true
+}

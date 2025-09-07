@@ -1,0 +1,15 @@
+{
+  "province": "Ceuta",
+  "model_type": "ARIMA_REAL_INE_DATA",
+  "training_date": "2025-09-06T02:53:42.795128",
+  "data_source": "direct_forecasting_ine_ocupacion",
+  "performance": {
+    "aic": 2286.203354695748,
+    "bic": 2297.489508844089,
+    "log_likelihood": -1140.101677347874
+  },
+  "data_points": 319,
+  "status": "ready",
+  "ine_data_trained": true,
+  "teammates_compatible": true
+}

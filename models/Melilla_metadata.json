@@ -1,0 +1,15 @@
+{
+  "province": "Melilla",
+  "model_type": "ARIMA_REAL_INE_DATA",
+  "training_date": "2025-09-06T02:53:44.335141",
+  "data_source": "direct_forecasting_ine_ocupacion",
+  "performance": {
+    "aic": 2103.201833008753,
+    "bic": 2114.487987157094,
+    "log_likelihood": -1048.6009165043765
+  },
+  "data_points": 319,
+  "status": "ready",
+  "ine_data_trained": true,
+  "teammates_compatible": true
+}

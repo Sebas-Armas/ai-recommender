@@ -1,0 +1,15 @@
+{
+  "province": "Almer\u00eda",
+  "model_type": "ARIMA_REAL_INE_DATA",
+  "training_date": "2025-09-06T02:53:41.858143",
+  "data_source": "direct_forecasting_ine_ocupacion",
+  "performance": {
+    "aic": 2347.6880011319727,
+    "bic": 2358.9741552803134,
+    "log_likelihood": -1170.8440005659863
+  },
+  "data_points": 319,
+  "status": "ready",
+  "ine_data_trained": true,
+  "teammates_compatible": true
+}

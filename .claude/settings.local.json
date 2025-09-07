@@ -1,22 +1,10 @@
 {
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "permissions": {
     "allow": [
-      "Bash(E_TFMScriptspython.exe --version)",
-      "Bash(E_TFMScriptsactivate)",
-      "Bash(pip --version)",
-      "Bash(\"E_TFM\\Scripts\\activate.bat\")",
-      "Bash(\"E_TFM\\Scripts\\python.exe\" testverificar_entorno.py)",
-      "Bash(\"E_TFM\\Scripts\\python.exe\" \"test\\verificar_entorno.py\")",
-      "Bash(\"E_TFM\\Scripts\\python.exe\" \"test\\verificar_datos.py\")",
-      "Bash(E_TFM/Scripts/python.exe test_simple_scripts.py)",
-      "Bash(dir datarawreviews_V1_part*.csv)",
-      "Bash(set PYTHONIOENCODING=utf-8)",
-      "Bash(E_TFM/Scripts/python.exe test_memory_simple.py)",
-      "Bash(\"E_TFM\\Scripts\\python.exe\" test_intensive_5k.py)",
-      "Bash(\"E_TFM\\Scripts\\python.exe\" test_memory_simple.py)",
-      "Bash(\"E_TFM\\Scripts\\python.exe\" test_sentiment_fresh.py)",
-      "Bash(\"E_TFM\\Scripts\\python.exe\" test_final_memory.py)"
+      "Bash(git add:*)"
     ],
-    "deny": []
+    "deny": [],
+    "ask": []
   }
 }

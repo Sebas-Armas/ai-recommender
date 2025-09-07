@@ -1,0 +1,15 @@
+{
+  "province": "Teruel",
+  "model_type": "ARIMA_REAL_INE_DATA",
+  "training_date": "2025-09-06T02:53:45.302765",
+  "data_source": "direct_forecasting_ine_ocupacion",
+  "performance": {
+    "aic": 2163.1047460173504,
+    "bic": 2174.390900165691,
+    "log_likelihood": -1078.5523730086752
+  },
+  "data_points": 319,
+  "status": "ready",
+  "ine_data_trained": true,
+  "teammates_compatible": true
+}

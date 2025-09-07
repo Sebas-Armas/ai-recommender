@@ -1,0 +1,15 @@
+{
+  "province": "Andaluc\u00eda",
+  "model_type": "ARIMA_REAL_INE_DATA",
+  "training_date": "2025-09-06T02:53:41.897898",
+  "data_source": "direct_forecasting_ine_ocupacion",
+  "performance": {
+    "aic": 2160.5072831284833,
+    "bic": 2171.793437276824,
+    "log_likelihood": -1077.2536415642417
+  },
+  "data_points": 319,
+  "status": "ready",
+  "ine_data_trained": true,
+  "teammates_compatible": true
+}

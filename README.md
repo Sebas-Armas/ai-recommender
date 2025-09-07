@@ -1,281 +1,318 @@
-# 🤖 TUI Travel Agent
+# 🚀 TUI AGENT V5.0 - Sistema de Recomendación Turística con IA
 
-[![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://python.org)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.116+-green.svg)](https://fastapi.tiangolo.com)
-[![Telegram](https://img.shields.io/badge/Telegram-Bot%20API-blue.svg)](https://core.telegram.org/bots/api)
-[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-
-Un sistema de inteligencia artificial conversacional para recomendaciones turísticas que integra múltiples modelos de machine learning en una arquitectura de microservicios moderna.
-
-## 🎯 Características Principales
-
-- **🤖 Bot Conversacional Inteligente** - Interfaz natural en Telegram con NLP avanzado
-- **🔮 Predicción de Demanda** - Modelos Prophet para forecasting turístico (MAPE: 21.9%)
-- **😊 Análisis de Sentimientos** - BERT RoBERTa para personalización de respuestas
-- **🎯 Sistema de Recomendaciones** - Algoritmos híbridos con 6K experiencias indexadas
-- **🌐 Arquitectura de Microservicios** - APIs REST escalables con documentación automática
-
-## 🚀 Quick Start
-
-### Prerequisitos
-- Python 3.10+
-- 4GB+ RAM recomendado
-- Token de Telegram Bot (obtener de [@BotFather](https://t.me/BotFather))
-
-### 🐳 Instalación con Docker (Recomendado)
-
-```bash
-# Clonar el repositorio
-git clone <repository-url>
-cd TUI_Agent
-
-# Configurar variables de entorno
-cp .env.example .env
-# Editar .env con tu TELEGRAM_BOT_TOKEN
-
-# Ejecutar con Docker Compose
-docker-compose up -d
-
-# Verificar servicios
-curl http://localhost:8001/docs  # Forecasting API
-curl http://localhost:8002/docs  # Sentiment API  
-curl http://localhost:8003/docs  # Recommender API
-```
-
-### 🐍 Instalación Manual
-
-```bash
-# Crear entorno virtual
-python -m venv venv
-source venv/bin/activate  # Linux/Mac
-# venv\Scripts\activate   # Windows
-
-# Instalar dependencias
-pip install -r requirements.txt
-
-# Configurar variables de entorno
-cp .env.example .env
-# Editar .env con tu configuración
-
-# Entrenar modelos (primera ejecución)
-python scripts/train_forecasting.py
-python scripts/train_sentiment.py
-python scripts/train_recommender.py
-
-# Ejecutar servicios (terminales separadas)
-python run_forecasting_api.py    # Puerto 8001
-python run_sentiment_api.py      # Puerto 8002
-python run_recommender_api.py    # Puerto 8003
-python run_bot.py                # Bot principal
-```
-
-## 📊 Arquitectura del Sistema
-
-```
-🤖 Telegram Bot
-    ↓ (HTTP async)
-┌─────────────────────────────┐
-│ 🔮 Forecasting API          │ → :8001
-│ • Prophet models (9)        │
-│ • MAPE: 0.219              │
-├─────────────────────────────┤
-│ 😊 Sentiment API            │ → :8002
-│ • BERT RoBERTa             │
-│ • 400K reviews trained     │
-├─────────────────────────────┤
-│ 🎯 Recommender API          │ → :8003
-│ • Content + Collaborative   │
-│ • 6K experiences indexed   │
-└─────────────────────────────┘
-```
-
-## 🛠️ Estructura del Proyecto
-
-```
-TUI_Agent/
-├── src/                     # 📁 Código fuente
-│   ├── forecasting/         # 🔮 Servicio de predicción
-│   ├── sentiment_analysis/  # 😊 Análisis de sentimientos
-│   ├── recommender/         # 🎯 Sistema de recomendaciones
-│   ├── telegram_bot/        # 🤖 Bot conversacional
-│   └── data_management/     # 📊 Procesamiento de datos
-├── data/                    # 💾 Datos del proyecto
-│   ├── raw/                # 📄 Datos originales
-│   ├── processed/          # ⚙️ Datos procesados
-│   └── models/             # 🧠 Modelos entrenados
-├── scripts/                 # 🔧 Scripts de entrenamiento
-├── tests/                   # 🧪 Pruebas automatizadas
-├── docs/                    # 📚 Documentación
-└── config/                  # ⚙️ Configuración
-```
-
-## 🤖 Uso del Bot
-
-### Comandos Disponibles
-
-- `/start` - Iniciar conversación y mostrar menú principal
-- `/help` - Ayuda y guía de uso completa
-- `/viaje [consulta]` - Búsqueda directa de recomendaciones
-- **Texto libre** - Procesamiento de lenguaje natural
-
-### Ejemplos de Consultas
-
-```
-✅ "Busco cultura en Madrid para octubre"
-✅ "Actividades familiares económicas en Barcelona"
-✅ "¡Estoy muy emocionado por viajar a Sevilla!"
-✅ "Playa tranquila sin mucha gente en agosto"
-✅ "Qué hacer en Valencia este fin de semana"
-```
-
-## 📊 APIs Disponibles
-
-### 🔮 Forecasting API (Puerto 8001)
-```bash
-POST /predict    # Predicción de demanda
-GET /health      # Estado del servicio
-GET /models      # Modelos disponibles
-```
-
-### 😊 Sentiment API (Puerto 8002)
-```bash
-POST /analyze    # Análisis de sentimientos
-POST /batch      # Análisis por lotes
-GET /health      # Estado del servicio
-```
-
-### 🎯 Recommender API (Puerto 8003)
-```bash
-POST /recommend  # Obtener recomendaciones
-GET /experiences # Listar experiencias
-GET /health      # Estado del servicio
-```
-
-**📖 Documentación completa:** `http://localhost:800X/docs`
-
-## 🧠 Modelos de Machine Learning
-
-### 🔮 **Forecasting (Prophet)**
-- **Datos:** 1.5M registros de bookings históricos
-- **Modelos:** 9 modelos entrenados (general + 8 destinos)
-- **Precisión:** MAPE 0.219 (21.9% - excelente para turismo)
-- **Funcionalidad:** Predicción de demanda turística a 7 días
-
-### 😊 **Sentiment Analysis (BERT)**
-- **Modelo:** twitter-roberta-base-sentiment-latest
-- **Datos:** 400K reviews procesadas
-- **Capacidad:** 320 textos/minuto
-- **Idiomas:** Español, inglés (detección automática)
-
-### 🎯 **Recommender System**
-- **Algoritmos:** Content-based + Collaborative filtering híbrido
-- **Datos:** 6K experiencias turísticas indexadas
-- **Features:** 188 características extraídas por experiencia
-- **Cobertura:** 50+ provincias españolas + destinos internacionales
-
-## 🧪 Testing
-
-```bash
-# Ejecutar tests unitarios
-python -m pytest tests/
-
-# Test específicos del bot
-python tests/test_bot_simple.py
-
-# Test de APIs
-python tests/test_api_endpoints.py
-
-# Test de integración completa
-python tests/test_integration.py
-```
-
-## 📈 Monitoreo
-
-### Health Checks
-```bash
-curl http://localhost:8001/health  # Forecasting
-curl http://localhost:8002/health  # Sentiment  
-curl http://localhost:8003/health  # Recommender
-```
-
-### Métricas (con Docker Compose)
-- **Prometheus:** http://localhost:9090
-- **Grafana:** http://localhost:3000 (admin/admin)
-
-## 🔧 Configuración Avanzada
-
-### Variables de Entorno Principales
-```bash
-# Bot de Telegram
-TELEGRAM_BOT_TOKEN=tu_token_aqui
-
-# APIs
-FORECASTING_API_PORT=8001
-SENTIMENT_API_PORT=8002
-RECOMMENDER_API_PORT=8003
-
-# Modelos
-PROPHET_MODEL_PATH=data/models/
-SENTIMENT_MODEL_NAME=cardiffnlp/twitter-roberta-base-sentiment-latest
-```
-
-Ver `.env.example` para configuración completa.
-
-## 🚀 Deployment en Producción
-
-### Docker Compose (Recomendado)
-```bash
-docker-compose -f docker-compose.yml up -d
-```
-
-### Kubernetes
-```bash
-kubectl apply -f k8s/
-```
-
-### Consideraciones de Producción
-- **Recursos:** 4GB+ RAM, 2+ CPU cores
-- **Almacenamiento:** 5GB+ para modelos y datos
-- **Red:** Puertos 8001-8003 expuestos
-- **Seguridad:** Variables de entorno para secrets
-- **Monitoring:** Prometheus + Grafana incluidos
-
-## 📊 Métricas de Rendimiento
-
-| Componente | Tiempo Respuesta | Throughput | Memoria |
-|------------|------------------|------------|---------|
-| Forecasting API | ~500ms | 120 req/min | 800MB |
-| Sentiment API | ~530ms | 320 texts/min | 1.2GB |
-| Recommender API | ~9ms | 6000 req/min | 400MB |
-| Bot Response | 1-3s | Variable | 300MB |
-
-## 🤝 Contribución
-
-1. Fork el repositorio
-2. Crear branch para feature (`git checkout -b feature/nueva-funcionalidad`)
-3. Commit cambios (`git commit -am 'Añadir nueva funcionalidad'`)
-4. Push al branch (`git push origin feature/nueva-funcionalidad`)
-5. Crear Pull Request
-
-## 📄 Licencia
-
-Este proyecto está bajo la Licencia MIT. Ver archivo `LICENSE` para detalles.
-
-## 📞 Soporte
-
-- **Issues:** [GitHub Issues](../../issues)
-- **Documentación:** [docs/](docs/)
-- **Bot Demo:** [@tui_travel_agent_bot](https://t.me/tui_travel_agent_bot)
-
-## 🏆 Créditos
-
-Desarrollado con ❤️ utilizando:
-- **Python 3.10** + **FastAPI** + **Uvicorn**
-- **Prophet** (Meta) para forecasting
-- **BERT RoBERTa** (Hugging Face) para NLP
-- **Scikit-learn** para recomendaciones
-- **python-telegram-bot** para integración Telegram
+**📅 Última actualización:** Septiembre 2025  
+**🏆 Estado:** ✅ Production Ready  
+**📊 Status:** Sistema completamente operativo con datos reales
 
 ---
 
-**⭐ Si este proyecto te resulta útil, ¡dale una estrella!**
+## 📋 DESCRIPCIÓN
+
+**TUI Agent V5.0** es un sistema avanzado de recomendación turística que utiliza Inteligencia Artificial para proporcionar recomendaciones personalizadas basadas en múltiples criterios:
+
+- 🗄️ **Datos reales:** 20,097+ lugares turísticos oficiales del INE
+- 🧠 **Machine Learning:** Modelos ARIMA + DeBERTa-v3-ABSA
+- 🌐 **Datos externos:** Clima, eventos culturales, ocupación hotelera
+- 🎯 **5 escenarios:** Cobertura completa de casos de uso turístico
+
+---
+
+## 🏗️ ARQUITECTURA
+
+```
+TUI Agent V5.0
+├── 🗄️ Capa de Datos
+│   ├── MongoDB (5 colecciones)
+│   └── Modelos ML (63 ARIMA + ABSA)
+│
+├── 🧠 Capa de IA
+│   ├── Forecasting Engine
+│   ├── ABSA Analyzer
+│   └── Enhanced Search
+│
+├── 🌐 Gestores de Datos
+│   ├── Weather Manager
+│   ├── Events Manager
+│   └── Combined Scenario Engine
+│
+└── 🔌 APIs y Interfaces
+    ├── FastAPI
+    ├── Telegram Bot
+    └── Jupyter Notebooks
+```
+
+---
+
+## 🎯 ESCENARIOS SOPORTADOS
+
+### 1. **Lugares con Pocos Turistas**
+- Predicciones de ocupación con modelos ARIMA
+- Análisis de sentimientos con ABSA
+- Ranking por ocupación y calidad
+
+### 2. **Clima Específico**
+- Clasificación climática automática
+- Weather scoring avanzado
+- Integración multi-criterio
+
+### 3. **Tipos de Lugares Específicos**
+- Enhanced Search Algorithm
+- 6 categorías soportadas
+- Scoring avanzado 0.0-1.0
+
+### 4. **Tipos de Eventos Específicos**
+- Cultural scoring inteligente
+- Tourism impact calculation
+- Filtrado temporal y por categorías
+
+### 5. **Clima + Lugares Combinado**
+- Motor holístico multi-criterio
+- Evaluación 4 dimensiones
+- Scoring ponderado configurable
+
+---
+
+## 🚀 INSTALACIÓN Y CONFIGURACIÓN
+
+### **Prerrequisitos**
+- Python 3.8+
+- MongoDB (opcional - tiene fallbacks)
+- GPU para ABSA (opcional - funciona en CPU)
+
+### **Instalación**
+
+1. **Clonar repositorio:**
+```bash
+git clone <repository-url>
+cd TUI_Agent
+```
+
+2. **Crear entorno virtual:**
+```bash
+python -m venv tui_hybrid
+source tui_hybrid/bin/activate  # Linux/Mac
+# o
+tui_hybrid\Scripts\activate  # Windows
+```
+
+3. **Instalar dependencias:**
+```bash
+pip install -r requirements.txt
+```
+
+4. **Configurar variables de entorno:**
+```bash
+cp .env.example .env
+# Editar .env con las configuraciones necesarias
+```
+
+---
+
+## 📊 DATOS
+
+### **MongoDB Collections:**
+- **`provinces`** (50+ provincias españolas)
+- **`places`** (20,097+ lugares turísticos INE)
+- **`weather`** (datos climáticos mensuales)
+- **`events`** (eventos culturales españoles)
+- **`forecasting`** (datos históricos ocupación)
+
+### **Modelos ML:**
+- **63 modelos ARIMA** entrenados con datos INE
+- **DeBERTa-v3-ABSA** para análisis de sentimientos
+- **Enhanced Search** con algoritmo avanzado
+
+---
+
+## 🎮 USO
+
+### **Demo Completo - Jupyter Notebook:**
+```bash
+jupyter notebook TUI_Agent_Scenarios_Complete_Demo.ipynb
+```
+
+### **APIs:**
+```bash
+# API Principal
+uvicorn src.api.main:app --host 127.0.0.1 --port 8080
+
+# Bot Telegram
+python src/bot/v5_main.py
+```
+
+### **Verificación del Sistema:**
+```bash
+python analyze_system.py
+python demo_mejoras_implementadas.py
+```
+
+---
+
+## 📝 EJEMPLOS DE USO
+
+### **Ejemplo 1: Búsqueda por Categoría**
+```python
+from database.enhanced_search import EnhancedPlaceSearcher
+
+searcher = EnhancedPlaceSearcher()
+results = searcher.search_places_by_category("cultura", "Barcelona", limit=10)
+```
+
+### **Ejemplo 2: Predicción de Ocupación**
+```python
+from forecasting_v5.hybrid_engine import HybridForecastingEngine
+
+forecasting = HybridForecastingEngine()
+prediction = forecasting.predict_demand("Madrid", 7, 2025)
+```
+
+### **Ejemplo 3: Análisis Holístico**
+```python
+from scenario.combined_scenario_engine import CombinedScenarioEngine
+
+engine = CombinedScenarioEngine()
+results = engine.execute_combined_search(
+    category="gastronomía",
+    climate_preference="templado",
+    month="junio"
+)
+```
+
+---
+
+## 📁 ESTRUCTURA DEL PROYECTO
+
+```
+TUI_Agent/
+├── src/                                    # Código fuente
+│   ├── api/                               # FastAPI endpoints
+│   ├── bot/                               # Telegram bot
+│   ├── database/                          # MongoDB + Enhanced Search
+│   ├── external_data_v5/                  # Weather + Events managers
+│   ├── forecasting_v5/                    # ARIMA models
+│   ├── absa_v5/                          # ABSA analyzer
+│   ├── scenario/                          # Combined scenarios
+│   └── utils/                             # Utilidades
+├── data/                                  # Datos (real data)
+├── models/                                # Modelos ML (.pkl files)
+├── docs/                                  # Documentación
+├── scripts/                               # Scripts de ejecución
+├── TUI_Agent_Scenarios_Complete_Demo.ipynb # Demo principal
+├── CLAUDE.md                              # Documentación técnica
+├── requirements.txt                       # Dependencias
+└── README.md                              # Este archivo
+```
+
+---
+
+## 🧪 TESTING
+
+### **Tests Disponibles:**
+- **Verificación componentes:** `analyze_system.py`
+- **Demo mejoras:** `demo_mejoras_implementadas.py`
+- **Jupyter demo completo:** `TUI_Agent_Scenarios_Complete_Demo.ipynb`
+
+### **Ejecutar Tests:**
+```bash
+# Test general del sistema
+python analyze_system.py
+
+# Demo de mejoras implementadas
+python demo_mejoras_implementadas.py
+
+# Demo interactivo completo
+jupyter notebook TUI_Agent_Scenarios_Complete_Demo.ipynb
+```
+
+---
+
+## 📊 CARACTERÍSTICAS TÉCNICAS
+
+### **Machine Learning:**
+- **Modelos ARIMA:** 63 provincias con predicciones de ocupación
+- **ABSA Analyzer:** DeBERTa-v3 con GPU/CPU support
+- **Enhanced Search:** Algoritmo avanzado con scoring 0.0-1.0
+
+### **Base de Datos:**
+- **MongoDB:** 5 colecciones con datos reales
+- **Fallback system:** Never-fail con datos mock
+- **20,097+ lugares:** Datos oficiales INE verificados
+
+### **APIs y Servicios:**
+- **FastAPI:** Endpoints RESTful optimizados
+- **Telegram Bot:** Interface conversacional
+- **Jupyter Integration:** Demos interactivos
+
+---
+
+## 🔧 CONFIGURACIÓN AVANZADA
+
+### **Variables de Entorno (.env):**
+```bash
+# MongoDB
+MONGODB_URI="mongodb://..."
+MONGODB_DATABASE="tui_agent"
+
+# Telegram Bot
+TELEGRAM_BOT_TOKEN="your_token_here"
+
+# ML Models
+ABSA_MODEL_PATH="models/absa/"
+FORECASTING_MODELS_PATH="models/forecasting/"
+
+# API Configuration
+API_HOST="127.0.0.1"
+API_PORT=8080
+```
+
+### **Configuración Personalizada:**
+- **Pesos del scoring:** Configurables en cada escenario
+- **Criterios de filtrado:** Personalizables por uso
+- **Fallbacks:** Automáticos y transparentes
+
+---
+
+## 🤝 CONTRIBUCIÓN
+
+1. Fork el repositorio
+2. Crear branch para feature (`git checkout -b feature/AmazingFeature`)
+3. Commit cambios (`git commit -m 'Add AmazingFeature'`)
+4. Push al branch (`git push origin feature/AmazingFeature`)
+5. Abrir Pull Request
+
+---
+
+## 📞 SOPORTE
+
+- **Documentación técnica:** `CLAUDE.md`
+- **Guías de despliegue:** `docs/deployment-guide-v3.2.md`
+- **Guía de usuario:** `docs/user-guide-v3.2.md`
+
+---
+
+## 📜 LICENCIA
+
+Este proyecto está licenciado bajo la Licencia MIT - ver el archivo [LICENSE](LICENSE) para detalles.
+
+---
+
+## 🏆 ESTADO DEL PROYECTO
+
+- ✅ **Sistema completamente funcional**
+- ✅ **5 escenarios oficiales implementados**
+- ✅ **Datos reales integrados (MongoDB)**
+- ✅ **ML Pipeline operativo**
+- ✅ **APIs y Bot funcionando**
+- ✅ **Documentación completa**
+- ✅ **Production Ready**
+
+**📊 Métricas:**
+- 20,097+ lugares turísticos
+- 63 modelos ARIMA entrenados
+- 50+ provincias españolas
+- 5 colecciones MongoDB activas
+- 100% cobertura escenarios oficiales
+
+---
+
+*🎯 TUI Agent V5.0 - Sistema listo para producción*

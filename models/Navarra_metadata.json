@@ -1,0 +1,15 @@
+{
+  "province": "Navarra",
+  "model_type": "ARIMA_REAL_INE_DATA",
+  "training_date": "2025-09-06T02:53:44.471530",
+  "data_source": "direct_forecasting_ine_ocupacion",
+  "performance": {
+    "aic": 2169.2763570261936,
+    "bic": 2180.562511174534,
+    "log_likelihood": -1081.6381785130968
+  },
+  "data_points": 319,
+  "status": "ready",
+  "ine_data_trained": true,
+  "teammates_compatible": true
+}

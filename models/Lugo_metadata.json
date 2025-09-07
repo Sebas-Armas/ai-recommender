@@ -1,0 +1,15 @@
+{
+  "province": "Lugo",
+  "model_type": "ARIMA_REAL_INE_DATA",
+  "training_date": "2025-09-06T02:53:44.173248",
+  "data_source": "direct_forecasting_ine_ocupacion",
+  "performance": {
+    "aic": 2245.78292897724,
+    "bic": 2257.0690831255806,
+    "log_likelihood": -1119.89146448862
+  },
+  "data_points": 319,
+  "status": "ready",
+  "ine_data_trained": true,
+  "teammates_compatible": true
+}
