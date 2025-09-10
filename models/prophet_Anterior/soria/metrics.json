@@ -1,8 +1,0 @@
-{
-  "provincia": "Soria",
-  "type": "prophet",
-  "mae": 2.6216462576720585,
-  "rmse": 3.621033825943981,
-  "mape": 10.806699674353084,
-  "n_observations": 312
-}

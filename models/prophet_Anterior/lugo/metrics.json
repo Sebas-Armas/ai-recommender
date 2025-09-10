@@ -1,8 +1,0 @@
-{
-  "provincia": "Lugo",
-  "type": "prophet",
-  "mae": 2.8969581673885116,
-  "rmse": 4.266646575370074,
-  "mape": 732426409.966351,
-  "n_observations": 314
-}

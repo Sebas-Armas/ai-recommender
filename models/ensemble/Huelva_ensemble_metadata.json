@@ -1,8 +1,0 @@
-{
-  "province": "Huelva",
-  "best_method": "median_ensemble",
-  "best_mape": 16.985689386959436,
-  "training_timestamp": "2025-09-09T16:33:12.562022",
-  "version": "ensemble_v1.0",
-  "model_file": "D:\\TUI_Agent\\models\\ensemble\\Huelva_ensemble_model.pkl"
-}

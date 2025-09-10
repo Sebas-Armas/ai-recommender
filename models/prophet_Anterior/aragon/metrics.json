@@ -1,8 +1,0 @@
-{
-  "provincia": "Aragón",
-  "type": "prophet",
-  "mae": 2.707067668451648,
-  "rmse": 3.8175320084681252,
-  "mape": 8.43605951530474,
-  "n_observations": 305
-}

@@ -1,8 +1,0 @@
-{
-  "provincia": "Cádiz",
-  "type": "prophet",
-  "mae": 3.5390711480392802,
-  "rmse": 5.384624318557707,
-  "mape": 1104011514.3817267,
-  "n_observations": 319
-}

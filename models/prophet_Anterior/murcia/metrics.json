@@ -1,8 +1,0 @@
-{
-  "provincia": "Murcia",
-  "type": "prophet",
-  "mae": 2.8488957464657885,
-  "rmse": 4.3974536351522575,
-  "mape": 7.510328934357716,
-  "n_observations": 315
-}

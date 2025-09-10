@@ -1,8 +1,0 @@
-{
-  "provincia": "Ourense",
-  "type": "prophet",
-  "mae": 2.414079805284452,
-  "rmse": 3.258433308353487,
-  "mape": 10.687237693378684,
-  "n_observations": 313
-}

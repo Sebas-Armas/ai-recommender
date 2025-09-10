@@ -1,8 +1,0 @@
-{
-  "province": "Pontevedra",
-  "best_method": "median_ensemble",
-  "best_mape": 16.812423837054236,
-  "training_timestamp": "2025-09-09T16:33:12.514178",
-  "version": "ensemble_v1.0",
-  "model_file": "D:\\TUI_Agent\\models\\ensemble\\Pontevedra_ensemble_model.pkl"
-}

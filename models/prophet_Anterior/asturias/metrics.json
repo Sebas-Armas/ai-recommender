@@ -1,8 +1,0 @@
-{
-  "provincia": "Asturias",
-  "type": "prophet",
-  "mae": 2.9423517537401067,
-  "rmse": 4.31807805570762,
-  "mape": 885878016.5896941,
-  "n_observations": 304
-}

@@ -1,8 +1,0 @@
-{
-  "provincia": "Salamanca",
-  "type": "prophet",
-  "mae": 3.0764681433269625,
-  "rmse": 4.7127974581511625,
-  "mape": 8.990354052764683,
-  "n_observations": 314
-}
