@@ -78,3 +78,30 @@ git push -u origin feature/your-branch
 - Feature branches can remain active for ongoing development
 - Delete feature branches after a successful merge (optional)
 
+## Arquitecture
+
+### Module 2 – Sentiment Analysis (ABSA)
+This module is part of the Master’s Final Project: AI-Powered Tourist Recommender Agent, focused on analyzing tourist reviews using Aspect-Based Sentiment Analysis (ABSA).
+
+### Overview
+- Data source: Google Maps reviews (~24,964 places, up to 125k reviews).
+- Scope: 50 provinces and 9 categories (e.g., Gastronomy, Culture, Nature).
+- Predefined aspects per category (stored in JSON).
+- Preprocessing: text cleaning, accent/emoji removal, language filtering (ES/EN), deduplication.
+- Sentiment analysis with HuggingFace transformers (positive/negative/neutral).
+- Only results with confidence ≥ 0.85 are stored.
+
+### Structure
+```bash
+├── 02_sentiment_analysis/
+│ ├── notebooks/
+│ └── src/
+```
+
+### Storage
+Cleaned data and results are stored in MongoDB, ready for integration with other modules.
+
+### Key Output
+- ~25k places processed.
+- 9 categories × ~10 aspects each.
+- Reliable aspect-level sentiment for downstream use in the Recommender Agent.
