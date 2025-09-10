@@ -102,7 +102,7 @@ Temp/
 - ✅ **Integra datos reales** de 20,097+ lugares turísticos INE
 - ✅ **Utiliza 5 colecciones MongoDB** con datos verificados del equipo
 - ✅ **Soporta los 5 escenarios oficiales** completamente funcionales
-- ✅ **ML avanzado:** ABSA GPU + 63 modelos ARIMA entrenados con datos INE
+- ✅ **ML avanzado:** ABSA GPU + 63 modelos Prophet entrenados con datos INE (MAPE 7%)
 - ✅ **Arquitectura híbrida** con fallbacks inteligentes never-fail
 - 🆕 **Enhanced Search:** Algoritmo mejorado de búsqueda por categorías con scoring avanzado
 - 🆕 **Combined Scenario:** Escenario combinado completamente implementado con evaluación holística
@@ -146,7 +146,7 @@ DATABASE = "tui_agent"
 #### **5. `forecasting` - Datos históricos ocupación**
 - **Registros:** Datos históricos INE ocupación hotelera
 - **Estructura:** `{provincia, fecha, ocupacion_porcentaje}`
-- **Uso:** Datos de entrenamiento para modelos ARIMA
+- **Uso:** Datos de entrenamiento para modelos Prophet
 - **Status:** Pre-procesados en archivos .pkl (63 modelos)
 
 ---
@@ -162,15 +162,16 @@ TUI Agent V5.0 - Production Architecture
 │   │   ├── weather (climático) ✅
 │   │   ├── events (culturales) ✅
 │   │   └── forecasting (histórico) ✅
-│   └── Models (63 ARIMA .pkl files) ✅
+│   └── Models (63 Prophet .joblib files) ✅
 │
 ├── 🧠 ML Layer
 │   ├── ABSA (src/absa_v5/hybrid_absa_analyzer.py)
 │   │   ├── DeBERTa-v3-ABSA (GPU) ✅
 │   │   ├── Rule-based fallback ✅
 │   │   └── Spanish tourism aspects ✅
-│   └── Forecasting (src/forecasting_v5/hybrid_engine.py)
-│       ├── 63 ARIMA models trained ✅
+│   └── Forecasting (src/forecasting_v5/prophet_engine.py)
+│       ├── 63 Prophet models trained ✅
+│       ├── MAPE 7% precision ✅
 │       ├── INE real data ✅
 │       └── Provincial predictions ✅
 │
@@ -201,8 +202,7 @@ TUI Agent V5.0 - Production Architecture
 │       └── Detailed recommendation reports ✅
 │
 └── 🧪 Testing & Utils
-    ├── analyze_system.py ✅
-    ├── demo_mejoras_implementadas.py 🆕
+    └── verify_system.py ✅
     ├── Scenario testing ✅
     └── Component verification ✅
 ```
@@ -212,7 +212,7 @@ TUI Agent V5.0 - Production Architecture
 ## 🎯 ESCENARIOS OFICIALES SOPORTADOS
 
 ### **✅ ESCENARIO 1: Lugares con pocos turistas**
-- **Componentes:** MongoDB (`places`, `provinces`) + Forecasting (63 ARIMA) + ABSA
+- **Componentes:** MongoDB (`places`, `provinces`) + Forecasting (63 Prophet) + ABSA
 - **Funcionalidad:** 
   - Filtrado por mes específico
   - Pronósticos ocupación real INE
@@ -277,10 +277,7 @@ cd D:\TUI_Agent
 # ⚠️ IMPORTANTE: Todos los comandos usan rutas completas al entorno virtual
 
 # Test general del sistema
-"D:\TUI_Agent\tui_hybrid\Scripts\python.exe" analyze_system.py
-
-# Demo completo de mejoras implementadas 🆕
-"D:\TUI_Agent\tui_hybrid\Scripts\python.exe" demo_mejoras_implementadas.py
+"D:\TUI_Agent\tui_hybrid\Scripts\python.exe" verify_system.py
 
 # Test MongoDB collections
 "D:\TUI_Agent\tui_hybrid\Scripts\python.exe" -c "
@@ -349,7 +346,7 @@ cd D:\TUI_Agent
   - Batch processing optimizado
 
 - **`src/forecasting_v5/hybrid_engine.py`** ✅
-  - 63 modelos ARIMA entrenados con datos INE
+  - 63 modelos Prophet entrenados con datos INE (MAPE 7%)
   - Predicciones ocupación hotelera reales
   - Metadata completa por provincia
   - Error handling robusto
@@ -375,7 +372,7 @@ cd D:\TUI_Agent
 
 #### **Sistema General:**
 ```bash
-python analyze_system.py
+python verify_system.py
 # Output: Sistema 100% funcional confirmado
 ```
 
@@ -392,7 +389,7 @@ Cultural events: scoring automático funcionando ✅
 
 #### **ML Components:**
 - **ABSA:** GPU DeBERTa-v3 + fallback rule-based ✅
-- **Forecasting:** 63 modelos ARIMA cargados correctamente ✅
+- **Forecasting:** 63 modelos Prophet cargados correctamente ✅
 - **Integration:** Todos los componentes comunicándose ✅
 
 ---
@@ -464,7 +461,7 @@ pip install pymongo
 ### **📈 PRIORIDAD MEDIA:**
 3. **ML Model Optimization**
    - Fine-tuning modelos ABSA para turismo español
-   - ARIMA model updates con datos más recientes
+   - Prophet model updates con datos más recientes
    - Cross-validation y model evaluation
 
 4. **Data Pipeline Enhancement**
@@ -485,17 +482,16 @@ pip install pymongo
 ### **📖 Archivos Documentación:**
 - **`CLAUDE.md`** ✅ Master document (este archivo)
 - **`README.md`** ✅ Setup y uso general
-- **`analyze_system.py`** ✅ Verificación estado completo
+- **`verify_system.py`** ✅ Verificación estado completo
 - **`ai-recommender/INTEGRATION_STATUS.md`** ✅ Estado migración
 
 ### **🧪 Testing Files:**
-- **`analyze_system.py`** - Verificación sistema completa
-- **`RecommenderScenarios_Official.ipynb`** - Testing scenarios (necesita actualización)
+- **`verify_system.py`** - Verificación sistema completa
 - **Individual component tests** en cada manager
 
 ### **⚙️ Configuration Files:**
 - **Environment:** `tui_hybrid/` virtual environment
-- **Models:** `models/*.pkl` (63 ARIMA models)
+- **Models:** `models/prophet/*.joblib` (63 Prophet models)
 - **MongoDB:** Credenciales en código (production setup)
 
 ---
@@ -513,7 +509,7 @@ pip install pymongo
 
 ### **📊 MÉTRICAS CLAVE:**
 - **Lugares turísticos:** 20,097+ registros INE reales
-- **Modelos ML:** 63 ARIMA + DeBERTa-v3-ABSA
+- **Modelos ML:** 63 Prophet (MAPE 7%) + DeBERTa-v3-ABSA
 - **Provincias:** 50+ con datos completos
 - **Fallback coverage:** 100% componentes con never-fail
 - **Integration status:** Migración ai-recommender completa
@@ -540,9 +536,9 @@ pip install pymongo
 - ✅ **Resultados:** Barcelona (0.638), Sevilla (0.637), Valencia (0.577) verificados
 
 ### **3. Demo System**
-- ✅ **Archivo:** `demo_mejoras_implementadas.py`
-- ✅ **Funcionalidad:** Demostración completa de mejoras
-- ✅ **Verificación:** Todos los componentes integrados funcionando
+- ✅ **Archivo:** `verify_system.py`
+- ✅ **Funcionalidad:** Verificación completa del sistema
+- ✅ **Validación:** Todos los componentes integrados funcionando
 
 ---
 

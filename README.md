@@ -147,8 +147,7 @@ python src/bot/v5_main.py
 
 ### **Verificación del Sistema:**
 ```bash
-python analyze_system.py
-python demo_mejoras_implementadas.py
+python verify_system.py
 ```
 
 ---
@@ -194,18 +193,16 @@ TUI_Agent/
 │   ├── bot/                               # Telegram bot
 │   ├── database/                          # MongoDB + Enhanced Search
 │   ├── external_data_v5/                  # Weather + Events managers
-│   ├── forecasting_v5/                    # ARIMA models
+│   ├── forecasting_v5/                    # Prophet + ARIMA models
 │   ├── absa_v5/                          # ABSA analyzer
-│   ├── scenario/                          # Combined scenarios
-│   └── utils/                             # Utilidades
-├── data/                                  # Datos (real data)
-├── models/                                # Modelos ML (.pkl files)
-├── docs/                                  # Documentación
-├── scripts/                               # Scripts de ejecución
+│   └── scenario/                          # Combined scenarios
+├── models/prophet/                        # Modelos Prophet (63 provincias)
 ├── TUI_Agent_Demo_REAL_Prophet_TFM.ipynb   # Demo principal Prophet
 ├── TUI_Agent_Demo_FALLBACK_Prophet_TFM.ipynb # Demo fallback
 ├── CLAUDE.md                              # Documentación técnica
+├── setup_instructions.md                  # Guía setup compañeros
 ├── requirements.txt                       # Dependencias
+├── verify_system.py                       # Verificación automática
 └── README.md                              # Este archivo
 ```
 
@@ -214,18 +211,14 @@ TUI_Agent/
 ## 🧪 TESTING
 
 ### **Tests Disponibles:**
-- **Verificación componentes:** `analyze_system.py`
-- **Demo mejoras:** `demo_mejoras_implementadas.py`
+- **Verificación sistema:** `verify_system.py`
 - **Jupyter demo Prophet:** `TUI_Agent_Demo_REAL_Prophet_TFM.ipynb`
 - **Jupyter demo fallback:** `TUI_Agent_Demo_FALLBACK_Prophet_TFM.ipynb`
 
 ### **Ejecutar Tests:**
 ```bash
 # Test general del sistema
-python analyze_system.py
-
-# Demo de mejoras implementadas
-python demo_mejoras_implementadas.py
+python verify_system.py
 
 # Demo interactivo Prophet (RECOMENDADO)
 jupyter notebook TUI_Agent_Demo_REAL_Prophet_TFM.ipynb
@@ -296,8 +289,8 @@ API_PORT=8080
 ## 📞 SOPORTE
 
 - **Documentación técnica:** `CLAUDE.md`
-- **Guías de despliegue:** `docs/deployment-guide-v3.2.md`
-- **Guía de usuario:** `docs/user-guide-v3.2.md`
+- **Guía setup:** `setup_instructions.md`
+- **Verificación sistema:** `verify_system.py`
 
 ---
 
