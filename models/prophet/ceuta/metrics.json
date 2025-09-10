@@ -1,0 +1,8 @@
+{
+  "provincia": "Ceuta",
+  "type": "prophet",
+  "mae": 2.2623949749220444,
+  "rmse": 2.862758612442229,
+  "mape": 3.5210448437363833,
+  "n_observations": 310
+}

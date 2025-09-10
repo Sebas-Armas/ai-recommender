@@ -59,18 +59,40 @@ class EventsManager:
             self.logger.info("🔄 Using fallback events data")
     
     def get_events_by_province(self, province: str) -> List[Dict[str, Any]]:
-        """Get events for a specific province from MongoDB"""
+        """
+        Get events for a specific province from MongoDB
+        V5.1: Uses direct province_name query (post-migration)
+        """
         try:
             if self.db is not None:
-                # Query MongoDB events collection
-                events_data = list(self.db['events'].find({"province_name": province}))
+                # Consulta directa por province_name (optimizada)
+                all_events_data = list(self.db['events'].find({"province_name": province}))
                 
-                if events_data:
+                if all_events_data:
+                    self.logger.info(f"✅ Found {len(all_events_data)} real events for {province} via province_name")
+                else:
+                    # Fallback por código INE (compatibilidad)
+                    province_code_mapping = {
+                        'Madrid': ['28'], 'Barcelona': ['08'], 'Valencia': ['46'], 'Sevilla': ['41'],
+                        'Málaga': ['29'], 'Alicante': ['03'], 'Castellón': ['12'], 'Murcia': ['30']
+                    }
+                    
+                    province_codes = province_code_mapping.get(province, [])
+                    if province_codes:
+                        for code in province_codes:
+                            events_data = list(self.db['events'].find({"province": code}))
+                            all_events_data.extend(events_data)
+                        
+                        if all_events_data:
+                            self.logger.info(f"✅ Found {len(all_events_data)} events for {province} via fallback codes")
+                
+                if all_events_data:
                     enriched_events = []
-                    for event in events_data:
+                    for event in all_events_data:
                         enriched_event = {
                             'name': event['name'],
-                            'province': province,
+                            'province': province,  # Use the requested region name
+                            'original_province': event.get('province_name'),
                             'province_code': event.get('province_code'),
                             'dates': event.get('dates', {}),
                             'months': event.get('dates', {}).get('months', []),
@@ -84,9 +106,12 @@ class EventsManager:
                         }
                         enriched_events.append(enriched_event)
                     
-                    return enriched_events
+                    if enriched_events:
+                        self.logger.info(f"✅ Found {len(enriched_events)} real events for {province}")
+                        return enriched_events
             
             # Fallback to hardcoded data
+            self.logger.warning(f"⚠️ No real events found for {province}, using fallback")
             return self._get_fallback_events(province)
             
         except Exception as e:

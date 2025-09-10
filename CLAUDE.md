@@ -1,9 +1,52 @@
 # 🚀 TUI AGENT V5.0 - PRODUCTION SYSTEM
 
-**📅 ÚLTIMA ACTUALIZACIÓN:** 07 de Septiembre, 2025  
-**🏆 ESTADO:** ✅ SISTEMA COMPLETAMENTE OPERATIVO + MEJORAS IMPLEMENTADAS  
-**📊 STATUS:** 🎯 PRODUCTION READY - MongoDB + ML + Enhanced Search + Combined Scenario  
+**📅 ÚLTIMA ACTUALIZACIÓN:** 10 de Septiembre, 2025  
+**🏆 ESTADO:** ✅ SISTEMA COMPLETAMENTE OPERATIVO + OPTIMIZACIÓN COMPLETA  
+**📊 STATUS:** 🎯 PRODUCTION READY - MongoDB + ML + PyTorch + GPU + Entorno Optimizado  
 **⏭️ PRÓXIMO:** Sistema completamente optimizado y funcional
+
+---
+
+## 🔥 **REGLA FUNDAMENTAL - ENTORNO VIRTUAL**
+
+### **⚠️ MANDATORIO: TODO SE EJECUTA EN ENTORNO `tui_hybrid`**
+
+**🚨 REGLA CRÍTICA:**  
+**TODAS LAS EJECUCIONES, TESTS, Y VERIFICACIONES DEBEN USAR EL ENTORNO VIRTUAL `tui_hybrid`**
+
+#### **✅ COMANDOS CORRECTOS:**
+```bash
+# SIEMPRE usar rutas completas al entorno virtual
+"D:\TUI_Agent\tui_hybrid\Scripts\python.exe" [comando]
+"D:\TUI_Agent\tui_hybrid\Scripts\pip.exe" [comando]
+
+# ACTIVACIÓN (cuando sea necesario)
+D:\TUI_Agent\tui_hybrid\Scripts\Activate.ps1
+```
+
+#### **❌ NUNCA USAR:**
+```bash
+# NO usar Python global
+python [comando]        # ← INCORRECTO (Python 3.13 global)
+pip [comando]           # ← INCORRECTO (pip global)
+```
+
+#### **🎯 RAZÓN CRÍTICA:**
+- **Entorno `tui_hybrid`:** PyTorch 2.7.1+cu118 ✅, Transformers 4.53.2 ✅, CUDA GPU ✅
+- **Python global:** NO tiene dependencias ML, causaría fallbacks incorrectos
+- **Resultado:** Sistema REAL vs FALLBACK depend del entorno usado
+
+#### **🔍 VERIFICACIÓN CORRECTA:**
+```bash
+# Test en entorno correcto
+"D:\TUI_Agent\tui_hybrid\Scripts\python.exe" -c "
+import torch, transformers
+print('PyTorch:', torch.__version__)
+print('CUDA:', torch.cuda.is_available())
+"
+
+# RESULTADO ESPERADO: PyTorch 2.7.1+cu118, CUDA: True
+```
 
 ---
 
@@ -222,22 +265,25 @@ TUI Agent V5.0 - Production Architecture
 
 ## ⚡ COMANDOS OPERATIVOS
 
-### **🔧 ACTIVACIÓN ENTORNO:**
+### **🔧 ACTIVACIÓN ENTORNO (CRÍTICO):**
 ```powershell
+# SIEMPRE usar el entorno tui_hybrid
 cd D:\TUI_Agent
 .\tui_hybrid\Scripts\Activate.ps1
 ```
 
-### **🧪 VERIFICACIÓN SISTEMA COMPLETA:**
+### **🧪 VERIFICACIÓN SISTEMA COMPLETA (ENTORNO CORRECTO):**
 ```bash
+# ⚠️ IMPORTANTE: Todos los comandos usan rutas completas al entorno virtual
+
 # Test general del sistema
-python analyze_system.py
+"D:\TUI_Agent\tui_hybrid\Scripts\python.exe" analyze_system.py
 
 # Demo completo de mejoras implementadas 🆕
-python demo_mejoras_implementadas.py
+"D:\TUI_Agent\tui_hybrid\Scripts\python.exe" demo_mejoras_implementadas.py
 
 # Test MongoDB collections
-python -c "
+"D:\TUI_Agent\tui_hybrid\Scripts\python.exe" -c "
 import sys; sys.path.append('src')
 from database.mongodb_manager import MongoDBManager
 db = MongoDBManager()
@@ -245,7 +291,7 @@ print('Collections:', db.db.list_collection_names() if db.db else 'ERROR')
 "
 
 # Test componentes individuales
-python -c "
+"D:\TUI_Agent\tui_hybrid\Scripts\python.exe" -c "
 import sys; sys.path.append('src')
 from external_data_v5.weather_manager import WeatherManager
 from external_data_v5.events_manager import EventsManager
@@ -255,19 +301,31 @@ events = EventsManager()
 print('Weather Madrid:', weather.get_weather_score('Madrid'))
 print('Events Madrid:', len(events.get_events_by_province('Madrid')))
 "
+
+# ✅ VERIFICACIÓN ABSA REAL (NO FALLBACK)
+"D:\TUI_Agent\tui_hybrid\Scripts\python.exe" -c "
+import sys; sys.path.append('src')
+from absa_v5.hybrid_absa_analyzer import HybridABSAAnalyzer
+analyzer = HybridABSAAnalyzer()
+print('ABSA Framework:', getattr(analyzer, 'framework', 'unknown'))
+print('ABSA GPU Active:', 'pytorch' == getattr(analyzer, 'framework', ''))
+# DEBE MOSTRAR: Framework: pytorch, GPU Active: True
+"
 ```
 
-### **🚀 SERVICIOS PRODUCTION:**
+### **🚀 SERVICIOS PRODUCTION (ENTORNO CORRECTO):**
 ```bash
+# ⚠️ CRÍTICO: Servicios deben ejecutarse en entorno tui_hybrid para ML/GPU
+
 # API V5 (Terminal 1)
 cd D:\TUI_Agent
 .\tui_hybrid\Scripts\Activate.ps1
-uvicorn src.api.main:app --host 127.0.0.1 --port 8080
+"D:\TUI_Agent\tui_hybrid\Scripts\python.exe" -m uvicorn src.api.main:app --host 127.0.0.1 --port 8080
 
-# Bot Telegram V5 (Terminal 2)
-cd D:\TUI_Agent  
+# Bot Telegram V5 (Terminal 2)  
+cd D:\TUI_Agent
 .\tui_hybrid\Scripts\Activate.ps1
-python src/bot/v5_main.py
+"D:\TUI_Agent\tui_hybrid\Scripts\python.exe" src/bot/v5_main.py
 ```
 
 ---

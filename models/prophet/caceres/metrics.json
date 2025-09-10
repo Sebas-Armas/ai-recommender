@@ -1,0 +1,8 @@
+{
+  "provincia": "Caceres",
+  "type": "prophet",
+  "mae": 1.5027735257558774,
+  "rmse": 1.8314476641669557,
+  "mape": 2.9354644702697796,
+  "n_observations": 317
+}

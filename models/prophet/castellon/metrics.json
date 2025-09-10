@@ -1,0 +1,8 @@
+{
+  "provincia": "Castellon",
+  "type": "prophet",
+  "mae": 1.7273313996125175,
+  "rmse": 2.082494056300088,
+  "mape": 2.5323724683887283,
+  "n_observations": 318
+}

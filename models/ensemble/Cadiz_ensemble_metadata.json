@@ -1,0 +1,8 @@
+{
+  "province": "Cadiz",
+  "best_method": "median_ensemble",
+  "best_mape": 16.2810076478744,
+  "training_timestamp": "2025-09-09T16:33:12.537574",
+  "version": "ensemble_v1.0",
+  "model_file": "D:\\TUI_Agent\\models\\ensemble\\Cadiz_ensemble_model.pkl"
+}

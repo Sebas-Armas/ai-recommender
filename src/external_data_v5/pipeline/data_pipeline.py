@@ -23,9 +23,7 @@ import threading
 import time
 from dataclasses import dataclass, asdict
 
-from .scheduler import DataCollectionScheduler
 from .coordinator import DataCoordinator, ProvinceDataPackage
-from .monitor import PipelineMonitor
 
 @dataclass
 class PipelineConfig:

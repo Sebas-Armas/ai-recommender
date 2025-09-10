@@ -1,0 +1,8 @@
+{
+  "provincia": "Girona",
+  "type": "prophet",
+  "mae": 1.3842418270998433,
+  "rmse": 1.7029228896147994,
+  "mape": 2.2507406668095675,
+  "n_observations": 318
+}

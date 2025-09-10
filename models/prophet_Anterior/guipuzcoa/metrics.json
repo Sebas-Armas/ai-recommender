@@ -1,0 +1,8 @@
+{
+  "provincia": "Guipúzcoa",
+  "type": "prophet",
+  "mae": 4.270545564351163,
+  "rmse": 6.440350405634495,
+  "mape": 11.840303772767657,
+  "n_observations": 318
+}

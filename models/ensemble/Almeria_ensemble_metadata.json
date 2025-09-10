@@ -1,0 +1,8 @@
+{
+  "province": "Almeria",
+  "best_method": "median_ensemble",
+  "best_mape": 21.90385048957139,
+  "training_timestamp": "2025-09-09T16:33:12.486689",
+  "version": "ensemble_v1.0",
+  "model_file": "D:\\TUI_Agent\\models\\ensemble\\Almeria_ensemble_model.pkl"
+}

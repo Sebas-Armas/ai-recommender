@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-TUI Agent v5.0 - Hybrid ABSA Analyzer
-Migrated from ai-recommender with fallback strategies
+TUI Agent v5.0 - Optimized ABSA Analyzer
+Clean architecture: PyTorch + Fallback
 
 Features:
-- DeBERTa-v3-ABSA model (primary)
-- CPU/GPU automatic detection  
-- Fallback to rule-based sentiment
+- DeBERTa-v3-ABSA with PyTorch (optimal)
+- GPU/CPU automatic detection  
+- Rule-based fallback (guaranteed)
 - Batch processing optimization
 - Spanish tourism aspect analysis
 """
@@ -16,8 +16,7 @@ import logging
 from typing import Dict, List, Any, Optional, Union
 from pathlib import Path
 
-# Set TensorFlow logging to suppress warnings
-os.environ['TF_CPP_MIN_LOG_LEVEL'] = '3'
+# Optimized for PyTorch + Fallback architecture
 
 logger = logging.getLogger(__name__)
 
@@ -54,22 +53,16 @@ class HybridABSAAnalyzer:
     
     def _initialize_model(self):
         """
-        Initialize the ABSA model with fallback strategies
+        Arquitectura limpia: PyTorch + Fallback
         """
         try:
-            # Strategy 1: Try PyTorch + Transformers
+            # Strategy 1: PyTorch + DeBERTa-v3 (OPTIMAL)
             self._try_pytorch_model()
             
         except Exception as e:
-            logger.warning(f"PyTorch failed: {e}")
-            try:
-                # Strategy 2: Try TensorFlow + Transformers  
-                self._try_tensorflow_model()
-                
-            except Exception as e2:
-                logger.warning(f"TensorFlow failed: {e2}")
-                # Strategy 3: Fallback mode (rule-based)
-                self._initialize_fallback()
+            logger.warning(f"PyTorch ML failed: {e}")
+            # Strategy 2: Rule-based fallback (GUARANTEED)
+            self._initialize_fallback()
     
     def _try_pytorch_model(self):
         """Try to load DeBERTa-v3-ABSA with PyTorch"""
@@ -91,21 +84,6 @@ class HybridABSAAnalyzer:
         self.framework = "pytorch"
         logger.info(f"✅ DeBERTa-v3-ABSA loaded successfully on {device_name}")
         
-    def _try_tensorflow_model(self):
-        """Try to load DeBERTa-v3-ABSA with TensorFlow"""
-        from transformers import pipeline
-        
-        logger.info("Loading DeBERTa-v3-ABSA with TensorFlow...")
-        
-        self.classifier = pipeline(
-            "text-classification",
-            model="yangheng/deberta-v3-base-absa-v1.1",
-            framework="tf"
-        )
-        
-        self.model_loaded = True 
-        self.framework = "tensorflow"
-        logger.info("✅ DeBERTa-v3-ABSA loaded successfully with TensorFlow")
     
     def _initialize_fallback(self):
         """Initialize rule-based fallback system"""

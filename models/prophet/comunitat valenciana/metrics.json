@@ -1,0 +1,8 @@
+{
+  "provincia": "Comunitat Valenciana",
+  "type": "prophet",
+  "mae": 1.8277881410125059,
+  "rmse": 2.175433524537308,
+  "mape": 2.5920397469732523,
+  "n_observations": 311
+}

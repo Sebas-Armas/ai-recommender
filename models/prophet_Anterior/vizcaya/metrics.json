@@ -1,0 +1,8 @@
+{
+  "provincia": "Vizcaya",
+  "type": "prophet",
+  "mae": 3.956440215661413,
+  "rmse": 5.849621289860019,
+  "mape": 9.658170583664257,
+  "n_observations": 303
+}

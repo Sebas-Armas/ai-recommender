@@ -1,0 +1,8 @@
+{
+  "provincia": "Alava",
+  "type": "prophet",
+  "mae": 1.490434902025898,
+  "rmse": 1.8631253534386456,
+  "mape": 2.644002115633651,
+  "n_observations": 315
+}

@@ -1,0 +1,21 @@
+{
+  "province": "Asturias",
+  "mape": 25.548645184487246,
+  "retrained_date": "2025-09-09T12:14:49.171146",
+  "hyperparams_used": {
+    "changepoint_prior_scale": 0.001,
+    "seasonality_prior_scale": 0.01,
+    "holidays_prior_scale": 0.01,
+    "seasonality_mode": "additive",
+    "yearly_seasonality": true,
+    "weekly_seasonality": false,
+    "daily_seasonality": false,
+    "interval_width": 0.8,
+    "growth": "linear"
+  },
+  "original_mape": 224.63,
+  "improvement": 199.08135481551275,
+  "training_method": "QuickProphetRetrainer_v1.0",
+  "training_data_points": 56,
+  "data_source": "synthetic_realistic_spanish_tourism"
+}

@@ -1,0 +1,20 @@
+{
+  "province": "Pontevedra",
+  "model_type": "prophet_optimized",
+  "training_date": "2025-09-09T14:50:26.251754",
+  "version": "2.0_retrained",
+  "mape": 13.006735000350645,
+  "previous_mape": 35.06,
+  "improvement": 22.053264999649357,
+  "hyperparameters": {
+    "seasonality_mode": "additive",
+    "yearly_seasonality": "auto",
+    "weekly_seasonality": false,
+    "changepoint_prior_scale": 0.1,
+    "seasonality_prior_scale": 0.01,
+    "changepoint_range": 0.95
+  },
+  "data_quality_fixes_applied": true,
+  "validation_method": "time_series_split",
+  "status": "production_ready"
+}

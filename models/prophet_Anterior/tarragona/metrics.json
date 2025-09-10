@@ -1,0 +1,8 @@
+{
+  "provincia": "Tarragona",
+  "type": "prophet",
+  "mae": 4.654945005830789,
+  "rmse": 6.808546733246259,
+  "mape": 1165365655.3339558,
+  "n_observations": 319
+}

@@ -1,0 +1,8 @@
+{
+  "provincia": "A Coruna",
+  "type": "prophet",
+  "mae": 2.919650762042707,
+  "rmse": 3.4230134043468463,
+  "mape": 3.921866709578565,
+  "n_observations": 315
+}

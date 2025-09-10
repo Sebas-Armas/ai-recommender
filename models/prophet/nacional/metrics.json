@@ -1,0 +1,8 @@
+{
+  "provincia": "Nacional",
+  "type": "prophet",
+  "mae": 1.2938202757826065,
+  "rmse": 1.665179244355484,
+  "mape": 2.045480514060434,
+  "n_observations": 309
+}

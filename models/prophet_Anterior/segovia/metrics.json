@@ -1,0 +1,8 @@
+{
+  "provincia": "Segovia",
+  "type": "prophet",
+  "mae": 3.0385428780352957,
+  "rmse": 4.382076396254267,
+  "mape": 10.617997681517224,
+  "n_observations": 315
+}

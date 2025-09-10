@@ -1,0 +1,8 @@
+{
+  "provincia": "Valencia",
+  "type": "prophet",
+  "mae": 2.0045393487951055,
+  "rmse": 2.35107816261778,
+  "mape": 2.8303380980630153,
+  "n_observations": 315
+}

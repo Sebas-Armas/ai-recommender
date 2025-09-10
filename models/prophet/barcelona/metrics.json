@@ -1,0 +1,8 @@
+{
+  "provincia": "Barcelona",
+  "type": "prophet",
+  "mae": 4.923433021214631,
+  "rmse": 5.69093718755593,
+  "mape": 5.701939041190187,
+  "n_observations": 310
+}

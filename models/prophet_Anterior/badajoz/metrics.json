@@ -1,0 +1,8 @@
+{
+  "provincia": "Badajoz",
+  "type": "prophet",
+  "mae": 2.7357310908239163,
+  "rmse": 4.050334834764457,
+  "mape": 9.585453506500823,
+  "n_observations": 317
+}

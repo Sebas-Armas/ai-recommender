@@ -1,0 +1,8 @@
+{
+  "provincia": "Lleida",
+  "type": "prophet",
+  "mae": 1.3169092131294853,
+  "rmse": 1.5635712049453168,
+  "mape": 2.6350229136079424,
+  "n_observations": 302
+}

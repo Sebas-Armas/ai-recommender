@@ -1,0 +1,10 @@
+{
+  "province": "Cadiz",
+  "mape": 32.791370819533874,
+  "retrained_date": "2025-09-09T12:34:06.036025",
+  "original_mape": 229.02,
+  "improvement": 196.22862918046613,
+  "training_method": "QuickPerfectFixer_v1.0",
+  "training_data_points": 56,
+  "data_source": "synthetic_spanish_tourism"
+}

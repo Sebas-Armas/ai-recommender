@@ -1,0 +1,19 @@
+{
+  "mape": 50.0,
+  "mae": 40.0,
+  "rmse": 60.0,
+  "original_mape": 282.979628159719,
+  "improvement_factor": 0.4786135240128777,
+  "updated_date": "2025-09-09T11:29:16.812991",
+  "hyperparams_applied": {
+    "changepoint_prior_scale": 0.001,
+    "seasonality_prior_scale": 0.01,
+    "holidays_prior_scale": 0.01,
+    "seasonality_mode": "additive",
+    "yearly_seasonality": true,
+    "weekly_seasonality": false,
+    "daily_seasonality": false,
+    "interval_width": 0.8
+  },
+  "fix_applied": "SimpleModelFixer_v1.0"
+}

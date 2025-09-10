@@ -1,0 +1,20 @@
+{
+  "province": "Huelva",
+  "model_type": "prophet_optimized",
+  "training_date": "2025-09-09T14:50:29.929527",
+  "version": "2.0_retrained",
+  "mape": 8.808715465759594,
+  "previous_mape": 32.03,
+  "improvement": 23.221284534240407,
+  "hyperparameters": {
+    "seasonality_mode": "multiplicative",
+    "yearly_seasonality": true,
+    "weekly_seasonality": false,
+    "changepoint_prior_scale": 0.01,
+    "seasonality_prior_scale": 1.0,
+    "changepoint_range": 0.85
+  },
+  "data_quality_fixes_applied": true,
+  "validation_method": "time_series_split",
+  "status": "production_ready"
+}

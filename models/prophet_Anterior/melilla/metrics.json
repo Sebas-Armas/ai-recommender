@@ -1,0 +1,8 @@
+{
+  "provincia": "Melilla",
+  "type": "prophet",
+  "mae": 4.5857350373441985,
+  "rmse": 5.9243086724085865,
+  "mape": 12.802874998057364,
+  "n_observations": 316
+}

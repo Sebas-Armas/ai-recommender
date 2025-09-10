@@ -133,7 +133,7 @@ class EnhancedPlaceSearcher:
         self, 
         province: str, 
         category: str, 
-        min_score: float = 0.3,
+        min_score: float = 0.1,  # FIXED: Lower threshold to catch more matches
         min_rating: float = 0.0,
         limit: int = 50
     ) -> List[Dict]:
@@ -172,6 +172,7 @@ class EnhancedPlaceSearcher:
                         enhanced_place = {
                             **place,
                             'match_score': match_score,
+                            'category_match_score': match_score,  # FIXED: Add both for compatibility
                             'search_category': category,
                             'enhanced_search': True
                         }

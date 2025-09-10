@@ -1,0 +1,8 @@
+{
+  "provincia": "Castilla La Mancha",
+  "type": "prophet",
+  "mae": 1.3311484967558869,
+  "rmse": 1.612328053577309,
+  "mape": 2.350912725457582,
+  "n_observations": 316
+}

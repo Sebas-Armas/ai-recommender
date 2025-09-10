@@ -1,0 +1,8 @@
+{
+  "provincia": "Huesca",
+  "type": "prophet",
+  "mae": 3.3002934443079823,
+  "rmse": 4.800963807706751,
+  "mape": 12.944213250603486,
+  "n_observations": 302
+}

@@ -1,0 +1,10 @@
+{
+  "province": "Baleares",
+  "mape": 19.575290452950938,
+  "retrained_date": "2025-09-09T12:35:39.690169",
+  "original_mape": 50.28,
+  "improvement": 30.704709547049063,
+  "training_method": "FinalPolisher_TFM_v1.0",
+  "training_data_points": 68,
+  "data_source": "synthetic_ultra_realistic_tourism"
+}

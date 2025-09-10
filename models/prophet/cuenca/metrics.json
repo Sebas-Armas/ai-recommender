@@ -1,0 +1,8 @@
+{
+  "provincia": "Cuenca",
+  "type": "prophet",
+  "mae": 1.3857078064173407,
+  "rmse": 1.644688082803814,
+  "mape": 2.9420095061894584,
+  "n_observations": 311
+}

@@ -1,0 +1,8 @@
+{
+  "provincia": "Albacete",
+  "type": "prophet",
+  "mae": 1.3410477678877648,
+  "rmse": 1.4750839528144146,
+  "mape": 2.6468636766329134,
+  "n_observations": 316
+}

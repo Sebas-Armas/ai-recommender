@@ -1,0 +1,8 @@
+{
+  "provincia": "Burgos",
+  "type": "prophet",
+  "mae": 3.09598881897137,
+  "rmse": 4.71262525702831,
+  "mape": 11.241312425987413,
+  "n_observations": 318
+}

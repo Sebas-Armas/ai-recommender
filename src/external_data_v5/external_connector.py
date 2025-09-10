@@ -376,14 +376,31 @@ def get_events_by_province(province_code: str) -> List[Dict[str, Any]]:
         manager.close()
 
 def get_weather_context(province_code: str) -> Dict[str, Any]:
-    """Placeholder for weather context - to be implemented with weather system."""
-    # TODO: Implement when weather processor is migrated
+    """Weather context using integrated WeatherManager V5.1"""
+    from .weather_manager import WeatherManager
+    
     logger.info(f"Weather context requested for province {province_code}")
-    return {
-        "province_code": province_code,
-        "status": "not_implemented",
-        "message": "Weather integration pending V5-4.2"
-    }
+    
+    try:
+        weather_manager = WeatherManager()
+        weather_score = weather_manager.get_weather_score(province_code)
+        weather_data = weather_manager.get_weather_by_month(province_code, 3)  # Default marzo
+        
+        return {
+            "province_code": province_code,
+            "status": "implemented",
+            "weather_score": weather_score,
+            "climate_data": weather_data,
+            "integration": "WeatherManager V5.1"
+        }
+    except Exception as e:
+        logger.error(f"Weather context error: {e}")
+        return {
+            "province_code": province_code,
+            "status": "fallback",
+            "error": str(e),
+            "message": "Using fallback weather data"
+        }
 
 # For testing
 if __name__ == "__main__":

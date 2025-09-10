@@ -1,0 +1,20 @@
+{
+  "province": "Cadiz",
+  "model_type": "prophet_optimized",
+  "training_date": "2025-09-09T14:50:28.178313",
+  "version": "2.0_retrained",
+  "mape": 11.389739134654587,
+  "previous_mape": 32.79,
+  "improvement": 21.400260865345412,
+  "hyperparameters": {
+    "seasonality_mode": "additive",
+    "yearly_seasonality": "auto",
+    "weekly_seasonality": false,
+    "changepoint_prior_scale": 0.1,
+    "seasonality_prior_scale": 0.01,
+    "changepoint_range": 0.95
+  },
+  "data_quality_fixes_applied": true,
+  "validation_method": "time_series_split",
+  "status": "production_ready"
+}

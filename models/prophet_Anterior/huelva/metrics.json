@@ -1,0 +1,8 @@
+{
+  "provincia": "Huelva",
+  "type": "prophet",
+  "mae": 3.8466254860784668,
+  "rmse": 5.542138469725737,
+  "mape": 1090385384.3206418,
+  "n_observations": 319
+}

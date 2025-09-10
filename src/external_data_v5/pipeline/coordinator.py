@@ -23,7 +23,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from ..events_scraper import EventsScraper
 from ..weather.weather_connector import WeatherConnector
 from ..external_connector import TUIExternalDataManager
-from ...forecasting_v5.data_connector import MongoDataConnector
+from src.forecasting_v5.data_connector import MongoDataConnector
 
 @dataclass
 class DataSyncStatus:

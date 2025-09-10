@@ -1,0 +1,8 @@
+{
+  "provincia": "Málaga",
+  "type": "prophet",
+  "mae": 4.730410446232225,
+  "rmse": 7.546773155085361,
+  "mape": 13.632356894847794,
+  "n_observations": 318
+}

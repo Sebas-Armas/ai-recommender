@@ -23,7 +23,7 @@ class CombinedScenarioEngine:
     Multi-criteria search combining climate, places, occupancy, and events
     """
     
-    def __init__(self):
+    def __init__(self, forecasting_engine=None, models_dir=None):
         self.logger = logging.getLogger(__name__)
         
         # Initialize all components
@@ -31,7 +31,15 @@ class CombinedScenarioEngine:
         self.enhanced_searcher = EnhancedPlaceSearcher(self.db_manager)
         self.weather_manager = WeatherManager()
         self.events_manager = EventsManager()
-        self.forecasting_engine = TUIAgentForecastingEngine()
+        
+        # Use provided forecasting engine or create new one
+        if forecasting_engine is not None:
+            self.forecasting_engine = forecasting_engine
+        elif models_dir is not None:
+            self.forecasting_engine = TUIAgentForecastingEngine(models_dir=models_dir)
+        else:
+            self.forecasting_engine = TUIAgentForecastingEngine()
+            
         self.absa_analyzer = HybridABSAAnalyzer()
         
         # Get available provinces for forecasting

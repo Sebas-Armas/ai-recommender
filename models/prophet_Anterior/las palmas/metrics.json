@@ -1,0 +1,8 @@
+{
+  "provincia": "Las Palmas",
+  "type": "prophet",
+  "mae": 2.760381505362261,
+  "rmse": 3.7047145706967872,
+  "mape": 4.032855296895745,
+  "n_observations": 302
+}

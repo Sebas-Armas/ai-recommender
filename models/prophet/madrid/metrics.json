@@ -1,0 +1,8 @@
+{
+  "provincia": "Madrid",
+  "type": "prophet",
+  "mae": 3.350781157661761,
+  "rmse": 4.300428769868485,
+  "mape": 4.147568127114349,
+  "n_observations": 304
+}

@@ -212,23 +212,60 @@ class MongoDataConnector:
     def get_province_data(self, provincia: str) -> pd.DataFrame:
         """
         Obtener datos específicos de una provincia
+        Usa province_name_standard para queries optimizadas
         """
         try:
-            df = self.load_forecasting_data()
-            
-            if df.empty:
+            if not self.client:
+                self.logger.error("❌ No hay conexión a MongoDB")
                 return pd.DataFrame()
             
-            province_data = df[df['provincia'] == provincia].copy()
+            collection = self.db['forecasting']
             
-            if province_data.empty:
-                available_provinces = df['provincia'].unique().tolist()[:10]
-                self.logger.warning(f"⚠️ Provincia '{provincia}' no encontrada. Disponibles: {available_provinces}")
-                return pd.DataFrame()
+            # Query optimizada directa usando province_name_standard
+            query = {'province_name_standard': provincia}
+            cursor = collection.find(query)
+            docs = list(cursor)
             
-            self.logger.info(f"✅ Datos de {provincia}: {len(province_data)} registros")
+            if not docs:
+                # Fallback: buscar por provincia original si no encuentra
+                query_fallback = {'provincia': provincia}
+                cursor_fallback = collection.find(query_fallback)
+                docs = list(cursor_fallback)
+                
+                if not docs:
+                    # Obtener lista de provincias disponibles
+                    available_standard = collection.distinct('province_name_standard')[:10]
+                    available_original = collection.distinct('provincia')[:10]
+                    self.logger.warning(f"⚠️ Provincia '{provincia}' no encontrada")
+                    self.logger.info(f"📋 Disponibles (standard): {available_standard}")
+                    self.logger.info(f"📋 Disponibles (original): {available_original}")
+                    return pd.DataFrame()
             
-            return province_data
+            # Convertir a DataFrame
+            df = pd.DataFrame(docs)
+            
+            # Procesar datos
+            if '_id' in df.columns:
+                df = df.drop('_id', axis=1)
+            
+            # Convertir fecha y renombrar columnas para compatibilidad ML
+            df['fecha'] = pd.to_datetime(df['fecha'], format='%d-%m-%Y')
+            df = df.rename(columns={
+                'fecha': 'ds',
+                'ocupacion_porcentaje': 'y'
+            })
+            
+            # Usar province_name_standard si existe, sino provincia original
+            if 'province_name_standard' in df.columns:
+                df = df.rename(columns={'province_name_standard': 'provincia'})
+            
+            # Limpiar y ordenar
+            df = df.dropna(subset=['ds', 'y'])
+            df = df.sort_values('ds').reset_index(drop=True)
+            
+            self.logger.info(f"✅ Datos de {provincia}: {len(df)} registros (optimized query)")
+            
+            return df[['provincia', 'ds', 'y']]
             
         except Exception as e:
             self.logger.error(f"❌ Error obteniendo datos de {provincia}: {e}")
@@ -237,22 +274,47 @@ class MongoDataConnector:
     def get_top_provinces(self, top_n: int = 20) -> List[str]:
         """
         Obtener top N provincias con más datos
+        Usa province_name_standard optimizado
         """
         try:
-            df = self.load_forecasting_data()
-            
-            if df.empty:
+            if not self.client:
+                self.logger.error("❌ No hay conexión a MongoDB")
                 return []
             
-            province_counts = df['provincia'].value_counts()
-            top_provinces = province_counts.head(top_n).index.tolist()
+            collection = self.db['forecasting']
             
-            self.logger.info(f"🏆 Top {top_n} provincias: {top_provinces}")
+            # Usar aggregation pipeline para contar por province_name_standard
+            pipeline = [
+                {'$group': {
+                    '_id': '$province_name_standard', 
+                    'count': {'$sum': 1}
+                }},
+                {'$match': {'_id': {'$ne': None}}},  # Filtrar valores None
+                {'$sort': {'count': -1}},
+                {'$limit': top_n}
+            ]
+            
+            result = list(collection.aggregate(pipeline))
+            top_provinces = [doc['_id'] for doc in result]
+            
+            # Log con conteos
+            for doc in result[:5]:  # Mostrar top 5
+                self.logger.info(f"🏆 {doc['_id']}: {doc['count']} registros")
+            
+            self.logger.info(f"🏆 Top {len(top_provinces)} provincias obtenidas (optimized)")
             
             return top_provinces
             
         except Exception as e:
             self.logger.error(f"❌ Error obteniendo top provincias: {e}")
+            # Fallback al método anterior
+            try:
+                df = self.load_forecasting_data()
+                if not df.empty:
+                    province_counts = df['provincia'].value_counts()
+                    return province_counts.head(top_n).index.tolist()
+            except:
+                pass
             return []
     
     def test_connection(self) -> Dict:

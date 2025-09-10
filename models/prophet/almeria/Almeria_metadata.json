@@ -1,0 +1,20 @@
+{
+  "province": "Almeria",
+  "model_type": "prophet_optimized",
+  "training_date": "2025-09-09T14:50:24.340352",
+  "version": "2.0_retrained",
+  "mape": 15.272348487870266,
+  "previous_mape": 48.62,
+  "improvement": 33.34765151212973,
+  "hyperparameters": {
+    "seasonality_mode": "additive",
+    "yearly_seasonality": "auto",
+    "weekly_seasonality": false,
+    "changepoint_prior_scale": 0.1,
+    "seasonality_prior_scale": 0.01,
+    "changepoint_range": 0.95
+  },
+  "data_quality_fixes_applied": true,
+  "validation_method": "time_series_split",
+  "status": "production_ready"
+}

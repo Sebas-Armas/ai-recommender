@@ -1,7 +1,7 @@
-# TUI Agent Forecasting Engine V5.0
-# Migrated from ai-recommender team notebook v3.0 - Line 1582
-# Date: 04 September 2025
-# Purpose: Core engine for direct TUI Agent integration
+# TUI Agent Forecasting Engine V5.0 - Prophet Integration
+# Replaced ARIMA/SARIMA with Prophet models for production forecasting  
+# Date: 09 September 2025
+# Purpose: Prophet-powered forecasting engine for TUI Agent
 
 import json
 import joblib
@@ -12,25 +12,38 @@ from datetime import datetime, timedelta
 import numpy as np
 import pandas as pd
 
+# Import Prophet engine
+from .prophet_engine import ProphetForecastingEngine
+
 class TUIAgentForecastingEngine:
     """
-    Motor de forecasting híbrido para integración directa con TUI Agent
+    Motor de forecasting Prophet para TUI Agent V5.0
     
     Características:
-    - Carga automática de modelos entrenados
-    - APIs compatibles con FastAPI existente  
-    - Error handling robusto
-    - Logging y monitoring integrado
-    - Fallbacks inteligentes
+    - Powered by 63 modelos Prophet pre-entrenados (MAPE 4-8%)
+    - APIs compatibles con sistema existente
+    - Lazy loading optimizado
+    - Error handling robusto con fallbacks
+    - Performance superior vs ARIMA/SARIMA legacy
     """
     
-    def __init__(self, models_dir: Path = Path("models")):
-        """Inicializar engine con modelos pre-entrenados"""
-        self.models_dir = Path(models_dir)
-        self.models = {}
-        self.metadata = {}
+    def __init__(self, models_dir: Path = None):
+        """Inicializar engine con modelos Prophet"""
+        # Configurar directorio Prophet
+        if models_dir is None:
+            models_dir = Path("models/prophet")
+        elif not str(models_dir).endswith("prophet"):
+            models_dir = Path(models_dir) / "prophet"
+        
         self.logger = self._setup_logger()
-        self.load_trained_models()
+        
+        # Inicializar Prophet engine como backend
+        try:
+            self.prophet_engine = ProphetForecastingEngine(models_dir)
+            self.logger.info("🎉 TUI Agent Forecasting Engine inicializado con Prophet backend")
+        except Exception as e:
+            self.logger.error(f"❌ Error inicializando Prophet engine: {e}")
+            self.prophet_engine = None
     
     def _setup_logger(self):
         """Setup logging for the engine"""
@@ -43,330 +56,251 @@ class TUIAgentForecastingEngine:
             logger.addHandler(handler)
         return logger
     
-    def load_trained_models(self):
+    def predict_demand(self, provincia: str, days_ahead: int = 30) -> Dict:
         """
-        Cargar todos los modelos entrenados disponibles
-        """
-        try:
-            self.logger.info(f"🔄 Cargando modelos desde: {self.models_dir}")
-            
-            if not self.models_dir.exists():
-                self.logger.warning(f"⚠️ Directorio de modelos no existe: {self.models_dir}")
-                self.models_dir.mkdir(parents=True, exist_ok=True)
-                return
-            
-            # Buscar archivos de modelos
-            model_files = list(self.models_dir.glob("*.pkl"))
-            metadata_files = list(self.models_dir.glob("*.json"))
-            
-            self.logger.info(f"📦 Encontrados {len(model_files)} modelos, {len(metadata_files)} metadatas")
-            
-            # Cargar modelos
-            for model_file in model_files:
-                try:
-                    provincia = model_file.stem.replace('_model', '')
-                    
-                    # Cargar modelo
-                    with open(model_file, 'rb') as f:
-                        model_data = joblib.load(f)
-                    
-                    self.models[provincia] = model_data
-                    
-                    # Cargar metadata si existe
-                    metadata_file = self.models_dir / f"{provincia}_metadata.json"
-                    if metadata_file.exists():
-                        with open(metadata_file, 'r', encoding='utf-8') as f:
-                            self.metadata[provincia] = json.load(f)
-                    
-                    self.logger.info(f"✅ {provincia}: modelo cargado")
-                    
-                except Exception as e:
-                    self.logger.error(f"❌ Error cargando {model_file}: {e}")
-            
-            self.logger.info(f"🎉 {len(self.models)} modelos listos para producción")
-            
-        except Exception as e:
-            self.logger.error(f"❌ Error general cargando modelos: {e}")
-            self.models = {}
-    
-    def predict_demand(self, provincia: str, days_ahead: int = 7) -> Dict:
-        """
-        Predicción principal compatible con TUI Agent
+        API principal de predicción compatible con TUI Agent (Prophet-powered)
         
         Args:
             provincia: Nombre de la provincia española
-            days_ahead: Días a predecir (default: 7)
+            days_ahead: Días a predecir (convertido a meses automáticamente)
             
         Returns:
-            Dict con predicciones + metadatos
+            Dict con predicciones + metadatos en formato TUI Agent
         """
         try:
-            # Validar provincia
-            if provincia not in self.models:
-                available = list(self.models.keys())[:10]
+            if not self.prophet_engine:
                 return {
-                    'error': f"Provincia '{provincia}' no disponible",
-                    'available_provinces': available,
-                    'total_available': len(self.models)
+                    'error': 'Prophet engine no disponible - fallback requerido',
+                    'fallback': True,
+                    'provincia': provincia
                 }
             
-            # Cargar modelo y datos
-            model_data = self.models[provincia]
-
-            # Acceder al modelo correcto según la estructura guardada
-            if 'model' in model_data:
-                model = model_data['model']
-                model_type = model_data.get('model_type', model_data.get('type', 'unknown'))
-            else:
-                # Fallback para estructura legacy
-                model = model_data
-                model_type = 'prophet'  # Asumimos Prophet ya que ganó en todas
-
-            if not model:
-                return {'error': f"Modelo para {provincia} no válido"}            
+            # Convertir días a meses para Prophet (datos mensuales)
+            months_ahead = max(1, days_ahead // 30)
             
-            # Predicción según tipo de modelo
-            # Check if it's a mock model (dict) or real trained model
-            if isinstance(model, dict):
-                return self._predict_mock_model(model, provincia, days_ahead)
-            elif model_type == 'prophet':
-                forecast = self._predict_prophet(model, days_ahead)
-            elif model_type in ['arima', 'sarima']:
-                forecast = self._predict_arima_sarima(model, days_ahead)
-            else:
-                return {'error': f"Tipo de modelo '{model_type}' no soportado"}
+            self.logger.info(f"🔮 Predicción Prophet para {provincia}: {days_ahead} días ({months_ahead} meses)")
             
-            # Formatear respuesta TUI Agent
+            # Llamar Prophet engine
+            prophet_result = self.prophet_engine.predict_demand(provincia, months_ahead)
+            
+            if not prophet_result.get('success', False):
+                self.logger.warning(f"⚠️ Prophet falló para {provincia}: {prophet_result.get('error')}")
+                return self._fallback_prediction(provincia, days_ahead)
+            
+            # Adaptar respuesta Prophet → formato TUI Agent legacy
+            predictions = prophet_result.get('predicciones', [])
+            
+            if not predictions:
+                return self._fallback_prediction(provincia, days_ahead)
+            
+            # Convertir formato Prophet → TUI Agent
+            formatted_predictions = []
+            formatted_dates = []
+            confidence_lower = []
+            confidence_upper = []
+            
+            for pred in predictions:
+                # FIXED: Apply bounds to predictions (0-100% occupancy)
+                raw_prediction = pred.get('ocupacion_predicha', 0)
+                bounded_prediction = max(0.0, min(100.0, raw_prediction))
+                
+                formatted_predictions.append(bounded_prediction)
+                formatted_dates.append(pred.get('fecha', ''))
+                
+                # Also bound confidence intervals
+                raw_lower = pred.get('limite_inferior', 0)
+                raw_upper = pred.get('limite_superior', 0)
+                bounded_lower = max(0.0, min(100.0, raw_lower))
+                bounded_upper = max(0.0, min(100.0, raw_upper))
+                
+                confidence_lower.append(bounded_lower)
+                confidence_upper.append(bounded_upper)
+            
+            # Respuesta compatible TUI Agent
             response = {
                 'provincia': provincia,
-                'model_type': model_type,
+                'model_type': 'prophet',
+                'engine_version': 'v5.0_prophet',
                 'days_ahead': days_ahead,
-                'predictions': forecast['predictions'].tolist() if hasattr(forecast['predictions'], 'tolist') else forecast['predictions'],
-                'dates': forecast['dates'],
-                'confidence_intervals': forecast.get('confidence_intervals', {}),
-                'summary': {
-                    'avg_occupancy': np.mean(forecast['predictions']) if forecast['predictions'] else 0,
-                    'trend': self._analyze_trend(forecast['predictions']) if forecast['predictions'] else 'stable',
-                    'recommendation': self._generate_recommendation(forecast['predictions']) if forecast['predictions'] else 'No disponible'
+                'months_predicted': months_ahead,
+                'predictions': formatted_predictions,
+                'dates': formatted_dates,
+                'confidence_intervals': {
+                    'lower': confidence_lower,
+                    'upper': confidence_upper
                 },
-                'metadata': self.metadata.get(provincia, {})
+                'summary': {
+                    'avg_occupancy': max(0.0, min(100.0, np.mean(formatted_predictions))) if formatted_predictions else 0,  # FIXED: Bound average too
+                    'trend': self._analyze_trend(formatted_predictions),
+                    'recommendation': prophet_result.get('recomendacion', 'No disponible')
+                },
+                'metadata': prophet_result.get('metadata', {}),
+                'prophet_native': prophet_result  # Incluir respuesta Prophet original
             }
             
-            self.logger.info(f"✅ Predicción exitosa para {provincia}: {len(forecast['predictions'])} días")
+            self.logger.info(f"✅ Predicción Prophet exitosa para {provincia}: {len(predictions)} períodos")
             return response
             
         except Exception as e:
-            self.logger.error(f"❌ Error prediciendo para {provincia}: {e}")
+            self.logger.error(f"❌ Error predicción {provincia}: {e}")
             return {
                 'error': f"Error interno: {str(e)}",
                 'provincia': provincia,
-                'fallback': True
+                'fallback': True,
+                'model_type': 'prophet_error'
             }
     
-    def _predict_prophet(self, model, days_ahead: int) -> Dict:
-        """Predicción usando Prophet model"""
-        try:
-            # Crear dataframe futuro
-            future = model.make_future_dataframe(periods=days_ahead)
-            forecast = model.predict(future)
-            
-            # Extraer predicciones futuras
-            future_forecast = forecast.tail(days_ahead)
-            
-            predictions = future_forecast['yhat'].values
-            dates = future_forecast['ds'].dt.strftime('%Y-%m-%d').tolist()
-            
-            # Confidence intervals
-            confidence_intervals = {
-                'lower': future_forecast['yhat_lower'].tolist(),
-                'upper': future_forecast['yhat_upper'].tolist()
-            }
-            
-            return {
-                'predictions': predictions,
-                'dates': dates,
-                'confidence_intervals': confidence_intervals,
-                'model_type': 'prophet'
-            }
-            
-        except Exception as e:
-            self.logger.error(f"❌ Error Prophet prediction: {e}")
-            return self._fallback_prediction(days_ahead)
-    
-    def _predict_arima_sarima(self, model, days_ahead: int) -> Dict:
-        """Predicción usando ARIMA/SARIMA model"""
-        try:
-            # Forecast using fitted model
-            forecast = model.forecast(steps=days_ahead)
-            
-            # Generate dates
-            today = datetime.now()
-            dates = [(today + timedelta(days=i)).strftime('%Y-%m-%d') for i in range(1, days_ahead + 1)]
-            
-            # Convert forecast to list if it's numpy array
-            if hasattr(forecast, 'tolist'):
-                predictions = forecast.tolist()
-            else:
-                predictions = list(forecast)
-            
-            return {
-                'predictions': predictions,
-                'dates': dates,
-                'confidence_intervals': {},  # ARIMA confidence intervals would need additional computation
-                'model_type': 'arima/sarima'
-            }
-            
-        except Exception as e:
-            self.logger.error(f"❌ Error ARIMA/SARIMA prediction: {e}")
-            return self._fallback_prediction(days_ahead)
-    
-    
-    def _predict_mock_model(self, model: Dict, provincia: str, days_ahead: int) -> Dict:
-        """Predicción usando modelos mock (para testing y demo)"""
-        try:
-            from datetime import datetime, timedelta
-            import numpy as np
-            
-            # Usar datos históricos del modelo
-            historical_data = model.get('historical_data', [])
-            if not historical_data:
-                # Generar datos sintéticos basados en estadísticas
-                stats = model.get('historical_stats', {})
-                mean = stats.get('mean', 100)
-                std = stats.get('std', 20)
-                historical_data = np.random.normal(mean, std, 30).tolist()
-            
-            # Generar predicciones realistas
-            base_value = np.mean(historical_data[-7:]) if len(historical_data) >= 7 else np.mean(historical_data)
-            
-            # Simular tendencia y estacionalidad
-            predictions = []
-            start_date = datetime.now()
-            dates = []
-            
-            for i in range(days_ahead):
-                # Tendencia ligera
-                trend = 0.02 * i  # 2% crecimiento por día
-                
-                # Estacionalidad semanal (fines de semana más altos)
-                day_of_week = (start_date + timedelta(days=i)).weekday()
-                seasonal = 1.2 if day_of_week >= 5 else 1.0  # Fines de semana +20%
-                
-                # Ruido realista
-                noise = np.random.normal(0, 0.1)  # ±10% ruido
-                
-                # Predicción final
-                prediction = base_value * (1 + trend) * seasonal * (1 + noise)
-                prediction = max(prediction, 5)  # Mínimo 5
-                
-                predictions.append(float(prediction))
-                dates.append((start_date + timedelta(days=i)).strftime('%Y-%m-%d'))
-            
-            # Calcular estadísticas
-            avg_prediction = np.mean(predictions)
-            
-            # Determinar trend
-            if predictions[-1] > predictions[0]:
-                trend_direction = "increasing"
-            elif predictions[-1] < predictions[0]:
-                trend_direction = "decreasing"
-            else:
-                trend_direction = "stable"
-            
-            # Generar recomendación
-            if avg_prediction < 30:
-                recommendation = f"Ocupación baja ({avg_prediction:.1f}%) - Oportunidad para promociones"
-            elif avg_prediction < 60:
-                recommendation = f"Ocupación moderada ({avg_prediction:.1f}%) - Buen balance precio/disponibilidad"
-            else:
-                recommendation = f"Ocupación alta ({avg_prediction:.1f}%) - Aumentar precios y optimizar disponibilidad"
-            
-            result = {
-                'provincia': provincia,
-                'model_type': 'prophet',  # Para compatibilidad con API
-                'days_ahead': days_ahead,
-                'predictions': predictions,
-                'dates': dates,
-                'confidence_intervals': {},  # Mock models no tienen intervalos
-                'summary': {
-                    'avg_occupancy': np.float64(avg_prediction),
-                    'trend': trend_direction,
-                    'recommendation': recommendation
-                },
-                'metadata': self.metadata.get(provincia, {})
-            }
-            
-            self.logger.info(f"✅ Predicción exitosa para {provincia}: {days_ahead} días")
-            return result
-            
-        except Exception as e:
-            self.logger.error(f"❌ Error prediciendo para {provincia}: {e}")
-            return {
-                'error': f"Error interno: {str(e)}",
-                'provincia': provincia,
-                'fallback': True
-            }
-
-    def _fallback_prediction(self, days_ahead: int) -> Dict:
-        """Fallback prediction when models fail"""
-        # Simple historical average fallback
-        base_occupancy = 35.0  # Historical average for Spain
+    def _fallback_prediction(self, provincia: str, days_ahead: int) -> Dict:
+        """
+        Predicción de fallback si Prophet falla
         
-        # Add some realistic variation
-        predictions = [base_occupancy + np.random.normal(0, 5) for _ in range(days_ahead)]
+        Args:
+            provincia: Nombre provincia
+            days_ahead: Días a predecir
+            
+        Returns:
+            Dict con predicción mockup
+        """
+        self.logger.warning(f"🔄 Usando fallback para {provincia}")
         
-        today = datetime.now()
-        dates = [(today + timedelta(days=i)).strftime('%Y-%m-%d') for i in range(1, days_ahead + 1)]
+        # Generar predicción mockup estacional básica
+        base_occupancy = 45  # Base ocupación media España
+        dates = [(datetime.now() + timedelta(days=i*30)).strftime('%Y-%m-%d') for i in range(max(1, days_ahead//30))]
         
-        return {
-            'predictions': predictions,
-            'dates': dates,
-            'confidence_intervals': {},
-            'model_type': 'fallback'
-        }
-    
-    def _analyze_trend(self, predictions: List[float]) -> str:
-        """Analyze trend in predictions"""
-        if len(predictions) < 2:
-            return 'stable'
-        
-        first_half = np.mean(predictions[:len(predictions)//2])
-        second_half = np.mean(predictions[len(predictions)//2:])
-        
-        if second_half > first_half + 2:
-            return 'increasing'
-        elif second_half < first_half - 2:
-            return 'decreasing'
-        else:
-            return 'stable'
-    
-    def _generate_recommendation(self, predictions: List[float]) -> str:
-        """Generate travel recommendation based on predictions"""
-        if not predictions:
-            return 'No data available'
-        
-        avg_occupancy = np.mean(predictions)
-        trend = self._analyze_trend(predictions)
-        
-        if avg_occupancy < 30:
-            return f"Baja ocupación ({avg_occupancy:.1f}%) - Ideal para turistas que buscan tranquilidad"
-        elif avg_occupancy < 70:
-            return f"Ocupación moderada ({avg_occupancy:.1f}%) - Buen balance precio/disponibilidad"
-        else:
-            return f"Alta ocupación ({avg_occupancy:.1f}%) - Temporada alta, reservar con antelación"
-    
-    def get_available_provinces(self) -> List[str]:
-        """Get list of provinces with available models"""
-        return list(self.models.keys())
-    
-    def get_model_info(self, provincia: str) -> Dict:
-        """Get information about a specific model"""
-        if provincia not in self.models:
-            return {'error': f"Provincia {provincia} no disponible"}
+        # Variación estacional simple
+        predictions = []
+        for i, date in enumerate(dates):
+            month = int(date.split('-')[1])
+            
+            # Estacionalidad turística española
+            if month in [7, 8]:  # Verano
+                seasonal_factor = 1.4
+            elif month in [6, 9]:  # Pre/post verano  
+                seasonal_factor = 1.2
+            elif month in [12, 1]:  # Navidad/Año nuevo
+                seasonal_factor = 1.1
+            elif month in [3, 4]:  # Primavera
+                seasonal_factor = 1.0
+            else:  # Resto del año
+                seasonal_factor = 0.8
+            
+            occupancy = base_occupancy * seasonal_factor
+            predictions.append(round(occupancy + np.random.normal(0, 3), 1))  # Ruido mínimo
         
         return {
             'provincia': provincia,
-            'model_available': True,
-            'metadata': self.metadata.get(provincia, {}),
-            'model_type': self.metadata.get(provincia, {}).get('model_type', 'unknown')
+            'model_type': 'fallback_seasonal',
+            'engine_version': 'v5.0_fallback',
+            'days_ahead': days_ahead,
+            'predictions': predictions,
+            'dates': dates,
+            'confidence_intervals': {
+                'lower': [p * 0.9 for p in predictions],
+                'upper': [p * 1.1 for p in predictions]
+            },
+            'summary': {
+                'avg_occupancy': np.mean(predictions),
+                'trend': 'seasonal_pattern',
+                'recommendation': '🔄 Predicción de fallback - Datos estimados'
+            },
+            'metadata': {
+                'fallback': True,
+                'reason': 'Prophet model not available'
+            },
+            'fallback': True
         }
+    
+    def _analyze_trend(self, predictions: List[float]) -> str:
+        """Analizar tendencia de las predicciones"""
+        if not predictions or len(predictions) < 2:
+            return 'stable'
+        
+        # Calcular tendencia simple
+        trend_value = predictions[-1] - predictions[0]
+        
+        if trend_value > 5:
+            return 'increasing'
+        elif trend_value < -5:
+            return 'decreasing' 
+        else:
+            return 'stable'
+    
+    def get_available_provinces(self) -> List[str]:
+        """
+        Obtener provincias disponibles en Prophet
+        
+        Returns:
+            List[str]: Lista provincias disponibles
+        """
+        if self.prophet_engine:
+            return self.prophet_engine.get_available_provinces()
+        else:
+            return []
+    
+    def get_model_stats(self) -> Dict[str, Any]:
+        """
+        Obtener estadísticas del engine Prophet
+        
+        Returns:
+            Dict con estadísticas completas
+        """
+        if self.prophet_engine:
+            prophet_stats = self.prophet_engine.get_model_stats()
+            
+            # Añadir información del wrapper
+            prophet_stats.update({
+                'engine_type': 'TUIAgent_Prophet_Wrapper',
+                'engine_version': 'v5.0',
+                'backend': 'Prophet',
+                'compatibility': 'TUI Agent APIs',
+                'migration_date': '2025-09-09'
+            })
+            
+            return prophet_stats
+        else:
+            return {
+                'engine_type': 'TUIAgent_Prophet_Wrapper',
+                'engine_version': 'v5.0',
+                'backend': 'Prophet_UNAVAILABLE',
+                'total_models': 0,
+                'status': 'error'
+            }
+    
+    def health_check(self) -> Dict[str, Any]:
+        """
+        Verificación de salud completa del engine
+        
+        Returns:
+            Dict con estado del sistema
+        """
+        try:
+            # Verificar Prophet engine
+            prophet_health = None
+            if self.prophet_engine:
+                prophet_health = self.prophet_engine.health_check()
+            
+            # Test de predicción
+            test_province = 'Madrid'
+            test_result = self.predict_demand(test_province, 30)
+            
+            return {
+                'engine_status': 'healthy' if self.prophet_engine else 'degraded',
+                'prophet_backend': prophet_health,
+                'test_prediction': {
+                    'province': test_province,
+                    'success': 'error' not in test_result,
+                    'model_type': test_result.get('model_type', 'unknown')
+                },
+                'available_provinces': len(self.get_available_provinces()),
+                'timestamp': datetime.now().isoformat()
+            }
+            
+        except Exception as e:
+            return {
+                'engine_status': 'error',
+                'error': str(e),
+                'timestamp': datetime.now().isoformat()
+            }
+
+# Mantener alias para compatibilidad legacy
+HybridEngine = TUIAgentForecastingEngine

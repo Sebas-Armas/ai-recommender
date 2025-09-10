@@ -1,0 +1,8 @@
+{
+  "provincia": "Cataluña",
+  "type": "prophet",
+  "mae": 3.8091782992764833,
+  "rmse": 6.141087099559144,
+  "mape": 9.630675109996384,
+  "n_observations": 316
+}

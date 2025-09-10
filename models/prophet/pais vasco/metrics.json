@@ -1,0 +1,8 @@
+{
+  "provincia": "Pais Vasco",
+  "type": "prophet",
+  "mae": 1.5457546559909012,
+  "rmse": 1.9737887673111059,
+  "mape": 2.09072148083698,
+  "n_observations": 318
+}

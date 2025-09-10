@@ -1,0 +1,8 @@
+{
+  "provincia": "Rioja La",
+  "type": "prophet",
+  "mae": 1.2866661627385192,
+  "rmse": 1.5678692311564528,
+  "mape": 2.3924443181715707,
+  "n_observations": 312
+}

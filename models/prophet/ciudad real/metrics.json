@@ -1,0 +1,8 @@
+{
+  "provincia": "Ciudad Real",
+  "type": "prophet",
+  "mae": 1.1984456531863785,
+  "rmse": 1.4907050691263373,
+  "mape": 2.378592240099998,
+  "n_observations": 318
+}

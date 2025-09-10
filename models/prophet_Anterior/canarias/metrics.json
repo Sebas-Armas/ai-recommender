@@ -1,0 +1,8 @@
+{
+  "provincia": "Canarias",
+  "type": "prophet",
+  "mae": 2.638351305837313,
+  "rmse": 3.446783007446302,
+  "mape": 3.848721729904667,
+  "n_observations": 302
+}
