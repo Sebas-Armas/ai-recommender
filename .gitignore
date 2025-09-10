@@ -1,12 +1,4 @@
-# TUI Travel Agent - Git Ignore Rules
-
-# ===== ENVIRONMENT & CONFIG =====
-.env
-.env.local
-.env.production
-*.env
-config/local_settings.py
-config/secrets.py
+# ===== TUI AGENT V5.0 - GITIGNORE =====
 
 # ===== PYTHON =====
 __pycache__/
@@ -26,44 +18,28 @@ parts/
 sdist/
 var/
 wheels/
+share/python-wheels/
 *.egg-info/
 .installed.cfg
 *.egg
 MANIFEST
 
 # ===== VIRTUAL ENVIRONMENTS =====
-venv/
+tui_hybrid/
+.env
+.venv
 env/
+venv/
 ENV/
 env.bak/
 venv.bak/
-E_TFM/
-.venv/
-tui_hybrid/
 
-# ===== MODELS & DATA =====
-# Large model files (will be downloaded automatically)
-data/models/*.pkl
-data/models/cache/
-data/models/*.bin
-data/models/*.safetensors
-data/models/pytorch_model.bin
+# ===== JUPYTER NOTEBOOKS =====
+.ipynb_checkpoints
 
-# Processed data files (can be regenerated)
-data/processed/
-data/temp/
-
-# Large raw data files (keep structure, ignore content)
-data/raw/*.csv
-data/raw/*.json
-data/raw/*.parquet
-
-# ===== LOGS & MONITORING =====
-logs/
-*.log
-*.out
-*.err
-log_*.txt
+# ===== PRESENTATION & TEMPORARY WORK =====
+# Temp folder for presentation materials and temporary development work
+Temp/
 
 # ===== IDE & EDITORS =====
 .vscode/
@@ -71,95 +47,35 @@ log_*.txt
 *.swp
 *.swo
 *~
+
+# ===== SYSTEM FILES =====
 .DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
 Thumbs.db
 
-# ===== CLAUDE CODE =====
-.claude/
-*.claude
+# ===== LOGS =====
+*.log
+logs/
 
-# ===== JUPYTER NOTEBOOKS =====
-.ipynb_checkpoints/
-# Keep main demo notebook
-!TUI_Agent_Scenarios_Complete_Demo.ipynb
+# ===== DATA & MODELS =====
+# Keep models directory structure but ignore large model files if needed
+# Uncomment if models are too large for git:
+# models/**/*.pkl
+# models/**/*.joblib
 
-# ===== TESTING =====
-.pytest_cache/
-.coverage
-htmlcov/
-.tox/
-.nox/
-coverage.xml
-*.cover
-.hypothesis/
-test/
-
-# ===== OS SPECIFIC =====
-# Windows
-*.exe
-*.msi
-*.bat
-desktop.ini
-
-# macOS
-.DS_Store
-.AppleDouble
-.LSOverride
-
-# Linux
-*~
-
-# ===== TEMPORARY FILES =====
-*.tmp
-*.temp
-temp/
-tmp/
-*.bak
-*.backup
-
-# ===== PRESENTATION & TEMPORARY WORK =====
-# Temp folder for presentation materials and temporary development work
-Temp/
-
-# ===== DOCUMENTATION BUILD =====
-docs/_build/
-site/
-
-# ===== DATABASE =====
-*.db
-*.sqlite
-*.sqlite3
-
-# ===== CERTIFICATES & KEYS =====
-*.pem
+# ===== API KEYS & SECRETS =====
+.env.local
+.env.production
 *.key
-*.crt
-*.p12
-*.pfx
+secrets/
 
-# ===== DEPLOYMENT =====
-docker-compose.override.yml
-.docker/
-kubernetes/secrets/
+# ===== CACHE =====
+.cache/
+*.cache
 
-# ===== BACKUP FILES =====
-v1.0/
-v2.0/
-backup/
-old/
-
-# ===== MONITORING & PROFILING =====
-*.prof
-.profile
-
-# ===== ML EXPERIMENT TRACKING =====
-mlruns/
-.mlflow/
-wandb/
-tensorboard_logs/
-
-# ===== KEEP THESE STRUCTURE FILES =====
-!data/raw/.gitkeep
-!data/processed/.gitkeep
-!data/models/.gitkeep
-!logs/.gitkeep
+# ===== DOCUMENTATION BUILDS =====
+site/

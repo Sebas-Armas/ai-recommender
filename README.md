@@ -11,9 +11,10 @@
 **TUI Agent V5.0** es un sistema avanzado de recomendación turística que utiliza Inteligencia Artificial para proporcionar recomendaciones personalizadas basadas en múltiples criterios:
 
 - 🗄️ **Datos reales:** 20,097+ lugares turísticos oficiales del INE
-- 🧠 **Machine Learning:** Modelos ARIMA + DeBERTa-v3-ABSA
+- 🧠 **Machine Learning:** Modelos Prophet (MAPE 7%) + ARIMA + DeBERTa-v3-ABSA
 - 🌐 **Datos externos:** Clima, eventos culturales, ocupación hotelera
 - 🎯 **5 escenarios:** Cobertura completa de casos de uso turístico
+- 🛡️ **Arquitectura híbrida:** Never-fail con fallbacks inteligentes
 
 ---
 
@@ -126,9 +127,13 @@ cp .env.example .env
 
 ## 🎮 USO
 
-### **Demo Completo - Jupyter Notebook:**
+### **Demo Completo - Jupyter Notebooks:**
 ```bash
-jupyter notebook TUI_Agent_Scenarios_Complete_Demo.ipynb
+# Demo con Prophet Engine REAL (Recomendado)
+jupyter notebook TUI_Agent_Demo_REAL_Prophet_TFM.ipynb
+
+# Demo con Fallback (Para testing sin Prophet)
+jupyter notebook TUI_Agent_Demo_FALLBACK_Prophet_TFM.ipynb
 ```
 
 ### **APIs:**
@@ -197,7 +202,8 @@ TUI_Agent/
 ├── models/                                # Modelos ML (.pkl files)
 ├── docs/                                  # Documentación
 ├── scripts/                               # Scripts de ejecución
-├── TUI_Agent_Scenarios_Complete_Demo.ipynb # Demo principal
+├── TUI_Agent_Demo_REAL_Prophet_TFM.ipynb   # Demo principal Prophet
+├── TUI_Agent_Demo_FALLBACK_Prophet_TFM.ipynb # Demo fallback
 ├── CLAUDE.md                              # Documentación técnica
 ├── requirements.txt                       # Dependencias
 └── README.md                              # Este archivo
@@ -210,7 +216,8 @@ TUI_Agent/
 ### **Tests Disponibles:**
 - **Verificación componentes:** `analyze_system.py`
 - **Demo mejoras:** `demo_mejoras_implementadas.py`
-- **Jupyter demo completo:** `TUI_Agent_Scenarios_Complete_Demo.ipynb`
+- **Jupyter demo Prophet:** `TUI_Agent_Demo_REAL_Prophet_TFM.ipynb`
+- **Jupyter demo fallback:** `TUI_Agent_Demo_FALLBACK_Prophet_TFM.ipynb`
 
 ### **Ejecutar Tests:**
 ```bash
@@ -220,8 +227,11 @@ python analyze_system.py
 # Demo de mejoras implementadas
 python demo_mejoras_implementadas.py
 
-# Demo interactivo completo
-jupyter notebook TUI_Agent_Scenarios_Complete_Demo.ipynb
+# Demo interactivo Prophet (RECOMENDADO)
+jupyter notebook TUI_Agent_Demo_REAL_Prophet_TFM.ipynb
+
+# Demo interactivo fallback
+jupyter notebook TUI_Agent_Demo_FALLBACK_Prophet_TFM.ipynb
 ```
 
 ---
@@ -229,7 +239,8 @@ jupyter notebook TUI_Agent_Scenarios_Complete_Demo.ipynb
 ## 📊 CARACTERÍSTICAS TÉCNICAS
 
 ### **Machine Learning:**
-- **Modelos ARIMA:** 63 provincias con predicciones de ocupación
+- **Modelos Prophet:** 63 provincias con predicciones avanzadas (MAPE 7%)
+- **Modelos ARIMA:** Sistema híbrido como fallback
 - **ABSA Analyzer:** DeBERTa-v3 con GPU/CPU support
 - **Enhanced Search:** Algoritmo avanzado con scoring 0.0-1.0
 
@@ -308,10 +319,12 @@ Este proyecto está licenciado bajo la Licencia MIT - ver el archivo [LICENSE](L
 
 **📊 Métricas:**
 - 20,097+ lugares turísticos
-- 63 modelos ARIMA entrenados
+- 63 modelos Prophet entrenados (MAPE 7%)
+- 63 modelos ARIMA como fallback
 - 50+ provincias españolas
 - 5 colecciones MongoDB activas
 - 100% cobertura escenarios oficiales
+- Sistema híbrido con never-fail architecture
 
 ---
 
