@@ -73,6 +73,9 @@ logs/
 *.key
 secrets/
 
+# ===== CLAUDE CODE =====
+.claude/
+
 # ===== CACHE =====
 .cache/
 *.cache
