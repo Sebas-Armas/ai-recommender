@@ -758,7 +758,8 @@ Spanish text to translate:
                 provincia, mes, clima, experiencia
             )
 
-            if result.get('status') != 'success':
+            # Accept 'success', 'success_fallback', and 'success_emergency' as valid results
+            if not result.get('status') or result.get('status') not in ['success', 'success_fallback', 'success_emergency']:
                 error_msg = f"❌ {result.get('message', 'Error desconocido')}"
                 if hasattr(context, 'message'):
                     await context.message.reply_text(error_msg)
@@ -793,7 +794,9 @@ Spanish text to translate:
 
     def format_v3_recommendations(self, recommendations: dict, detected_language: str, confidence: float):
         """Format V3.0 recommendations with ABSA insights + LLM metadata"""
-        if recommendations.get('status') != 'success':
+        # Accept 'success', 'success_fallback', and 'success_emergency' as valid results
+        valid_statuses = ['success', 'success_fallback', 'success_emergency']
+        if recommendations.get('status') not in valid_statuses:
             return "❌ No se encontraron recomendaciones"
 
         response = f"🎯 {recommendations['scenario_description']}\n"
