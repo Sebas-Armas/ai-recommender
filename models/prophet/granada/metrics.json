@@ -1,8 +1,8 @@
 {
   "provincia": "Granada",
   "type": "prophet",
-  "mae": 1.5385010443839764,
-  "rmse": 1.933382230998545,
-  "mape": 2.3561189130933258,
-  "n_observations": 308
+  "mae": 2.1741432654477,
+  "rmse": 2.812627517907243,
+  "mape": 4.608504040318085,
+  "n_observations": 25
 }

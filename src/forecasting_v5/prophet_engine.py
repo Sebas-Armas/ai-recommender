@@ -206,15 +206,26 @@ class ProphetForecastingEngine:
             # Extraer predicciones futuras
             future_predictions = forecast.tail(months_ahead)
             
-            # Preparar respuesta
+            # Preparar respuesta CON VALIDACIÓN INTEGRADA
             predictions = []
             for _, row in future_predictions.iterrows():
+                # Extraer valores raw de Prophet
+                ocupacion_raw = float(row['yhat'])
+                limite_inf_raw = float(row['yhat_lower'])
+                limite_sup_raw = float(row['yhat_upper'])
+
+                # APLICAR VALIDACIÓN ROBUSTA
+                ocupacion, limite_inf, limite_sup = self._validate_prediction(
+                    ocupacion_raw, limite_inf_raw, limite_sup_raw, provincia_key
+                )
+
                 prediction = {
                     'fecha': row['ds'].strftime('%Y-%m-%d'),
-                    'ocupacion_predicha': round(float(row['yhat']), 2),
-                    'limite_inferior': round(float(row['yhat_lower']), 2),
-                    'limite_superior': round(float(row['yhat_upper']), 2),
-                    'confianza_interval': round(float(row['yhat_upper'] - row['yhat_lower']), 2)
+                    'ocupacion_predicha': round(ocupacion, 2),
+                    'limite_inferior': round(limite_inf, 2),
+                    'limite_superior': round(limite_sup, 2),
+                    'confianza_interval': round(limite_sup - limite_inf, 2),
+                    'validation_applied': ocupacion != ocupacion_raw  # Flag si se corrigió
                 }
                 predictions.append(prediction)
             
@@ -397,3 +408,89 @@ class ProphetForecastingEngine:
                 'error': str(e),
                 'timestamp': datetime.now().isoformat()
             }
+
+    def _validate_prediction(self, ocupacion, limite_inf, limite_sup, provincia):
+        """
+        Validación robusta post-Prophet para prevenir valores imposibles
+
+        Args:
+            ocupacion: Valor predicho ocupación
+            limite_inf: Límite inferior intervalo confianza
+            limite_sup: Límite superior intervalo confianza
+            provincia: Nombre provincia para fallbacks específicos
+
+        Returns:
+            tuple: (ocupacion_validada, limite_inf_validado, limite_sup_validado)
+        """
+        # 1. CAPS FÍSICOS ABSOLUTOS (0-100%)
+        ocupacion = max(0, min(100, ocupacion))
+        limite_inf = max(0, min(100, limite_inf))
+        limite_sup = max(0, min(100, limite_sup))
+
+        # 2. DETECCIÓN INCERTIDUMBRE EXTREMA
+        incertidumbre = abs(limite_sup - limite_inf)
+
+        if incertidumbre > 50:  # >50% incertidumbre = no confiable
+            # Usar fallback conservador basado en provincia
+            fallback = self._get_safe_median(provincia)
+            return fallback, fallback * 0.85, fallback * 1.15
+
+        # 3. DETECCIÓN VALORES EXTREMOS
+        if ocupacion < 5 or ocupacion > 95:
+            # Suavizar hacia mediana histórica
+            fallback = self._get_safe_median(provincia)
+            ocupacion_suavizada = (ocupacion * 0.3) + (fallback * 0.7)
+            return ocupacion_suavizada, ocupacion_suavizada * 0.9, ocupacion_suavizada * 1.1
+
+        return ocupacion, limite_inf, limite_sup
+
+    def _get_safe_median(self, provincia):
+        """
+        Obtener mediana segura por provincia para fallbacks
+
+        Args:
+            provincia: Nombre de la provincia
+
+        Returns:
+            float: Mediana segura para la provincia
+        """
+        # Medianas específicas por tipo de provincia
+        safe_medians = {
+            # Ciudades autónomas (problemáticas)
+            'Melilla': 45,
+            'Ceuta': 50,
+
+            # Grandes ciudades
+            'Madrid': 65,
+            'Barcelona': 60,
+            'Valencia': 55,
+            'Sevilla': 58,
+
+            # Turísticas costeras
+            'Alicante': 65,
+            'Málaga': 70,
+            'Cádiz': 52,
+            'Baleares': 75,
+            'Canarias': 72,
+            'Las Palmas': 68,
+            'Santa Cruz Tenerife': 65,
+
+            # Montaña/Interior
+            'León': 35,
+            'Soria': 30,
+            'Teruel': 25,
+            'Cuenca': 28,
+
+            # Galicia
+            'A Coruña': 45,
+            'Pontevedra': 48,
+            'Ourense': 32,
+            'Lugo': 35,
+
+            # País Vasco
+            'Vizcaya': 55,
+            'Guipuzcoa': 52,
+            'Alava': 38,
+        }
+
+        return safe_medians.get(provincia, 50)  # Default 50% si no está mapeada

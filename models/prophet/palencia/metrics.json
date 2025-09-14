@@ -1,8 +1,8 @@
 {
   "provincia": "Palencia",
   "type": "prophet",
-  "mae": 1.3034004676306215,
-  "rmse": 1.5876605484731159,
-  "mape": 2.763462899370149,
-  "n_observations": 313
+  "mae": 2.453945626397427,
+  "rmse": 3.3747012723009004,
+  "mape": 8.173930187337596,
+  "n_observations": 27
 }

@@ -18,43 +18,44 @@ class EnhancedPlaceSearcher:
         self.logger = logging.getLogger(__name__)
         
         # Enhanced category mappings with weights
+        # CRITICAL: Use ENGLISH keys to match LLM Parser output
         self.category_mappings = {
-            'gastronomia': {
+            'gastronomic': {
                 'primary_keywords': ['restaurant', 'bar', 'cafeteria', 'taberna', 'gastronom', 'food'],
                 'secondary_keywords': ['meal', 'drink', 'cuisine', 'chef', 'kitchen', 'dining'],
                 'place_types': ['restaurant', 'bar', 'cafe', 'food', 'meal_takeaway'],
                 'categories': ['gastronomy', 'food', 'restaurant', 'culinary'],
                 'weight': 1.0
             },
-            'cultura': {
+            'cultural': {
                 'primary_keywords': ['museum', 'monument', 'church', 'cathedral', 'cultura', 'historic', 'art'],
                 'secondary_keywords': ['heritage', 'archaeological', 'gallery', 'exhibition', 'cultural'],
                 'place_types': ['museum', 'church', 'tourist_attraction', 'art_gallery', 'historical'],
                 'categories': ['cultural', 'heritage', 'art', 'historic'],
                 'weight': 1.0
             },
-            'naturaleza': {
+            'nature_adventure': {
                 'primary_keywords': ['park', 'natural', 'senderismo', 'montaña', 'bosque', 'natura', 'garden'],
                 'secondary_keywords': ['hiking', 'trail', 'forest', 'mountain', 'nature', 'outdoor'],
                 'place_types': ['park', 'natural_feature', 'campground', 'hiking_area'],
                 'categories': ['nature', 'outdoor', 'park', 'natural'],
                 'weight': 1.0
             },
-            'vida_nocturna': {
+            'nightlife': {
                 'primary_keywords': ['night', 'club', 'disco', 'pub', 'noctur', 'nightlife'],
                 'secondary_keywords': ['cocktail', 'dancing', 'party', 'entertainment', 'live_music'],
                 'place_types': ['night_club', 'bar', 'entertainment'],
                 'categories': ['nightlife', 'entertainment', 'music'],
                 'weight': 1.0
             },
-            'playa': {
+            'aquatic': {
                 'primary_keywords': ['playa', 'beach', 'costa', 'mar', 'litoral', 'ocean'],
                 'secondary_keywords': ['seaside', 'coastal', 'waterfront', 'maritime', 'surf'],
                 'place_types': ['beach', 'resort', 'marina'],
                 'categories': ['beach', 'coastal', 'maritime'],
                 'weight': 1.0
             },
-            'compras': {
+            'shopping': {
                 'primary_keywords': ['shop', 'store', 'market', 'mall', 'shopping', 'tienda'],
                 'secondary_keywords': ['retail', 'boutique', 'center', 'plaza', 'comercial'],
                 'place_types': ['shopping_mall', 'store', 'clothing_store', 'department_store'],
@@ -93,28 +94,28 @@ class EnhancedPlaceSearcher:
                 score += 1.5
                 break
         
-        # 3. Place types match (weight: 2.0)
-        max_score += 2.0
+        # 3. Place types match (weight: 1.0)
+        max_score += 1.0
         for place_type in place_types:
             for expected_type in mapping['place_types']:
                 if expected_type.lower() in place_type or place_type in expected_type.lower():
-                    score += 2.0
+                    score += 1.0
                     break
             if score >= max_score - 0.5:  # Break if we found a match
                 break
         
-        # 4. Primary type match (weight: 2.5)
-        max_score += 2.5
+        # 4. Primary type match (weight: 4.0)
+        max_score += 4.0
         for expected_type in mapping['place_types']:
             if expected_type.lower() in place_primary_type or place_primary_type in expected_type.lower():
-                score += 2.5
+                score += 4.0
                 break
         
-        # 5. Category key match (weight: 2.0)
-        max_score += 2.0
+        # 5. Category key match (weight: 4.0)
+        max_score += 4.0
         for expected_cat in mapping['categories']:
             if expected_cat.lower() in place_category or place_category in expected_cat.lower():
-                score += 2.0
+                score += 4.0
                 break
         
         # 6. place_type field match (weight: 1.5)
@@ -130,61 +131,67 @@ class EnhancedPlaceSearcher:
         return min(1.0, normalized_score)
     
     def search_places_by_category(
-        self, 
-        province: str, 
-        category: str, 
-        min_score: float = 0.1,  # FIXED: Lower threshold to catch more matches
+        self,
+        province: str,
+        category: str,
+        min_score: float = 0.1,
         min_rating: float = 0.0,
         limit: int = 50
     ) -> List[Dict]:
         """
-        Enhanced search for places by category with scoring
-        
-        Args:
-            province: Province name to search in
-            category: Category to search for (gastronomia, cultura, naturaleza, etc.)
-            min_score: Minimum match score (0.0-1.0)
-            min_rating: Minimum rating filter
-            limit: Maximum number of results
-        
-        Returns:
-            List of places with match scores, sorted by relevance
+        Enhanced search for places by category with scoring, now with DB-side filtering.
         """
+        if category not in self.category_mappings:
+            self.logger.warning(f"Category '{category}' not found in mappings. Available: {list(self.category_mappings.keys())}")
+            return []
+
+        mapping = self.category_mappings[category]
+
+        # Build a query to filter in the database
+        # This will pre-filter documents to a much more relevant set
+        db_query = {
+            'province_name': {'$regex': f'^{province}$', '$options': 'i'},
+            '$or': [
+                {'primaryType': {'$in': mapping['place_types']}},
+                {'category_key': {'$in': mapping['categories']}},
+                {'all_types': {'$in': mapping['place_types']}},
+                {'name': {'$regex': '|'.join(mapping['primary_keywords']), '$options': 'i'}}
+            ]
+        }
+
         try:
-            # Get all places in province
-            all_places = self.db_manager.get_places_by_province(province, limit=200)
+            # Access the 'places' collection directly through the db_manager
+            places_collection = self.db_manager.db['places']
             
-            if not all_places:
-                self.logger.warning(f"No places found for province: {province}")
+            # Fetch a larger, but pre-filtered, set of candidates
+            candidate_places = list(places_collection.find(db_query).limit(500))
+
+            if not candidate_places:
+                self.logger.warning(f"No candidate places found for province: {province} and category: {category} with DB query.")
                 return []
-            
-            # Calculate match scores for each place
+
+            # Now, score the smaller, more relevant set of candidates in Python
             scored_places = []
-            for place in all_places:
+            for place in candidate_places:
                 match_score = self.calculate_category_match_score(place, category)
-                
+
                 if match_score >= min_score:
-                    # Calculate rating
                     place_rating = place.get('rating', 0.0)
                     if isinstance(place_rating, (int, float)) and place_rating >= min_rating:
-                        
-                        # Enhanced place data
                         enhanced_place = {
                             **place,
                             'match_score': match_score,
-                            'category_match_score': match_score,  # FIXED: Add both for compatibility
+                            'category_match_score': match_score,
                             'search_category': category,
                             'enhanced_search': True
                         }
-                        
                         scored_places.append(enhanced_place)
-            
+
             # Sort by match score (descending) then by rating (descending)
             scored_places.sort(key=lambda x: (x['match_score'], x.get('rating', 0.0)), reverse=True)
-            
-            # Limit results
+
             return scored_places[:limit]
-            
+
         except Exception as e:
             self.logger.error(f"Error in enhanced search: {e}")
             return []

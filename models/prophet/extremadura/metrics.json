@@ -1,8 +1,8 @@
 {
   "provincia": "Extremadura",
   "type": "prophet",
-  "mae": 1.0747273231587624,
-  "rmse": 1.2872920928280278,
-  "mape": 2.135424611075874,
-  "n_observations": 317
+  "mae": 1.6487569153360089,
+  "rmse": 2.1629477857996373,
+  "mape": 5.270746020182983,
+  "n_observations": 26
 }

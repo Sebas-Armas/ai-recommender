@@ -1,8 +1,8 @@
 {
   "provincia": "Guadalajara",
   "type": "prophet",
-  "mae": 1.1306247739268827,
-  "rmse": 1.399449259081347,
-  "mape": 2.1889919435770664,
-  "n_observations": 318
+  "mae": 2.9133489250597018,
+  "rmse": 3.63233622266492,
+  "mape": 11.269035628119706,
+  "n_observations": 27
 }

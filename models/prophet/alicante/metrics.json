@@ -1,8 +1,8 @@
 {
   "provincia": "Alicante",
   "type": "prophet",
-  "mae": 3.4114149379300613,
-  "rmse": 4.085037302987934,
-  "mape": 4.171577672129423,
-  "n_observations": 311
+  "mae": 2.943386108748881,
+  "rmse": 3.737191660758523,
+  "mape": 4.728247095042923,
+  "n_observations": 23
 }

@@ -1,7 +1,8 @@
 {
-  "mape": 27.641670776928557,
-  "mae": 22.113336621542846,
-  "rmse": 33.170004932314264,
-  "retrained_date": "2025-09-09T12:14:46.280504",
-  "method": "QuickProphetRetrainer_v1.0"
+  "provincia": "Galicia",
+  "type": "prophet",
+  "mae": 2.316121372697909,
+  "rmse": 2.9638345248466256,
+  "mape": 7.00719811336196,
+  "n_observations": 26
 }

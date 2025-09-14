@@ -1,7 +1,8 @@
 {
-  "mape": 18.413563916149013,
-  "mae": 14.730851132919211,
-  "rmse": 22.096276699378816,
-  "retrained_date": "2025-09-09T12:34:08.736404",
-  "method": "QuickPerfectFixer_v1.0"
+  "provincia": "Lugo",
+  "type": "prophet",
+  "mae": 1.705975349477787,
+  "rmse": 2.1812915374978368,
+  "mape": 6.329238498847426,
+  "n_observations": 26
 }

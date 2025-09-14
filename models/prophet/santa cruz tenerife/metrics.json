@@ -1,8 +1,8 @@
 {
   "provincia": "Santa Cruz Tenerife",
   "type": "prophet",
-  "mae": 4.9329095442130395,
-  "rmse": 5.532133180891435,
-  "mape": 5.573978592558525,
-  "n_observations": 302
+  "mae": 2.2858504769337635,
+  "rmse": 3.1291542921273905,
+  "mape": 3.293009582485848,
+  "n_observations": 25
 }

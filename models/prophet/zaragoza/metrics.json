@@ -1,8 +1,8 @@
 {
   "provincia": "Zaragoza",
   "type": "prophet",
-  "mae": 1.932911503455393,
-  "rmse": 2.3839934990792426,
-  "mape": 2.899978587348494,
-  "n_observations": 318
+  "mae": 4.800868532158871,
+  "rmse": 5.967287993433709,
+  "mape": 13.249224310406882,
+  "n_observations": 27
 }

@@ -14,33 +14,53 @@ from telegram.ext import Application, CommandHandler, MessageHandler, filters, C
 sys.path.append(os.path.join(os.path.dirname(__file__), '..', '..'))
 
 from src.bot.v5_orchestrator import TUIAgentV5Orchestrator, create_v5_orchestrator
+from src.bot.llm_nlp_parser import LLMNLPParser
 from dotenv import load_dotenv
 
 # Load environment variables
 load_dotenv()
 
-# Configure logging
+# Configure logging - V2 CLEAN (eliminar spam HTTP/Telegram)
 logging.basicConfig(
     level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    format='%(asctime)s [%(levelname)s] %(name)s: %(message)s',
     handlers=[
         logging.StreamHandler(),
         logging.FileHandler('tui_agent_v5_bot.log')
     ]
 )
+
+# 🚨 CRÍTICO: Silenciar log spam HTTP/Telegram para developer UX
+logging.getLogger("httpx").setLevel(logging.WARNING)           # Solo HTTP errors
+logging.getLogger("telegram").setLevel(logging.ERROR)          # Solo Telegram errors
+logging.getLogger("telegram.ext").setLevel(logging.ERROR)      # Solo Telegram ext errors
+logging.getLogger("telegram.ext.Updater").setLevel(logging.ERROR)  # Silenciar polling spam
+logging.getLogger("urllib3").setLevel(logging.WARNING)         # Solo HTTP connection errors
+
+# Mantener logs útiles para debugging
+logging.getLogger("src.bot.llm_nlp_parser").setLevel(logging.INFO)      # LLM metrics importantes
+logging.getLogger("AntiSaturationEngineV3").setLevel(logging.INFO)       # V3.0 performance crítico
+logging.getLogger("src.bot.v5_main").setLevel(logging.INFO)             # Bot eventos importantes
+
 logger = logging.getLogger(__name__)
+logger.info("🔧 Logging configurado - Sin spam HTTP/Telegram")
 
 # Global orchestrator instance
 orchestrator: TUIAgentV5Orchestrator = None
 
 class TUIAgentV5Bot:
-    """TUI Agent V5 Telegram Bot with full V5 integration"""
-    
-    def __init__(self, token: str):
+    """TUI Agent V5 Telegram Bot with full V5 integration + LLM NLP Parser"""
+
+    def __init__(self, token: str, groq_api_key: str):
         self.token = token
+        self.groq_api_key = groq_api_key
         self.app = Application.builder().token(token).build()
+
+        # Initialize LLM NLP Parser
+        self.llm_parser = LLMNLPParser(groq_api_key)
+
         self.setup_handlers()
-        logger.info("🤖 TUI Agent V5 Bot initialized")
+        logger.info("🤖 TUI Agent V5 Bot initialized with LLM NLP Parser")
     
     def setup_handlers(self):
         """Setup bot command and message handlers"""
@@ -49,6 +69,13 @@ class TUIAgentV5Bot:
         self.app.add_handler(CommandHandler("help", self.help_command))
         self.app.add_handler(CommandHandler("status", self.status_command))
         self.app.add_handler(CommandHandler("test", self.test_command))
+
+        # V3.0 specific commands
+        self.app.add_handler(CommandHandler("scenarios", self.scenarios_command))
+        self.app.add_handler(CommandHandler("cultural", self.cultural_command))
+        self.app.add_handler(CommandHandler("gastronomico", self.gastronomico_command))
+        self.app.add_handler(CommandHandler("naturaleza", self.naturaleza_command))
+        self.app.add_handler(CommandHandler("templado", self.templado_command))
         
         # Callback query handler for buttons
         self.app.add_handler(CallbackQueryHandler(self.button_callback))
@@ -59,70 +86,81 @@ class TUIAgentV5Bot:
         logger.info("✅ Bot handlers configured")
     
     async def start_command(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
-        """Handle /start command"""
+        """Handle /start command with old bot UX structure"""
         user = update.effective_user
         logger.info(f"👤 User {user.id} ({user.username}) started bot")
-        
+
         welcome_message = f"""
-🌟 **¡Bienvenido a TUI Agent V5!** 🌟
+🌟 **Welcome to TUI Agent V5!**
 
-¡Hola {user.first_name}! Soy tu asistente de viajes inteligente con capacidades avanzadas:
+🤖 Your intelligent Spain travel assistant supporting 50+ languages
 
-🤖 **Análisis ABSA:** Análisis de sentimiento por aspectos
-📊 **Forecasting:** Predicciones turísticas con datos INE reales
-🌤️ **Datos Meteorológicos:** Información del tiempo actualizada
-🎭 **Eventos Culturales:** Eventos turísticos por provincia
-🌍 **50+ Idiomas:** Detección y respuesta multiidioma
+🔍 **Capabilities:**
+• ABSA Analysis: Sentiment analysis by aspects
+• Anti-Saturation Engine: AI-powered tourism predictions with INE data
+• Weather Data: Updated meteorological information
+• Cultural Events: Tourist events by province
+• Multilingual: Auto-detection and response in your language
 
-**¿Qué puedo hacer por ti?**
-• Recomendaciones de viaje personalizadas
-• Análisis de destinos turísticos
-• Previsiones de demanda turística
-• Información de eventos y clima
+💬 **Write in any language - automatic detection supported**
+🌍 English • Español • Français • Deutsch • Italiano • 45+ more
 
-Escríbeme cualquier consulta sobre turismo en España. ¡Estoy aquí para ayudarte! 🚀
+🚀 Send your tourism query about Spain
         """
         
-        # Create inline keyboard
+        # Create inline keyboard - Old bot style
         keyboard = [
-            [InlineKeyboardButton("🔍 Buscar destino", callback_data="search_destination")],
-            [InlineKeyboardButton("📊 Ver estado V5", callback_data="system_status")],
-            [InlineKeyboardButton("🌍 Cambiar idioma", callback_data="change_language")],
-            [InlineKeyboardButton("ℹ️ Ayuda", callback_data="help")]
+            [InlineKeyboardButton("🔍 Quick Examples", callback_data="examples")],
+            [InlineKeyboardButton("🌍 Languages Info", callback_data="languages")],
+            [InlineKeyboardButton("ℹ️ Help & Guide", callback_data="help")]
         ]
         reply_markup = InlineKeyboardMarkup(keyboard)
-        
-        await update.message.reply_text(welcome_message, reply_markup=reply_markup, parse_mode='Markdown')
+
+        await update.message.reply_text(welcome_message, reply_markup=reply_markup, parse_mode='HTML')
     
     async def help_command(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
-        """Handle /help command"""
+        """Handle /help command - old bot style"""
         help_message = """
-🆘 **TUI Agent V5 - Guía de Uso**
+ℹ️ **TUI Agent V5 - User Guide**
 
-**Comandos disponibles:**
-• `/start` - Iniciar el bot y ver bienvenida
-• `/help` - Mostrar esta ayuda
-• `/status` - Ver estado del sistema V5
-• `/test` - Probar componentes V5
+**Available Commands:**
+• `/start` - Show welcome message
+• `/help` - Display this guide
+• `/status` - View system status
+• `/test` - Test V5 components
+• `/scenarios` - View 12 scenarios V3.0 available
+• `/cultural` - Cultural destinations less crowded
+• `/gastronomico` - Madrid gastronomic
+• `/naturaleza` - Nature destinations
+• `/templado` - Temperate climate destinations
 
-**Consultas en lenguaje natural:**
-• "Busco cultura en Madrid"
-• "¿Qué tiempo hace en Barcelona?"
-• "Eventos en Canarias este mes"
-• "Recomendaciones para Valencia"
+**Natural Language Queries (V3.0 Scenarios):**
+• "Cultural destinations less crowded" (Scenario I)
+• "Madrid gastronomic" (Scenario J)
+• "Nature destinations" (Scenario I)
+• "Temperate climate places" (Scenario E)
+• "Best destinations July" (Scenario C)
+• "Sevilla cultural" (Scenario J)
+• "Nature temperate July" (Scenario K)
 
-**Idiomas soportados:**
-🇪🇸 Español, 🇺🇸 English, 🇫🇷 Français, 🇩🇪 Deutsch, 🇮🇹 Italiano
-Y 45 idiomas más detectados automáticamente.
+**Supported Parameters:**
+• **Experiences:** cultural, gastronomic, nature, sports, shopping
+• **Climates:** templado, calor, fresco
+• **Provinces:** Any single Spanish province
+• **Months:** Any single month name
 
-**Características V5:**
-✅ Análisis ABSA (aspectos de sentimiento)
-✅ Predicciones turísticas con IA
-✅ Datos meteorológicos en tiempo real
-✅ Eventos culturales españoles
-✅ Sistema híbrido con fallbacks
+**Supported Languages:**
+🇺🇸 English • 🇪🇸 Español • 🇫🇷 Français • 🇩🇪 Deutsch • 🇮🇹 Italiano
+And 45+ more languages detected automatically.
 
-¿Necesitas ayuda específica? ¡Pregúntame lo que sea!
+**V5 Features:**
+✅ Anti-Saturation Engine V3.0 (12 scenarios A-L)
+✅ ABSA Analysis (sentiment by aspects)
+✅ Tourism predictions with INE data
+✅ Real-time weather scoring
+✅ Cultural events integration
+
+Write ONE experience + ONE location for best results!
         """
         
         await update.message.reply_text(help_message, parse_mode='Markdown')
@@ -197,66 +235,205 @@ Y 45 idiomas más detectados automáticamente.
             await update.message.reply_text(f"❌ Error en prueba V5: {str(e)}")
     
     async def button_callback(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
-        """Handle button callbacks"""
+        """Handle button callbacks - old bot style with Back navigation"""
         query = update.callback_query
         await query.answer()
-        
-        if query.data == "search_destination":
+
+        if query.data == "examples":
+            # Add back button
+            back_keyboard = [[InlineKeyboardButton("🔙 Back to Menu", callback_data="back_to_menu")]]
+            back_markup = InlineKeyboardMarkup(back_keyboard)
+
             await query.edit_message_text(
-                "🔍 **Búsqueda de Destinos**\n\n"
-                "Escribe el nombre de una provincia española para obtener información completa:\n"
-                "• Madrid, Barcelona, Valencia, Sevilla...\n"
-                "• Canarias, Mallorca, Ibiza...\n"
-                "• También puedes preguntar por actividades específicas\n\n"
-                "Ejemplo: 'Busco cultura en Andalucía'",
-                parse_mode='Markdown'
+                "🔍 **Try these examples (V3.0 Scenarios):**\n\n"
+                "🏦 **Cultural:** \"Cultural destinations less crowded\"\n"
+                "🍷 **Gastronomic:** \"Madrid gastronomic\"\n"
+                "🌳 **Nature:** \"Nature destinations\"\n"
+                "🌤️ **Climate:** \"Temperate climate places\"\n"
+                "📅 **Monthly:** \"Best destinations July\"\n"
+                "🎯 **Combined:** \"Sevilla cultural\" or \"Nature temperate July\"\n\n"
+                "ℹ️ **Supported:** cultural, gastronomic, nature, sports, shopping\n"
+                "ℹ️ **Climates:** templado, calor, fresco\n\n"
+                "💬 Type naturally - automatic language detection",
+                reply_markup=back_markup,
+                parse_mode='HTML'
             )
-        
+
+        elif query.data == "back_to_menu":
+            # Return to main menu - old bot style
+            welcome_message = """
+🌟 **Welcome to TUI Agent V5!**
+
+🤖 Your intelligent Spain travel assistant supporting 50+ languages
+
+🔍 **Capabilities:**
+• ABSA Analysis: Sentiment analysis by aspects
+• Anti-Saturation Engine: AI-powered tourism predictions with INE data
+• Weather Data: Updated meteorological information
+• Cultural Events: Tourist events by province
+• Multilingual: Auto-detection and response in your language
+
+💬 **Write in any language - automatic detection supported**
+🌍 English • Español • Français • Deutsch • Italiano • 45+ more
+
+🚀 Send your tourism query about Spain
+            """
+
+            # Create inline keyboard
+            keyboard = [
+                [InlineKeyboardButton("🔍 Quick Examples", callback_data="examples")],
+                [InlineKeyboardButton("🌍 Languages Info", callback_data="languages")],
+                [InlineKeyboardButton("ℹ️ Help & Guide", callback_data="help")]
+            ]
+            reply_markup = InlineKeyboardMarkup(keyboard)
+
+            await query.edit_message_text(
+                welcome_message,
+                reply_markup=reply_markup,
+                parse_mode='HTML'
+            )
+
         elif query.data == "system_status":
             # Redirect to status command
             await self.status_command(update, context)
-        
-        elif query.data == "change_language":
+
+        elif query.data == "languages":
+            # Add back button
+            back_keyboard = [[InlineKeyboardButton("🔙 Back to Menu", callback_data="back_to_menu")]]
+            back_markup = InlineKeyboardMarkup(back_keyboard)
+
             await query.edit_message_text(
-                "🌍 **Idiomas Disponibles**\n\n"
-                "TUI Agent V5 detecta automáticamente tu idioma y responde en consecuencia.\n\n"
-                "**Idiomas principales soportados:**\n"
-                "🇪🇸 Español\n🇺🇸 English\n🇫🇷 Français\n🇩🇪 Deutsch\n🇮🇹 Italiano\n\n"
-                "Y 45 idiomas más. ¡Simplemente escribe en tu idioma preferido!",
-                parse_mode='Markdown'
+                "🌍 **Multilingual Support**\n\n"
+                "💬 Write in ANY language - 50+ supported:\n"
+                "🇺🇸 English • 🇪🇸 Español • 🇫🇷 Français • 🇩🇪 Deutsch • 🇮🇹 Italiano\n\n"
+                "✨ Automatic language detection and response\n\n"
+                "🚀 No configuration needed - direct query processing",
+                reply_markup=back_markup,
+                parse_mode='HTML'
             )
-        
+
         elif query.data == "help":
-            await self.help_command(update, context)
+            # Add back button
+            back_keyboard = [[InlineKeyboardButton("🔙 Back to Menu", callback_data="back_to_menu")]]
+            back_markup = InlineKeyboardMarkup(back_keyboard)
+
+            help_message = """
+ℹ️ **TUI Agent V5 - User Guide**
+
+**Available Commands:**
+• `/start` - Show welcome message
+• `/help` - Display this guide
+• `/status` - View system status
+• `/test` - Test V5 components
+• `/scenarios` - View 12 scenarios V3.0 available
+• `/cultural` - Cultural destinations less crowded
+• `/gastronomico` - Madrid gastronomic
+• `/naturaleza` - Nature destinations
+• `/templado` - Temperate climate destinations
+
+**Natural Language Queries (V3.0 Scenarios):**
+• "Cultural destinations less crowded" (Scenario I)
+• "Madrid gastronomic" (Scenario J)
+• "Nature destinations" (Scenario I)
+• "Temperate climate places" (Scenario E)
+• "Best destinations July" (Scenario C)
+• "Sevilla cultural" (Scenario J)
+• "Nature temperate July" (Scenario K)
+
+**Supported Parameters:**
+• **Experiences:** cultural, gastronomic, nature, sports, shopping
+• **Climates:** templado, calor, fresco
+• **Provinces:** Any single Spanish province
+• **Months:** Any single month name
+
+**Supported Languages:**
+🇺🇸 English • 🇪🇸 Español • 🇫🇷 Français • 🇩🇪 Deutsch • 🇮🇹 Italiano
+And 45+ more languages detected automatically.
+
+**V5 Features:**
+✅ Anti-Saturation Engine V3.0 (12 scenarios A-L)
+✅ ABSA Analysis (sentiment by aspects)
+✅ Tourism predictions with INE data
+✅ Real-time weather scoring
+✅ Cultural events integration
+
+📝 Write ONE experience + ONE location for best results.
+            """
+
+            await query.edit_message_text(
+                help_message,
+                reply_markup=back_markup,
+                parse_mode='HTML'
+            )
+
+        # Preserve V3.0 advanced functionality - callback handlers
+        elif query.data.startswith("exp_"):
+            experiencia = query.data.replace("exp_", "")
+            await self._handle_v3_recommendation(update, None, None, None, experiencia)
+        elif query.data.startswith("clima_"):
+            clima = query.data.replace("clima_", "")
+            await self._handle_v3_recommendation(update, None, None, clima, None)
+        elif query.data == "scenario_a":
+            await self._handle_v3_recommendation(update, None, None, None, None)
+        elif query.data == "search_custom":
+            # Add back button for V3.0 functionality
+            back_keyboard = [[InlineKeyboardButton("🔙 Back to Menu", callback_data="back_to_menu")]]
+            back_markup = InlineKeyboardMarkup(back_keyboard)
+
+            await query.edit_message_text(
+                "🔍 **V3.0 Anti-Saturation Search**\n\n"
+                "Write your specific query (12 scenarios A-L):\n\n"
+                "• 'Madrid gastronomic' (Scenario J)\n"
+                "• 'Cultural destinations less crowded' (Scenario I)\n"
+                "• 'Nature temperate July' (Scenario K)\n"
+                "• 'Best destinations July' (Scenario C)\n"
+                "• 'Temperate climate places' (Scenario E)\n\n"
+                "**Supported:** cultural, gastronomic, nature, sports, shopping\n"
+                "**Climates:** templado, calor, fresco\n\n"
+                "Use ONE experience + ONE location for optimal results.",
+                reply_markup=back_markup,
+                parse_mode='HTML'
+            )
     
     async def handle_message(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
         """Handle natural language messages"""
         user = update.effective_user
         message_text = update.message.text
-        
+
         logger.info(f"👤 User {user.id}: {message_text}")
-        
+
         # Show typing indicator
         await context.bot.send_chat_action(chat_id=update.effective_chat.id, action="typing")
-        
+
         try:
             if not orchestrator:
                 await update.message.reply_text(
                     "❌ Sistema no disponible. Usa /start para reiniciar."
                 )
                 return
-            
-            # Process message with V5 orchestrator
-            result = await orchestrator.process_user_message(message_text, str(user.id))
-            
-            # Send response
-            response_text = result.get('response', 'Lo siento, no pude procesar tu mensaje.')
-            
-            # Add processing info if in debug mode
-            if result.get('processing_time', 0) > 2.0:
-                response_text += f"\n\n⏱️ Procesado en {result.get('processing_time', 0):.1f}s"
-            
-            await update.message.reply_text(response_text)
+
+            # Universal LLM parsing for ANY language - no fallback
+            v3_params = await self.llm_parser.parse_user_intent_v3(message_text)
+
+            # Always route to V3 if any parameters detected OR if language detected
+            if (any([v3_params.get('provincia'), v3_params.get('mes'),
+                    v3_params.get('clima'), v3_params.get('experiencia')])
+                or v3_params.get('confidence', 0) > 0.3):
+                # Handle with V3.0 engine - multiidioma support
+                await self._handle_v3_recommendation(
+                    update, v3_params.get('provincia'), v3_params.get('mes'),
+                    v3_params.get('clima'), v3_params.get('experiencia'),
+                    v3_params.get('detected_language', 'unknown'),
+                    v3_params.get('confidence', 0)
+                )
+                return
+
+            # Smart V5 fallback with V3 guidance
+            await self._handle_smart_fallback(
+                update, message_text,
+                v3_params.get('detected_language', 'unknown'),
+                v3_params.get('confidence', 0.0)
+            )
             
         except Exception as e:
             logger.error(f"Error handling message from user {user.id}: {e}")
@@ -297,16 +474,397 @@ Y 45 idiomas más detectados automáticamente.
             await self.app.shutdown()
             logger.info("🔒 Bot shutdown completed")
 
+    # V3.0 Command Handlers
+    async def scenarios_command(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
+        """Handle /scenarios command - Show V3.0 scenarios"""
+        scenarios_message = """
+🎯 **TUI Agent V3.0 - 12 Escenarios Disponibles**
+
+**🏛️ ESCENARIOS BASE (A-D):**
+**A.** Top 5 provincias menos saturadas
+**B.** Madrid + alternativas menos saturadas
+**C.** Mejores provincias para julio
+**D.** Madrid en julio + alternativas
+
+**🌡️ ESCENARIOS CLIMA (E-H):**
+**E.** Provincias templadas menos saturadas
+**F.** Madrid templado + alternativas
+**G.** Provincias templadas en julio
+**H.** Madrid julio clima templado
+
+**🎭 ESCENARIOS EXPERIENCIALES (I-L):**
+**I.** 🏛️ Destinos culturales menos saturados
+**J.** 🍽️ Madrid gastronómico menos saturado
+**K.** 🌲 Naturaleza templada en julio
+**L.** 🎯 Query híper-específica personalizada
+
+**💡 Comandos específicos:**
+• `/cultural` - Destinos culturales (Escenario I)
+• `/gastronomico` - Madrid gastronómico (Escenario J)
+• `/naturaleza` - Destinos naturales
+• `/templado` - Destinos clima templado
+
+**🤖 ¿Sabías que?** El sistema utiliza datos ABSA reales de 3,811+ reviews analizadas y modelos Prophet con datos INE verificados.
+        """
+
+        # Create enhanced keyboard
+        keyboard = self.create_v3_keyboard()
+
+        await update.message.reply_text(scenarios_message, reply_markup=keyboard, parse_mode='Markdown')
+
+    async def cultural_command(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
+        """Handle /cultural command - Cultural destinations"""
+        await self._handle_v3_recommendation(update, None, None, None, "cultural")
+
+    async def gastronomico_command(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
+        """Handle /gastronomico command - Gastronomic destinations"""
+        await self._handle_v3_recommendation(update, "Madrid", None, None, "gastronomic")
+
+    async def naturaleza_command(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
+        """Handle /naturaleza command - Nature destinations"""
+        await self._handle_v3_recommendation(update, None, None, None, "nature_adventure")
+
+    async def templado_command(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
+        """Handle /templado command - Temperate climate destinations"""
+        await self._handle_v3_recommendation(update, None, None, "templado", None)
+
+    def create_v3_keyboard(self):
+        """Enhanced keyboard with V3.0 scenarios"""
+        keyboard = [
+            [
+                InlineKeyboardButton("🏛️ Cultural", callback_data="exp_cultural"),
+                InlineKeyboardButton("🍽️ Gastronómico", callback_data="exp_gastronomic")
+            ],
+            [
+                InlineKeyboardButton("🌲 Naturaleza", callback_data="exp_nature_adventure"),
+                InlineKeyboardButton("🏃 Bienestar", callback_data="exp_health_wellness")
+            ],
+            [
+                InlineKeyboardButton("🌡️ Clima templado", callback_data="clima_templado"),
+                InlineKeyboardButton("☀️ Clima cálido", callback_data="clima_calor")
+            ],
+            [
+                InlineKeyboardButton("📊 Top 5 general", callback_data="scenario_a"),
+                InlineKeyboardButton("🔍 Buscar específico", callback_data="search_custom")
+            ]
+        ]
+        return InlineKeyboardMarkup(keyboard)
+
+    async def _handle_smart_fallback(self, update, message_text: str, detected_language: str, confidence: float):
+        """Smart fallback que guía al usuario hacia consultas V3"""
+        try:
+            # Determinar razón del fallback
+            if confidence < 0.1:
+                reason = "no_tourism_content"
+            elif confidence < 0.3:
+                reason = "unclear_request"
+            else:
+                reason = "low_confidence"
+
+            # Generar respuesta contextual basada en idioma
+            response = self._generate_fallback_response(detected_language, reason, confidence)
+
+            # Añadir ejemplos específicos para guiar hacia V3
+            examples = self._get_v3_examples(detected_language)
+            response += f"\n\n{examples}"
+
+            # Metadata de procesamiento
+            language_flag = {'es': '🇪🇸', 'en': '🇬🇧', 'zh': '🇨🇳', 'pl': '🇵🇱', 'ru': '🇷🇺', 'fr': '🇫🇷', 'de': '🇩🇪'}.get(detected_language, '🌍')
+            response += f"\n\n🤖 *TUI Agent V3.0* | {language_flag} {detected_language.upper()}"
+            if confidence > 0:
+                response += f" | Conf: {confidence:.2f}"
+
+            await update.message.reply_text(response, parse_mode='Markdown')
+
+        except Exception as e:
+            logger.error(f"Smart fallback error: {e}")
+            await update.message.reply_text(
+                "❌ Lo siento, no pude procesar tu mensaje. ¿Puedes intentar con una consulta más específica sobre turismo en España?"
+            )
+
+    def _generate_fallback_response(self, language: str, reason: str, confidence: float) -> str:
+        """Generar respuesta fallback contextual"""
+
+        # Templates por idioma
+        templates = {
+            'es': {
+                'no_tourism_content': "🤔 No he detectado una consulta turística específica.",
+                'unclear_request': "🤔 Tu consulta no está completamente clara.",
+                'low_confidence': "🤔 He detectado algo relacionado con turismo, pero necesito más detalles."
+            },
+            'en': {
+                'no_tourism_content': "🤔 I haven't detected a specific tourism query.",
+                'unclear_request': "🤔 Your request isn't completely clear.",
+                'low_confidence': "🤔 I detected something tourism-related, but need more details."
+            },
+            'zh': {
+                'no_tourism_content': "🤔 我没有检测到具体的旅游查询。",
+                'unclear_request': "🤔 您的请求不够清楚。",
+                'low_confidence': "🤔 我检测到与旅游相关的内容，但需要更多细节。"
+            },
+            'default': {
+                'no_tourism_content': "🤔 I haven't detected a specific tourism query.",
+                'unclear_request': "🤔 Your request isn't completely clear.",
+                'low_confidence': "🤔 I detected something tourism-related, but need more details."
+            }
+        }
+
+        # Seleccionar template
+        lang_templates = templates.get(language, templates['default'])
+        base_message = lang_templates.get(reason, lang_templates['unclear_request'])
+
+        # Añadir explicación del sistema
+        if language == 'es':
+            explanation = "\n\n🎯 *Soy especialista en recomendaciones anti-saturación para España.*"
+        elif language == 'en':
+            explanation = "\n\n🎯 *I specialize in anti-saturation recommendations for Spain.*"
+        elif language == 'zh':
+            explanation = "\n\n🎯 *我专门提供西班牙的反饱和旅游推荐。*"
+        else:
+            explanation = "\n\n🎯 *I specialize in anti-saturation tourism recommendations for Spain.*"
+
+        return base_message + explanation
+
+    def _get_v3_examples(self, language: str) -> str:
+        """Obtener ejemplos específicos para activar motor V3"""
+
+        examples = {
+            'es': """💡 **Prueba consultas como (Escenarios V3.0):**
+• "Madrid gastronómico" (Escenario J)
+• "Destinos culturales menos saturados" (Escenario I)
+• "Naturaleza clima templado julio" (Escenario K)
+• "Mejores destinos julio" (Escenario C)""",
+
+            'en': """💡 **Try queries like (V3.0 Scenarios):**
+• "Madrid gastronomic" (Scenario J)
+• "Cultural destinations less crowded" (Scenario I)
+• "Nature temperate July" (Scenario K)
+• "Best destinations July" (Scenario C)""",
+
+            'zh': """💡 **尝试这样的查询：**
+• "马德里美食" (场景J)
+• "文化目的地人流较少" (场景I)
+• "自然温和七月" (场景K)
+• "七月最佳目的地" (场景C)""",
+
+            'pl': """💡 **Spróbuj zapytań jak:**
+• "Madrid gastronomiczny" (Scenariusz J)
+• "Miejsca kulturalne mniej zatłoczone" (Scenariusz I)
+• "Natura umiarkowany lipiec" (Scenariusz K)
+• "Najlepsze miejsca lipiec" (Scenariusz C)""",
+
+            'ru': """💡 **Попробуйте запросы типа:**
+• "Мадрид гастрономический" (Сценарий J)
+• "Культурные места менее многолюдные" (Сценарий I)
+• "Природа умеренный июль" (Сценарий K)
+• "Лучшие направления июль" (Сценарий C)""",
+
+            'fr': """💡 **Essayez des requêtes comme:**
+• "musées à Madrid"
+• "restaurants Barcelone juillet"
+• "destinations nature climat tempéré"
+• "lieux culturels moins bondés""",
+
+            'de': """💡 **Versuchen Sie Anfragen wie:**
+• "Museen in Madrid"
+• "Restaurants Barcelona Juli"
+• "Naturziele gemäßigtes Klima"
+• "kulturelle Orte weniger überfüllt"""
+        }
+
+        return examples.get(language, examples['en'])
+
+    async def translate_response(self, spanish_text: str, target_language: str) -> str:
+        """Traducir respuesta completa usando Gemma2-9B-IT"""
+        try:
+            # Map language codes to full names for better prompt clarity
+            language_names = {
+                'en': 'English',
+                'zh': 'Chinese (Simplified)',
+                'pl': 'Polish',
+                'ru': 'Russian',
+                'fr': 'French',
+                'de': 'German',
+                'it': 'Italian',
+                'pt': 'Portuguese',
+                'ja': 'Japanese',
+                'ko': 'Korean'
+            }
+
+            target_lang_name = language_names.get(target_language, target_language.title())
+
+            logger.info(f"🔄 Translating response to {target_lang_name} (code: {target_language})...")
+
+            translation_prompt = f"""Translate the following Spanish tourism recommendation to {target_lang_name}.
+
+CRITICAL TRANSLATION RULES:
+1. Preserve ALL markdown formatting exactly (**, *, 🎯, 📊, etc.)
+2. Keep ALL emojis exactly as they are - DO NOT change or remove any emoji
+3. Translate content but preserve complete structure and formatting
+4. Keep technical terms unchanged: "V3.0", "Gemma2-9B-IT", "ABSA", "TUI Agent"
+5. Keep province names in Spanish: "Madrid", "Barcelona", "Valencia", etc.
+6. Maintain professional tourism recommendation tone
+7. Preserve all numbers, percentages, and scores exactly
+8. Keep all bullet points and list formatting identical
+
+Spanish text to translate:
+{spanish_text}"""
+
+            # Translation logging moved above to avoid duplicate
+
+            response = await self.llm_parser.groq_client.chat.completions.create(
+                messages=[
+                    {"role": "system", "content": "You are a professional tourism translator. Translate accurately while preserving ALL formatting, emojis, and structure exactly."},
+                    {"role": "user", "content": translation_prompt}
+                ],
+                model="gemma2-9b-it",
+                temperature=0.1,  # Very low for consistent translation
+                max_tokens=1800,  # Increased for longer responses
+                timeout=12.0      # Extended timeout for translation
+            )
+
+            translated_text = response.choices[0].message.content.strip()
+
+            logger.info(f"✅ Translation completed to {target_lang_name}")
+            return translated_text
+
+        except Exception as e:
+            logger.error(f"❌ Translation failed to {target_language}: {e}")
+            # Fallback to Spanish if translation fails
+            return spanish_text + f"\n\n⚠️ (Translation to {target_language} failed, showing in Spanish)"
+
+    # DEPRECATED: Old keywords parser removed - now using LLM only
+    # parse_user_intent_v3() moved to LLMNLPParser class
+
+
+
+    async def _handle_v3_recommendation(self, update, provincia=None, mes=None, clima=None, experiencia=None, detected_language='unknown', confidence=0.0):
+        """Handle V3.0 recommendation with enhanced formatting + LLM metadata"""
+        try:
+            # Show typing indicator with language info
+            processing_msg = f"🔍 Analizando con motor V3.0... 🌍{detected_language.upper()}"
+            if confidence < 0.7:
+                processing_msg += f" (conf: {confidence:.2f})"
+
+            if hasattr(update, 'message'):
+                await update.message.reply_text(processing_msg)
+                context = update
+            else:
+                await update.callback_query.edit_message_text(processing_msg)
+                context = update.callback_query
+
+            # Get recommendation from orchestrator
+            result = await orchestrator.get_anti_saturation_recommendations(
+                provincia, mes, clima, experiencia
+            )
+
+            if result.get('status') != 'success':
+                error_msg = f"❌ {result.get('message', 'Error desconocido')}"
+                if hasattr(context, 'message'):
+                    await context.message.reply_text(error_msg)
+                else:
+                    await context.edit_message_text(error_msg)
+                return
+
+            # Format enhanced response with LLM metadata
+            formatted_response = self.format_v3_recommendations(result, detected_language, confidence)
+
+            # 🆕 TRADUCIR RESPUESTA SI NO ES ESPAÑOL
+            if detected_language != 'es' and detected_language != 'unknown':
+                formatted_response = await self.translate_response(formatted_response, detected_language)
+
+            # Send response
+            if hasattr(context, 'message'):
+                await context.message.reply_text(formatted_response)
+            else:
+                # Split message if too long for callback edit
+                if len(formatted_response) > 4000:
+                    await context.message.reply_text(formatted_response)
+                else:
+                    await context.edit_message_text(formatted_response)
+
+        except Exception as e:
+            logger.error(f"Error in V3.0 recommendation: {e}")
+            error_response = f"❌ Error generando recomendación V3.0: {str(e)}"
+            if hasattr(update, 'message'):
+                await update.message.reply_text(error_response)
+            else:
+                await update.callback_query.edit_message_text(error_response)
+
+    def format_v3_recommendations(self, recommendations: dict, detected_language: str, confidence: float):
+        """Format V3.0 recommendations with ABSA insights + LLM metadata"""
+        if recommendations.get('status') != 'success':
+            return "❌ No se encontraron recomendaciones"
+
+        response = f"🎯 {recommendations['scenario_description']}\n"
+        response += f"📊 Escenario {recommendations['scenario']}\n\n"
+
+        for i, rec in enumerate(recommendations.get('recommendations', [])[:5]):
+            response += f"{i+1}. {rec['provincia']} (#{rec['ranking_anti_saturacion']})\n"
+            response += f"📊 Saturación: {rec['saturation_level']} ({rec['ocupacion_tipica']:.1f}%)\n"
+
+            # ABSA insights si están disponibles
+            if 'experiencia_info' in rec:
+                exp = rec['experiencia_info']
+                response += f"🎭 {exp['categoria_dominante'].title()}: {exp['total_places']} lugares\n"
+                response += f"⭐ Score: {exp['experience_score']:.2f}/1.0\n"
+
+                # Sentiment highlights
+                if 'sentiment_insights' in exp:
+                    sentiment = exp['sentiment_insights']
+                    best_aspect = max(sentiment.items(), key=lambda x: float(x[1].split('%')[0]))
+                    response += f"💚 Destacado: {best_aspect[0]} ({best_aspect[1]})\n"
+
+                if 'lugares_destacados' in exp:
+                    lugares = exp['lugares_destacados'][:2]  # Top 2
+                    response += f"🏆 Destacados: {', '.join(lugares)}\n"
+
+            # Climate info
+            if 'clima_info' in rec:
+                clima = rec['clima_info']
+                response += f"🌡️ Clima: {clima['temperatura_media']:.1f}°C, {clima['clasificacion']}\n"
+
+            # Justification
+            if 'justificacion' in rec:
+                response += f"💡 {rec['justificacion']}\n"
+
+            response += "\n"
+
+        # ABSA summary
+        if 'absa_insights' in recommendations:
+            absa = recommendations['absa_insights']
+            response += f"📈 Análisis ABSA Global:\n"
+            response += f"Reviews analizadas: {absa.get('total_reviews_analizadas', 0)}\n"
+            if 'aspectos_promedio' in absa:
+                best_global = max(absa['aspectos_promedio'].items(), key=lambda x: x[1])
+                response += f"Mejor aspecto: {best_global[0]} ({best_global[1]:.1%})\n"
+
+        # Add LLM processing info - Fixed language flags
+        language_flag = {'es': '🇪🇸', 'en': '🇬🇧', 'zh': '🇨🇳', 'pl': '🇵🇱', 'ru': '🇷🇺', 'fr': '🇫🇷', 'de': '🇩🇪'}.get(detected_language, '🌍')
+
+        response += f"\n\n🤖 *Powered by TUI Agent V3.0 + Gemma2-9B-IT*"
+        response += f"\n{language_flag} Idioma detectado: {detected_language.upper()}"
+        if confidence < 0.8:
+            response += f" | Confianza: {confidence:.2f}"
+
+        return response
+
 async def main():
     """Main function"""
-    # Get Telegram token
+    # Get tokens from environment
     token = os.getenv('TELEGRAM_BOT_TOKEN')
+    groq_api_key = os.getenv('GROQ_API_KEY')
+
     if not token:
         logger.error("❌ TELEGRAM_BOT_TOKEN not found in environment variables")
         return
-    
-    # Create and run bot
-    bot = TUIAgentV5Bot(token)
+
+    if not groq_api_key:
+        logger.error("❌ GROQ_API_KEY not found in environment variables")
+        return
+
+    # Create and run bot with LLM support
+    bot = TUIAgentV5Bot(token, groq_api_key)
     await bot.run()
 
 if __name__ == "__main__":

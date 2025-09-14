@@ -1,8 +1,8 @@
 {
   "provincia": "Valladolid",
   "type": "prophet",
-  "mae": 1.5050477808741836,
-  "rmse": 1.933734586098605,
-  "mape": 2.4800337495644262,
-  "n_observations": 312
+  "mae": 3.121370667226178,
+  "rmse": 3.816758614017489,
+  "mape": 8.370666459724646,
+  "n_observations": 26
 }

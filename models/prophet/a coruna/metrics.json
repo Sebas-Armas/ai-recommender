@@ -1,8 +1,8 @@
 {
-  "provincia": "A Coruna",
+  "provincia": "A Coruña",
   "type": "prophet",
-  "mae": 2.919650762042707,
-  "rmse": 3.4230134043468463,
-  "mape": 3.921866709578565,
-  "n_observations": 315
+  "mae": 2.5050708119003033,
+  "rmse": 3.150455903602527,
+  "mape": 7.049072140851615,
+  "n_observations": 26
 }

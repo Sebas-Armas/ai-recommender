@@ -1,7 +1,8 @@
 {
-  "mape": 32.791370819533874,
-  "mae": 26.2330966556271,
-  "rmse": 39.34964498344065,
-  "retrained_date": "2025-09-09T12:34:06.045701",
-  "method": "QuickPerfectFixer_v1.0"
+  "provincia": "Cádiz",
+  "type": "prophet",
+  "mae": 2.6005930209504036,
+  "rmse": 3.1674715973487313,
+  "mape": 5.917739872129836,
+  "n_observations": 26
 }

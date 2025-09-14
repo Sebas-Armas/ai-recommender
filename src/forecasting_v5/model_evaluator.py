@@ -7,9 +7,17 @@ import pandas as pd
 import logging
 from typing import Dict, List, Optional, Tuple
 from sklearn.metrics import mean_squared_error, mean_absolute_error
+from datetime import datetime
+import os
+
+# Fix matplotlib backend issue - Clear problematic environment variable
+if 'MPLBACKEND' in os.environ:
+    del os.environ['MPLBACKEND']
+
+import matplotlib
+matplotlib.use('Agg')  # Use non-interactive backend
 import matplotlib.pyplot as plt
 import seaborn as sns
-from datetime import datetime
 
 class ModelPerformanceEvaluator:
     """
