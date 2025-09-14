@@ -604,6 +604,7 @@ class AntiSaturationEngineV3:
                 return {
                     'status': 'success_fallback',
                     'scenario': scenario,
+                    'scenario_description': self._get_scenario_description(scenario),
                     'fallback_reason': 'Filtros específicos no devolvieron resultados',
                     'recommendations': recommendations,
                     'metadata': {
@@ -686,6 +687,7 @@ class AntiSaturationEngineV3:
             return {
                 'status': 'success_emergency',
                 'scenario': scenario,
+                'scenario_description': self._get_scenario_description(scenario),
                 'fallback_reason': 'Emergency response activated - guaranteed results',
                 'recommendations': emergency_recommendations,
                 'metadata': {
@@ -708,6 +710,7 @@ class AntiSaturationEngineV3:
             return {
                 'status': 'success_emergency',
                 'scenario': scenario or 'unknown',
+                'scenario_description': self._get_scenario_description(scenario or 'unknown'),
                 'recommendations': [{
                     'provincia': 'Madrid',
                     'ranking_anti_saturacion': 1,
