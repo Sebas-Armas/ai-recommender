@@ -77,7 +77,6 @@ def process_provinces():
             )
 
         print(f"✅ Province: {province['province_name']} done")
-        return
 
 def main():
     process_provinces()

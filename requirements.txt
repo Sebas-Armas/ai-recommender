@@ -1,4 +1,4 @@
-numpy==2.1
+numpy==2.3.1
 pandas==2.3.1
 python-dateutil==2.9.0.post0
 pytz==2025.2
@@ -14,6 +14,7 @@ googlemaps==4.10.0
 transformers==4.53.2
 torch==2.7.1
 sentencepiece==0.2.0
+swagger-client==1.0.0
 tqdm==4.67.1
 pyodbc==5.1.0
 pymssql==2.3.7
