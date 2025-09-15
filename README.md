@@ -81,7 +81,7 @@ pip install -r requirements.txt
 - Weather History: AEMET
 - Provinces & Codes: INE
 
-## 📑 Licenses & Attribution
+## Licenses & Attribution
 
 This project makes use of the model 
 [yangheng/deberta-v3-base-absa-v1.1](https://huggingface.co/yangheng/deberta-v3-base-absa-v1.1), 
