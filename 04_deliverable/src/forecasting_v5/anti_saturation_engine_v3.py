@@ -109,7 +109,11 @@ class AntiSaturationEngineV3:
             else:
                 # Usar query estándar para escenarios base
                 query = self._build_query_v3(provincia, mes, clima, experiencia, tolerance)
-                results = list(self.collection.find(query).sort("ranking_nacional.normal", 1).limit(10))
+                all_results = list(self.collection.find(query).sort("ranking_nacional.normal", 1).limit(50))
+
+                # NUEVO: Filtrado experiencial post-consulta (fix para consultas MongoDB problemáticas)
+                results = self._filter_experiential_results(all_results, experiencia) if experiencia else all_results
+                results = results[:10]  # Mantener límite de 10
 
             if not results:
                 # Fallback si no hay resultados
@@ -224,20 +228,8 @@ class AntiSaturationEngineV3:
             clima_tags = self._map_clima_filter(clima)
             query['clima_data.clima_tags'] = {'$in': clima_tags}
 
-        # NUEVO: Filtro experiencial V3 (requiere places_data)
-        if experiencia:
-            exp_categories = self._map_experiencia_filter(experiencia)
-
-            # Múltiples filtros experienciales
-            exp_query = {
-                'places_data': {'$exists': True},  # Solo docs con places integrados
-                'places_data.total_places': {'$gt': 5},  # Mínimo 5 lugares
-                '$or': [
-                    {'places_data.dominant_category': {'$in': exp_categories}},  # Categoría dominante
-                    {f'places_data.places_by_category.{cat}': {'$gt': 3} for cat in exp_categories}  # Al menos 3 lugares por categoría
-                ]
-            }
-            query.update(exp_query)
+        # NUEVO: Filtro experiencial V3 - SIMPLIFICADO (filtraremos post-consulta)
+        # Removemos filtros MongoDB problemáticos y filtramos en Python
 
         return query
 
@@ -324,7 +316,7 @@ class AntiSaturationEngineV3:
                 places = result['places_data']
 
                 # Determinar categoría a mostrar: filtro experiencial tiene prioridad
-                categoria_a_mostrar = experiencia if experiencia else places.get('dominant_category', 'N/A')
+                categoria_a_mostrar = experiencia if experiencia else 'general'
 
                 rec['experiencia_info'] = {
                     'categoria_dominante': categoria_a_mostrar,
@@ -333,47 +325,40 @@ class AntiSaturationEngineV3:
                     'diversidad_categorias': len(places.get('places_by_category', {}))
                 }
 
-                # Lugares destacados: usar Enhanced Search para filtrar por experiencia
+                # Lugares destacados: usar nueva estructura top_places_by_experience
                 lugares_destacados = []
 
-                if experiencia:
-                    # Usar Enhanced Search para obtener lugares específicos de la experiencia
-                    try:
-                        # FIX: Mapear 'experiencia' a la clave de categoría correcta para el buscador
-                        search_category_map = {
-                            'gastronomic': 'gastronomia',
-                            'cultural': 'cultura',
-                            'nature': 'naturaleza',
-                            'naturaleza': 'naturaleza',
-                            'shopping': 'compras',
-                            'vida_nocturna': 'vida_nocturna',
-                            'playa': 'playa'
-                        }
-                        search_category = search_category_map.get(experiencia.lower(), experiencia.lower())
+                # CORREGIDO: usar top_places_by_experience directamente
+                if experiencia and 'top_places_by_experience' in places:
+                    top_places = places['top_places_by_experience']
 
-                        from database.enhanced_search import EnhancedPlaceSearcher
-                        searcher = EnhancedPlaceSearcher()
-                        provincia_nombre = result.get('provincia', '')
+                    if experiencia in top_places:
+                        lugares_destacados = top_places[experiencia][:3]  # TOP 3 de la experiencia
 
-                        # Obtener lugares específicos de la experiencia
-                        experience_places = searcher.search_places_by_category(
-                            provincia_nombre, search_category, limit=3
-                        )
+                        # Mostrar total de lugares culturales en la provincia, no solo los filtrados
+                        rec['experiencia_info']['total_places'] = places.get('total_places', 0)
 
-                        if experience_places:
-                            lugares_destacados = experience_places[:3]
-
-                    except Exception as e:
-                        self.logger.debug(f"Enhanced search failed: {e}")
-
-                # Fallback: usar lugares destacados generales si no hay específicos
-                if not lugares_destacados and 'places_destacados' in places:
-                    lugares_destacados = places['places_destacados'][:3]
+                # Fallback genérico si no hay experiencia específica
+                elif not experiencia and 'top_places_by_experience' in places:
+                    # Usar la experiencia con más lugares
+                    top_places = places['top_places_by_experience']
+                    if top_places and len(top_places) > 0:
+                        # PROTECCIÓN: Verificar que hay elementos válidos antes de max()
+                        valid_experiences = [(exp, lugares) for exp, lugares in top_places.items()
+                                           if lugares and len(lugares) > 0]
+                        if valid_experiences:
+                            best_exp = max(valid_experiences, key=lambda x: len(x[1]))
+                            lugares_destacados = best_exp[1][:3]
+                            rec['experiencia_info']['categoria_dominante'] = best_exp[0]
+                        else:
+                            self.logger.warning("⚠️ top_places_by_experience sin experiencias válidas")
+                    else:
+                        self.logger.warning("⚠️ top_places_by_experience vacío")
 
                 if lugares_destacados:
                     rec['experiencia_info']['lugares_destacados'] = [
-                        f"{p.get('name', 'N/A')} ({p.get('rating', 0)}⭐)"
-                        for p in lugares_destacados
+                        f"{lugar.get('name', 'N/A')} ({lugar.get('rating', 0)}⭐)"
+                        for lugar in lugares_destacados
                     ]
 
                 # NUEVO: Insights ABSA si disponibles
@@ -381,23 +366,37 @@ class AntiSaturationEngineV3:
                     absa = places['absa_summary']
                     rec['experiencia_info']['sentiment_insights'] = {}
 
-                    # Top 3 aspectos mejor valorados (fix: verificar que no esté vacío)
-                    if 'aspect_scores' in absa and absa['aspect_scores']:
-                        aspects = absa['aspect_scores']
-                        top_aspects = sorted(aspects.items(), key=lambda x: x[1], reverse=True)[:3]
+                    # NUEVO: Generar aspect_scores dinámicamente desde sentiment_summary de lugares
+                    if 'top_places_by_experience' in places and experiencia:
+                        lugares_exp = places['top_places_by_experience'].get(experiencia, [])
+                        aspect_scores = self._calculate_dynamic_aspect_scores(lugares_exp)
 
-                        for aspect, score in top_aspects:
-                            rec['experiencia_info']['sentiment_insights'][aspect] = f"{score*100:.0f}% positivo"
+                        if aspect_scores:
+                            top_aspects = sorted(aspect_scores.items(), key=lambda x: x[1], reverse=True)[:3]
+                            for aspect, score in top_aspects:
+                                rec['experiencia_info']['sentiment_insights'][aspect] = f"{score*100:.0f}% positivo"
 
                     rec['experiencia_info']['reviews_analizadas'] = absa.get('total_reviews_processed', 0)
                     rec['experiencia_info']['absa_framework'] = absa.get('absa_framework', 'N/A')
 
-            # Eventos destacados (enrichment)
+            # Eventos destacados (enrichment) - MEJORADO
             if 'eventos_data' in result:
                 eventos = result['eventos_data']
-                rec['eventos_destacados'] = [
-                    f"🎭 {eventos.get('categoria_principal', 'Cultural')} ({eventos.get('total_eventos', 0)} eventos)"
-                ]
+                total_eventos = eventos.get('total_eventos', 0)
+
+                # Solo agregar eventos si realmente existen
+                if total_eventos > 0:
+                    categoria = eventos.get('categoria_principal', 'Cultural')
+
+                    # Usar eventos_destacados reales si existen, sino usar categoría
+                    if 'eventos_destacados' in eventos and eventos['eventos_destacados']:
+                        # Mostrar hasta 2 eventos reales
+                        eventos_reales = eventos['eventos_destacados'][:2]
+                        eventos_texto = ' • '.join(eventos_reales)
+                        rec['eventos_destacados'] = [f"🎭 {eventos_texto}"]
+                    else:
+                        # Fallback a categoría si no hay eventos específicos
+                        rec['eventos_destacados'] = [f"🎭 {categoria} ({total_eventos} eventos)"]
 
             # Justificación inteligente basada en escenario
             rec['justificacion'] = self._generate_justification(result, scenario, experiencia)
@@ -441,9 +440,13 @@ class AntiSaturationEngineV3:
                 absa = places['absa_summary']
                 if 'aspect_scores' in absa and absa['aspect_scores']:  # Fix: verificar que no esté vacío
                     aspects = absa['aspect_scores']
-                    best_aspect = max(aspects.items(), key=lambda x: x[1])
-                    if best_aspect[1] > 0.9:  # Score excelente
-                        justif += f" + excelente {best_aspect[0]} ({best_aspect[1]*100:.0f}% positivo)"
+                    # PROTECCIÓN: Verificar que aspects tiene elementos antes de max()
+                    if aspects and len(aspects) > 0:
+                        best_aspect = max(aspects.items(), key=lambda x: x[1])
+                        if best_aspect[1] > 0.9:  # Score excelente
+                            justif += f" + excelente {best_aspect[0]} ({best_aspect[1]*100:.0f}% positivo)"
+                    else:
+                        self.logger.debug("⚠️ aspect_scores vacío para ABSA insights")
 
         return justif
 
@@ -462,11 +465,15 @@ class AntiSaturationEngineV3:
                 total_places += result['places_data'].get('total_places', 0)
                 frameworks.add(absa.get('absa_framework', 'unknown'))
 
-                # Agregar aspect scores
-                for aspect, score in absa.get('aspect_scores', {}).items():
-                    if aspect not in aspect_scores:
-                        aspect_scores[aspect] = []
-                    aspect_scores[aspect].append(score)
+                # NUEVO: Generar aspect scores dinámicamente desde lugares
+                if 'top_places_by_experience' in result['places_data'] and experiencia:
+                    lugares_exp = result['places_data']['top_places_by_experience'].get(experiencia, [])
+                    dynamic_scores = self._calculate_dynamic_aspect_scores(lugares_exp)
+
+                    for aspect, score in dynamic_scores.items():
+                        if aspect not in aspect_scores:
+                            aspect_scores[aspect] = []
+                        aspect_scores[aspect].append(score)
 
         # Calcular promedios
         avg_aspects = {}
@@ -481,6 +488,65 @@ class AntiSaturationEngineV3:
             'frameworks_utilizados': list(frameworks),
             'provincias_con_absa': len([r for r in results if 'places_data' in r and 'absa_summary' in r['places_data']])
         }
+
+    def _filter_experiential_results(self, all_results: List[Dict], experiencia: str) -> List[Dict]:
+        """Filtrar resultados post-consulta por experiencia específica
+
+        Fix para consultas MongoDB problemáticas - filtramos en Python después
+        """
+        if not experiencia or not all_results:
+            return all_results
+
+        filtered_results = []
+
+        for doc in all_results:
+            # Verificar si el documento tiene datos de places
+            if 'places_data' not in doc:
+                continue
+
+            places_data = doc['places_data']
+
+            # Verificar estructura experiencial
+            if 'top_places_by_experience' not in places_data:
+                continue
+
+            exp_data = places_data['top_places_by_experience']
+
+            # Verificar si tiene la experiencia específica con lugares
+            if experiencia in exp_data and len(exp_data[experiencia]) > 0:
+                # Filtro adicional: mínimo 5 lugares totales para calidad
+                if places_data.get('total_places', 0) > 5:
+                    filtered_results.append(doc)
+
+        return filtered_results
+
+    def _calculate_dynamic_aspect_scores(self, lugares: List[Dict]) -> Dict[str, float]:
+        """Calcular aspect scores dinámicamente desde sentiment_summary de lugares"""
+        aspect_counts = {}
+        aspect_positives = {}
+
+        for lugar in lugares:
+            if 'sentiment_summary' not in lugar:
+                continue
+
+            sentiment = lugar['sentiment_summary']
+            for aspect, sentiment_value in sentiment.items():
+                if aspect not in aspect_counts:
+                    aspect_counts[aspect] = 0
+                    aspect_positives[aspect] = 0
+
+                aspect_counts[aspect] += 1
+                if sentiment_value == 'positive':
+                    aspect_positives[aspect] += 1
+
+        # Calcular porcentajes
+        aspect_scores = {}
+        for aspect in aspect_counts:
+            if aspect_counts[aspect] > 0:
+                score = aspect_positives[aspect] / aspect_counts[aspect]
+                aspect_scores[aspect] = score
+
+        return aspect_scores
 
     def _get_scenario_description(self, scenario: str) -> str:
         """Obtener descripción textual del escenario"""
