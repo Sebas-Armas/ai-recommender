@@ -3,6 +3,7 @@ from pathlib import Path
 from typing import List, Dict, Any
 from bson import ObjectId
 import unicodedata
+from tqdm import tqdm
 
 base_dir = Path(__file__).resolve().parent.parent.parent
 sys.path.append(str(base_dir))
@@ -63,22 +64,22 @@ def process_province(places_col: MongoHelper, province_id: str) -> int:
     :return: Count of processed documents.
     """
     query = {"province_id": ObjectId(province_id)}
-    docs = places_col.find(query)
+    places = places_col.find(query)
 
-    for doc in docs:
-        reviews = doc.get("reviews", [])
+    for place in tqdm(places, desc="Processing Places", ncols=100, colour="green"):
+        reviews = place.get("reviews", [])
         reviews_cleaned = clean_reviews(reviews)
 
         # Insert into test collection (upsert by _id)
-        update_doc: Dict[str, Any] = {
+        update_place: Dict[str, Any] = {
             "$set": {
                 "reviews": reviews_cleaned,
                 "has_reviews": len(reviews_cleaned) > 0,
-                "has_rating": doc.get("rating") is not None,
+                "has_rating": place.get("rating") is not None,
             }
         }
 
-        places_col.update_one({"_id": doc["_id"]}, update_doc)
+        places_col.update_one({"_id": place["_id"]}, update_place)
 
 
 def main():
