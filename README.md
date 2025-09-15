@@ -5,10 +5,10 @@ Its goal is to provide **personalized travel suggestions** while promoting a mor
 
 ## Overview
 The system combines:
-- **Demand Forecasting** → Anticipates tourist occupancy by province.  
-- **Sentiment Analysis (ABSA)** → Extracts insights from 100k+ Google Maps reviews, identifying the reasons behind user opinions.  
-- **External Data** → Integrates weather history (AEMET) and official events (Wikipedia/Wikidata).  
-- **Conversational Agent** → Provides real-time recommendations via Telegram.  
+- **Demand Forecasting:** Anticipates tourist occupancy by province.  
+- **Sentiment Analysis (ABSA):** Extracts insights from 100k+ Google Maps reviews, identifying the reasons behind user opinions.  
+- **External Data:** Integrates weather history (AEMET) and official events (Wikipedia/Wikidata).  
+- **Conversational Agent:** Provides real-time recommendations via Telegram.  
 
 
 ## System Architecture
@@ -31,9 +31,9 @@ The project is structured into four main modules:
    - Events: Wikipedia + Wikidata, categorized with NLP (`facebook/bart-large-mnli`).  
 
 4. **Conversational Agent (Deliverable)**  
-   - Implemented with **FastAPI** + **python-telegram-bot**.  
-   - Connects directly to MongoDB and integrates all modules.  
-   - Provides tailored recommendations in real time via Telegram.  
+   - 50+ languajes with automate detection
+   - Gemma2-9B-IT for natural parsing 
+   - ~450ms mean response time
 
 ## Repository Structure
 
