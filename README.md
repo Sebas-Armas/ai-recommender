@@ -35,7 +35,7 @@ The project is structured into four main modules:
    - Connects directly to MongoDB and integrates all modules.  
    - Provides tailored recommendations in real time via Telegram.  
 
-## 📂 Repository Structure
+## Repository Structure
 
 ```bash
 project-root/
