@@ -39,11 +39,12 @@ logging.getLogger("urllib3").setLevel(logging.WARNING)         # Solo HTTP conne
 
 # Mantener logs útiles para debugging
 logging.getLogger("src.bot.llm_nlp_parser").setLevel(logging.INFO)      # LLM metrics importantes
-logging.getLogger("AntiSaturationEngineV3").setLevel(logging.INFO)       # V3.0 performance crítico
+logging.getLogger("AntiSaturationEngineV3").setLevel(logging.DEBUG)       # DEBUG para troubleshooting
+logging.getLogger("forecasting_v5.anti_saturation_engine_v3").setLevel(logging.DEBUG)  # DEBUG detallado
 logging.getLogger("src.bot.v5_main").setLevel(logging.INFO)             # Bot eventos importantes
 
 logger = logging.getLogger(__name__)
-logger.info("🔧 Logging configurado - Sin spam HTTP/Telegram")
+logger.info("🔧 Logging configurado - DEBUG Anti-Saturación activado")
 
 # Global orchestrator instance
 orchestrator: TUIAgentV5Orchestrator = None
@@ -418,7 +419,7 @@ And 45+ more languages detected automatically.
             # Always route to V3 if any parameters detected OR if language detected
             if (any([v3_params.get('provincia'), v3_params.get('mes'),
                     v3_params.get('clima'), v3_params.get('experiencia')])
-                or v3_params.get('confidence', 0) > 0.3):
+                or v3_params.get('confidence', 0) >= 0.3):
                 # Handle with V3.0 engine - multiidioma support
                 await self._handle_v3_recommendation(
                     update, v3_params.get('provincia'), v3_params.get('mes'),
@@ -804,32 +805,44 @@ Spanish text to translate:
 
         for i, rec in enumerate(recommendations.get('recommendations', [])[:5]):
             response += f"{i+1}. {rec['provincia']} (#{rec['ranking_anti_saturacion']})\n"
-            response += f"📊 Saturación: {rec['saturation_level']} ({rec['ocupacion_tipica']:.1f}%)\n"
+            response += f"   📊 Saturación: {rec['saturation_level']} ({rec['ocupacion_tipica']:.1f}%)\n"
 
             # ABSA insights si están disponibles
             if 'experiencia_info' in rec:
                 exp = rec['experiencia_info']
-                response += f"🎭 {exp['categoria_dominante'].title()}: {exp['total_places']} lugares\n"
-                response += f"⭐ Score: {exp['experience_score']:.2f}/1.0\n"
+                response += f"   🎭 {exp['categoria_dominante'].title()}: {exp['total_places']} lugares analizados\n"
 
-                # Sentiment highlights
+                # Top lugares (después del contador)
+                if 'lugares_destacados' in exp:
+                    lugares = exp['lugares_destacados'][:3]  # Top 3 para podio
+                    if lugares:
+                        response += f"   🏆 Top lugares:\n"
+                        medals = ['🥇', '🥈', '🥉']
+                        for j, lugar in enumerate(lugares):
+                            medal = medals[j] if j < len(medals) else '🏅'
+                            response += f"      {medal} {lugar}\n"
+
+                # Sentiment highlights (después del podio)
                 if 'sentiment_insights' in exp:
                     sentiment = exp['sentiment_insights']
-                    best_aspect = max(sentiment.items(), key=lambda x: float(x[1].split('%')[0]))
-                    response += f"💚 Destacado: {best_aspect[0]} ({best_aspect[1]})\n"
+                    if sentiment and len(sentiment) > 0:
+                        best_aspect = max(sentiment.items(), key=lambda x: float(x[1].split('%')[0]))
+                        response += f"   💚 ABSA: {best_aspect[0]} ({best_aspect[1]})\n"
 
-                if 'lugares_destacados' in exp:
-                    lugares = exp['lugares_destacados'][:2]  # Top 2
-                    response += f"🏆 Destacados: {', '.join(lugares)}\n"
+            # Eventos culturales (información adicional valiosa)
+            if 'eventos_destacados' in rec:
+                eventos_info = rec['eventos_destacados']
+                if eventos_info:
+                    response += f"   🎭 Eventos: {eventos_info[0]}\n"
 
             # Climate info
             if 'clima_info' in rec:
                 clima = rec['clima_info']
-                response += f"🌡️ Clima: {clima['temperatura_media']:.1f}°C, {clima['clasificacion']}\n"
+                response += f"   🌡️ Clima: {clima['temperatura_media']:.1f}°C, {clima['clasificacion']}\n"
 
-            # Justification
-            if 'justificacion' in rec:
-                response += f"💡 {rec['justificacion']}\n"
+            # Ranking y ocupación separados (más legible)
+            response += f"   🏆 Ranking: #{rec['ranking_anti_saturacion']} nacionalmente\n"
+            response += f"   📊 Ocupación típica: {rec['ocupacion_tipica']:.1f}%\n"
 
             response += "\n"
 
@@ -839,8 +852,23 @@ Spanish text to translate:
             response += f"📈 Análisis ABSA Global:\n"
             response += f"Reviews analizadas: {absa.get('total_reviews_analizadas', 0)}\n"
             if 'aspectos_promedio' in absa:
-                best_global = max(absa['aspectos_promedio'].items(), key=lambda x: x[1])
-                response += f"Mejor aspecto: {best_global[0]} ({best_global[1]:.1%})\n"
+                aspectos = absa['aspectos_promedio']
+                if aspectos and len(aspectos) > 0:
+                    # Ordenar aspectos por puntuación
+                    sorted_aspects = sorted(aspectos.items(), key=lambda x: x[1], reverse=True)
+
+                    # Mostrar top 2 aspectos
+                    if len(sorted_aspects) >= 1:
+                        best_aspect = sorted_aspects[0]
+                        response += f"🥇 Mejor aspecto: {best_aspect[0]} ({best_aspect[1]:.1%})\n"
+
+                    if len(sorted_aspects) >= 2:
+                        second_aspect = sorted_aspects[1]
+                        response += f"🥈 Segundo: {second_aspect[0]} ({second_aspect[1]:.1%})\n"
+
+                    # Mostrar número de provincias analizadas
+                    num_provincias = len(recommendations.get('recommendations', []))
+                    response += f"🎯 Provincias analizadas: {num_provincias}\n"
 
         # Add LLM processing info - Fixed language flags
         language_flag = {'es': '🇪🇸', 'en': '🇬🇧', 'zh': '🇨🇳', 'pl': '🇵🇱', 'ru': '🇷🇺', 'fr': '🇫🇷', 'de': '🇩🇪'}.get(detected_language, '🌍')
