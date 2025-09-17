@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "_id",
+    "address",
+    "all_types",
+    "category_key",
+    "country_id",
+    "gmap_uri",
+    "name",
+    "open_hours",
+    "phone",
+    "place_summary",
+    "place_type",
+    "place_uri",
+    "price_level",
+    "primaryType",
+    "province_id",
+    "rating",
+    "review_count",
+    "reviews"
+  ],
+  "properties": {
+    "_id": {
+      "type": "string"
+    },
+    "address": {
+      "type": "string"
+    },
+    "all_types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "category_key": {
+      "type": "string"
+    },
+    "country_id": {
+      "type": "string"
+    },
+    "gmap_uri": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "open_hours": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "phone": {
+      "type": "string"
+    },
+    "place_summary": {
+      "type": "string"
+    },
+    "place_type": {
+      "type": "string"
+    },
+    "place_uri": {
+      "type": "string"
+    },
+    "price_level": {
+      "type": "null"
+    },
+    "primaryType": {
+      "type": "string"
+    },
+    "province_id": {
+      "type": "string"
+    },
+    "rating": {
+      "$ref": "#/$defs/Double"
+    },
+    "review_count": {
+      "type": "integer"
+    },
+    "reviews": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "cleanText",
+          "lang",
+          "originalText",
+          "processed",
+          "publish_time",
+          "rating",
+          "sentiment"
+        ],
+        "properties": {
+          "cleanText": {
+            "type": "string"
+          },
+          "lang": {
+            "type": "string"
+          },
+          "originalText": {
+            "type": "string"
+          },
+          "processed": {
+            "type": "boolean"
+          },
+          "publish_time": {
+            "type": "string"
+          },
+          "rating": {
+            "type": "integer"
+          },
+          "sentiment": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "Double": {
+      "oneOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "$numberDouble": {
+              "enum": [
+                "Infinity",
+                "-Infinity",
+                "NaN"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "provincia": "Teruel",
+  "type": "prophet",
+  "mae": 2.1825427448263763,
+  "rmse": 2.823370824480876,
+  "mape": 8.439016092111023,
+  "n_observations": 27
+}

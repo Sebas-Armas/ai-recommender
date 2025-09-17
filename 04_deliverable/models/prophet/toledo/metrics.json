@@ -1,0 +1,8 @@
+{
+  "provincia": "Toledo",
+  "type": "prophet",
+  "mae": 2.5003822110861686,
+  "rmse": 2.9827045258470677,
+  "mape": 7.350556485867697,
+  "n_observations": 26
+}

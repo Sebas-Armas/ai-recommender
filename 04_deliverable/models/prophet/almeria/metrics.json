@@ -1,0 +1,8 @@
+{
+  "provincia": "Almería",
+  "type": "prophet",
+  "mae": 3.7510710996379046,
+  "rmse": 4.4476813745468435,
+  "mape": 8.820842900387069,
+  "n_observations": 26
+}

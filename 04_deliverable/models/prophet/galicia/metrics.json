@@ -1,0 +1,8 @@
+{
+  "provincia": "Galicia",
+  "type": "prophet",
+  "mae": 2.316121372697909,
+  "rmse": 2.9638345248466256,
+  "mape": 7.00719811336196,
+  "n_observations": 26
+}

@@ -1,0 +1,8 @@
+{
+  "provincia": "Córdoba",
+  "type": "prophet",
+  "mae": 2.1952300237113382,
+  "rmse": 3.087458935905148,
+  "mape": 5.37614547500603,
+  "n_observations": 26
+}

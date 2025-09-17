@@ -1,0 +1,8 @@
+{
+  "provincia": "Granada",
+  "type": "prophet",
+  "mae": 2.1741432654477,
+  "rmse": 2.812627517907243,
+  "mape": 4.608504040318085,
+  "n_observations": 25
+}

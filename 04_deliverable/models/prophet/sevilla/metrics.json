@@ -1,0 +1,8 @@
+{
+  "provincia": "Sevilla",
+  "type": "prophet",
+  "mae": 4.0092104491118254,
+  "rmse": 4.8355511327709175,
+  "mape": 8.162724238527556,
+  "n_observations": 26
+}

@@ -1,0 +1,8 @@
+{
+  "provincia": "Zamora",
+  "type": "prophet",
+  "mae": 1.4031659975569388,
+  "rmse": 1.756216234757671,
+  "mape": 4.540892723367017,
+  "n_observations": 26
+}

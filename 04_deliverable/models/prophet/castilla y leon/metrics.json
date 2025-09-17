@@ -1,0 +1,8 @@
+{
+  "provincia": "Castilla y León",
+  "type": "prophet",
+  "mae": 2.0734503956044406,
+  "rmse": 2.6780672245857358,
+  "mape": 6.083320411343875,
+  "n_observations": 26
+}
