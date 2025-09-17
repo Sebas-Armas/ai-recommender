@@ -1,0 +1,8 @@
+{
+  "provincia": "Cantabria",
+  "type": "prophet",
+  "mae": 2.1307101661788854,
+  "rmse": 2.7206344288930433,
+  "mape": 5.423512059234798,
+  "n_observations": 26
+}

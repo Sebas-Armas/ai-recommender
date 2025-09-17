@@ -1,0 +1,8 @@
+{
+  "provincia": "Pontevedra",
+  "type": "prophet",
+  "mae": 3.0974852205320182,
+  "rmse": 3.9584667763600176,
+  "mape": 9.405674207334526,
+  "n_observations": 27
+}

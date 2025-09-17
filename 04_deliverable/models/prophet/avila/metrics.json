@@ -1,0 +1,8 @@
+{
+  "provincia": "Avila",
+  "type": "prophet",
+  "mae": 2.4816468805004925,
+  "rmse": 3.124734750349582,
+  "mape": 8.974371912485614,
+  "n_observations": 27
+}

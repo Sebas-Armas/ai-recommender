@@ -1,0 +1,8 @@
+{
+  "provincia": "Andalucía",
+  "type": "prophet",
+  "mae": 3.2364745085353706,
+  "rmse": 3.922164897021078,
+  "mape": 6.705205163043332,
+  "n_observations": 26
+}
