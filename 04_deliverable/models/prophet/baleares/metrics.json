@@ -1,0 +1,8 @@
+{
+  "provincia": "Baleares",
+  "type": "prophet",
+  "mae": 0.00016738529014640827,
+  "rmse": 0.00018043731330814967,
+  "mape": 0.00026546995254272433,
+  "n_observations": 24
+}

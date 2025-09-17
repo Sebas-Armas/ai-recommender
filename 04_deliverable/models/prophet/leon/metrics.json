@@ -1,0 +1,8 @@
+{
+  "provincia": "León",
+  "type": "prophet",
+  "mae": 1.811378350648081,
+  "rmse": 2.2942680468515975,
+  "mape": 5.815377164969391,
+  "n_observations": 25
+}

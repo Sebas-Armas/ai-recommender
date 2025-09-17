@@ -1,0 +1,8 @@
+{
+  "provincia": "Navarra",
+  "type": "prophet",
+  "mae": 2.673384709806328,
+  "rmse": 3.324566142007665,
+  "mape": 7.176713413287042,
+  "n_observations": 26
+}

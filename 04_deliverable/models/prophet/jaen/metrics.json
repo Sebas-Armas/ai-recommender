@@ -1,0 +1,8 @@
+{
+  "provincia": "Jaén",
+  "type": "prophet",
+  "mae": 2.4014322496027365,
+  "rmse": 3.2178082624653124,
+  "mape": 9.009201033568603,
+  "n_observations": 27
+}
